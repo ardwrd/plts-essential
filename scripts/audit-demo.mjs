@@ -1,0 +1,137 @@
+/* PLTS Essential: isolated Chromium regression test for the presentation. */
+import { chromium, devices } from "playwright";
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+
+const base="http://127.0.0.1:4173";
+const output="audit-screenshots";
+await fs.mkdir(output,{recursive:true});
+const results=[];
+async function test(name, fn) {
+ try { const detail=await fn();results.push({name,status:"PASS",detail:String(detail??"")});console.log("[PASS] "+name+" "+(detail??"")); }
+ catch(e) {results.push({name,status:"FAIL",detail:String(e.stack??e).slice(0,600)});console.error("[FAIL] "+name+": "+String(e));}
+}
+const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
+try {
+ const ctx=await browser.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1});
+ const p=await ctx.newPage();p.setDefaultTimeout(11000);
+ await test("Desktop homepage loads",async()=>{
+   const response=await p.goto(base+"/",{waitUntil:"domcontentloaded"});
+   assert.equal(response.status(),200);
+   await p.locator(".pls-store").waitFor();
+ });
+ await test("Desktop Hero 1440 by 650",async()=>{
+   const rect=await p.locator(".pls-hero").boundingBox();
+   assert(rect,"No Hero");
+   assert(Math.abs(rect.width-1440)<2,"Wrong width "+rect.width);
+   assert(Math.abs(rect.height-650)<2,"Wrong height "+rect.height);
+   return "1440×650";
+ });
+ await test("Desktop Best Deals 1280 by 350",async()=>{
+   const rect=await p.locator("#best-deals .pls-promo").boundingBox();
+   assert(rect,"No Best Deals");
+   assert(Math.abs(rect.width-1280)<2,"Wrong width "+rect.width);
+   assert(Math.abs(rect.height-350)<2,"Wrong height "+rect.height);
+   assert(Math.abs(rect.x-80)<3,"Wrong x "+rect.x);
+   return "1280×350, x=80";
+ });
+ await p.screenshot({path:output+"/desktop-home.png",fullPage:true});
+ await test("Best Deals pagination works",async()=>{
+   await p.getByRole("button",{name:"Banner 2"}).click();
+   assert.equal(await p.getByRole("button",{name:"Banner 2"}).getAttribute("aria-current"),"true");
+ });
+ await test("Wishlist saves item",async()=>{
+   await p.locator("#new-in .pls-product-favorite").first().click();
+   await p.locator(".pls-header-tools button[aria-label^='Wishlist']").click();
+   assert((await p.locator(".pls-product-card").count())>0);
+ });
+ await test("Catalogue sorting and product selection",async()=>{
+   await p.locator(".pls-nav button").first().click();
+   await p.locator(".pls-catalog-grid").waitFor();
+   await p.locator(".pls-toolbar select").selectOption("low");
+   assert((await p.locator(".pls-product-card").count())>0);
+   await p.locator(".pls-product-open").first().click();
+   await p.locator(".pls-detail-info").waitFor();
+ });
+ await test("Product detail / cart summary right / quantity controls",async()=>{
+   await p.locator(".pls-detail-info .pls-choices").first().locator("button").first().click();
+   await p.locator(".pls-detail-info .pls-choices").nth(1).locator("button").first().click();
+   await p.getByRole("button",{name:/ADD TO BAG/}).first().click();
+   await p.locator(".pls-header-tools button[aria-label^='Shopping bag']").click();
+   assert.equal(await p.locator(".pls-cart-line").count(),1);
+   const box=await p.locator(".pls-summary").boundingBox(),item=await p.locator(".pls-cart-line").boundingBox();
+   assert(box&&item);assert(box.x>=item.x+item.width-2,"Order Summary not on right");
+   const qty=p.locator(".pls-quantity");
+   await qty.getByRole("button",{name:"Increase quantity"}).click();
+   assert.equal((await qty.locator("output").innerText()).trim(),"2");
+   await qty.getByRole("button",{name:"Decrease quantity"}).click();
+   assert.equal((await qty.locator("output").innerText()).trim(),"1");
+ });
+ let order;
+ await test("Checkout writes Paid queue and matching confirmation ID",async()=>{
+   await p.getByRole("button",{name:/PROCEED TO CHECKOUT/}).click();
+   for(const [name,value] of Object.entries({first:"Demo",last:"Customer",email:"demo@example.test",phone:"081234567890",address:"Jl. Demo 1",city:"Semarang",province:"Jawa Tengah",postal:"50166"}))
+     await p.locator("input[name='"+name+"']").fill(value);
+   await p.getByRole("button",{name:/PLACE DEMO ORDER/}).click();
+   await p.locator(".pls-confirm").waitFor();
+   const orders=await p.evaluate(()=>JSON.parse(localStorage.getItem("plts.demo.onlineOrders.v1")||"[]"));
+   assert.equal(orders.length,1);
+   order=orders[0];
+   assert.equal(order.payment,"Paid");
+   assert.equal(order.customer,"Demo customer");
+   assert.equal(order.items.length,1);
+   assert.equal(order.items[0].qty,1);
+   assert((await p.locator(".pls-confirm").innerText()).includes(order.id));
+   return order.id;
+ });
+ await test("Admin order import, inventory deduction, no double import",async()=>{
+   assert(order,"Checkout failed before admin test");
+   const a=await ctx.newPage();
+   const r=await a.goto(base+"/admin/",{waitUntil:"domcontentloaded"});
+   assert.equal(r.status(),200);
+   await a.waitForFunction(()=>localStorage.getItem("plts.admin.demo.v3")!==null);
+   const state=await a.evaluate(()=>JSON.parse(localStorage.getItem("plts.admin.demo.v3")));
+   assert(state.orders.some(x=>x.id===order.id),"Admin order missing");
+   const item=order.items[0];
+   const variant=state.variants.find(x=>x.pid===item.productId&&x.color===item.color&&x.size===item.size);
+   assert(variant,"Admin variant missing");
+   const pi=state.products.findIndex(x=>x.id===item.productId);
+   const prod=state.products[pi];
+   const ci=prod.colors.indexOf(item.color),si=prod.sizes.indexOf(item.size);
+   const start=(pi*11+ci*7+si*5+2)%26;
+   assert.equal(variant.stock,start-item.qty,"Stock mismatch");
+   await a.reload({waitUntil:"domcontentloaded"});
+   const later=await a.evaluate(()=>JSON.parse(localStorage.getItem("plts.admin.demo.v3")));
+   assert.equal(later.orders.filter(x=>x.id===order.id).length,1,"Duplicate order");
+   assert.equal(later.variants.find(x=>x.id===variant.id).stock,variant.stock,"Double stock decrement");
+   await a.screenshot({path:output+"/admin-after-order.png",fullPage:true});
+   return "Stock "+start+" → "+variant.stock;
+ });
+ await p.screenshot({path:output+"/desktop-confirmation.png",fullPage:true});
+ await test("Mobile Best Deals 350 by 350 and menu works",async()=>{
+   const mobile=await browser.newContext({...devices["iPhone 13"],viewport:{width:390,height:844},deviceScaleFactor:1});
+   try{
+     const m=await mobile.newPage();m.setDefaultTimeout(12000);
+     await m.goto(base+"/",{waitUntil:"domcontentloaded"});
+     await m.locator(".pls-store").waitFor();
+     const rect=await m.locator("#best-deals .pls-promo").boundingBox();
+     assert(rect,"Mobile Best Deals not found");
+     assert(Math.abs(rect.width-350)<2&&Math.abs(rect.height-350)<2,"Mobile Best Deals "+rect.width+"×"+rect.height);
+     const widths=await m.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);
+     assert(widths[0]<=widths[1]+2,"Horizontal overflow "+widths);
+     await m.screenshot({path:output+"/mobile-home.png",fullPage:true});
+     await m.locator(".pls-menu-button").click();
+     await m.locator(".pls-mobile-menu").waitFor();
+     await m.locator(".pls-mobile-menu button").first().click();
+     await m.locator(".pls-catalog-grid").waitFor();
+     await m.screenshot({path:output+"/mobile-catalog.png",fullPage:true});
+     return "350×350, no horizontal overflow, menu to catalogue";
+   }finally{await mobile.close()}
+ });
+}finally{
+ await fs.writeFile(output+"/results.json",JSON.stringify(results,null,2));
+ await browser.close();
+}
+const failures=results.filter(r=>r.status==="FAIL");
+console.log("PLTS DEMO AUDIT "+(results.length-failures.length)+"/"+results.length+" PASSED");
+if(failures.length)process.exitCode=1;
