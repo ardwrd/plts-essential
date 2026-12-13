@@ -118,7 +118,7 @@
 @media(max-width:700px){
  .pls-hero{
   background-image:linear-gradient(90deg,rgba(111,8,56,.30) 0%,rgba(111,8,56,.18) 49%,rgba(111,8,56,.03) 100%),url("/hero-banner.webp");
-  background-size:cover;background-position:67% center;
+  background-size:cover;background-position:76% center;
  }
  .pls-hero-content{min-height:790px}
  .pls-hero-left{width:100%;padding:53px 0 0}
