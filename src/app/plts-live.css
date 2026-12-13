@@ -86,7 +86,7 @@
    Source photograph fills the entire hero SECTION, never a separate right-side card. */
 .pls-hero{
  background-color:#be1d65;
- background-image:linear-gradient(90deg,rgba(114,5,51,.16) 0%,rgba(114,5,51,0) 52%),url("/hero-banner.webp");
+ background-image:linear-gradient(90deg,rgba(114,5,51,.16) 0%,rgba(114,5,51,0) 52%),url("/hero-banner.webp?v=original-1ce02047");
  background-position:center center;
  background-repeat:no-repeat;
  background-size:cover;
@@ -117,7 +117,7 @@
 @media(min-width:1441px){.pls-hero{background-position:center center}}
 @media(max-width:700px){
  .pls-hero{
-  background-image:linear-gradient(90deg,rgba(111,8,56,.30) 0%,rgba(111,8,56,.18) 49%,rgba(111,8,56,.03) 100%),url("/hero-banner.webp");
+  background-image:linear-gradient(90deg,rgba(111,8,56,.30) 0%,rgba(111,8,56,.18) 49%,rgba(111,8,56,.03) 100%),url("/hero-banner.webp?v=original-1ce02047");
   background-size:cover;background-position:76% center;
  }
  .pls-hero-content{min-height:790px}
