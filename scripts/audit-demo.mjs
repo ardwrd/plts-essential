@@ -277,6 +277,55 @@ try {
    assert(await p.getByRole("heading",{name:"GRIP. MOVE. REPEAT."}).isVisible());
    return routes.length+" routes checked; distinct Thumb Toe landing";
  });
+ await test("R08 exhaustive responsive design and typography smoke audit",async()=>{
+   const routes=["thumb-toe","new-arrivals","best-deals","search-results","login","register","forgot-password","reset-password","my-account","edit-profile","address-book","edit-address","order-history","order-detail","order-tracking","payment-pending","payment-failed","payment-expired","return-request","return-status","contact","faq","shipping-delivery","returns-policy","privacy-policy","terms-conditions","payment-info","not-found","maintenance"];
+   const findings=[];
+   for(const [device,width,height] of [["desktop",1440,900],["mobile",390,844]]){
+     const c=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,isMobile:device==="mobile",hasTouch:device==="mobile"});
+     try{
+       const page=await c.newPage();page.setDefaultTimeout(12000);
+       for(const route of routes){
+         await page.goto(base+"/#"+route,{waitUntil:"domcontentloaded"});
+         await page.locator(".pls-discovery h1,.r07 h1,.plts-r08 h1").waitFor();
+         await page.evaluate(()=>document.fonts.ready);
+         const imgs=page.locator(".pls-display-outline");
+         await page.waitForFunction(()=>[...document.querySelectorAll(".pls-display-outline")].every(el=>el.complete&&el.naturalWidth>0));
+         const check=await page.evaluate(()=>({
+           width:document.documentElement.scrollWidth,viewport:innerWidth,
+           headings:document.querySelectorAll("main h1 .pls-display-outline").length,
+           headers:document.querySelectorAll(".pls-header").length,footers:document.querySelectorAll(".pls-footer").length,
+           demo:document.querySelectorAll(".pls-demo-button,.pls-demo-panel").length,
+           bodyFont:getComputedStyle(document.querySelector(".pls-store")).fontFamily
+         }));
+         findings.push({device,route,...check,outlineCount:await imgs.count()});
+         await page.screenshot({path:output+"/r08-"+device+"-"+route+".png",fullPage:true,animations:"disabled"});
+       }
+     }finally{await c.close()}
+   }
+   await fs.writeFile(output+"/r08-responsive-audit.json",JSON.stringify(findings,null,2));
+   const failures=findings.filter(f=>f.width>f.viewport+2||f.headers!==1||f.footers!==1||f.demo!==0||f.outlineCount<1);
+   assert.equal(failures.length,0,JSON.stringify(failures));
+   return findings.length+" desktop/mobile screen screenshots; display assets loaded, overflow/header/footer checked";
+ });
+ await test("Size Guide desktop modal and mobile bottom sheet",async()=>{
+   for(const [width,height] of [[1440,900],[390,844]]){
+     const c=await browser.newContext({viewport:{width,height}});
+     try{
+       const page=await c.newPage();
+       await page.goto(base+"/#product?id=flow",{waitUntil:"domcontentloaded"});
+       await page.getByRole("button",{name:/Size Guide/}).first().click();
+       const dlg=page.getByRole("dialog",{name:"Size Guide"});
+       await dlg.waitFor();
+       assert.equal(await dlg.locator("tbody tr").count(),5);
+       const box=await dlg.boundingBox();assert(box);
+       assert(width===1440?Math.abs(box.width-660)<3:Math.abs(box.width-390)<3);
+       if(width===390)assert(Math.abs(box.y+box.height-height)<3,"Mobile sheet not anchored at bottom");
+       await page.screenshot({path:output+"/size-guide-"+width+".png"});
+       await dlg.getByRole("button",{name:"DONE"}).click();
+       await dlg.waitFor({state:"hidden"});
+     }finally{await c.close()}
+   }
+ });
 }finally{
  await fs.writeFile(output+"/results.json",JSON.stringify(results,null,2));
  await browser.close();
