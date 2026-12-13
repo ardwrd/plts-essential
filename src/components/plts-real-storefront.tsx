@@ -71,7 +71,7 @@ const EDITORIAL_TITLES:Record<string,string>={
 };
 function Editorial({title}:{title:string}){
  const art=EDITORIAL_TITLES[title];
- return art?<img className="pls-editorial-svg" src={"/typography/"+art+".svg"} alt={title}/>:<>{title}</>;
+ return art?<img className="pls-editorial-svg" src={"/typography/"+art+".svg"+(art==="after-stay-in-loop"?"?v=3":"")} alt={title}/>:<>{title}</>;
 }
 function SectionTitle({title,description,children}:{title:string;description:string;children?:React.ReactNode}){
  return <div className="pls-section-title"><div><h2><Editorial title={title}/></h2><p>{description}</p></div>{children}</div>;
