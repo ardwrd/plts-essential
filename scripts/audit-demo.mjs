@@ -298,6 +298,7 @@ try {
            bodyFont:getComputedStyle(document.querySelector(".pls-store")).fontFamily
          }));
          findings.push({device,route,...check,outlineCount:await imgs.count()});
+         await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
          await page.screenshot({path:output+"/r08-"+device+"-"+route+".png",fullPage:true,animations:"disabled"});
        }
      }finally{await c.close()}
@@ -335,6 +336,29 @@ try {
        await dlg.waitFor({state:"hidden"});
      }finally{await c.close()}
    }
+ });
+ await test("R08 master regression: auth panel, FAQ layout, distinct headings and order totals",async()=>{
+   const c=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:"reduce"});
+   try{
+     const p=await c.newPage();
+     await p.goto(base+"/#login",{waitUntil:"domcontentloaded"});
+     const auth=p.locator(".r07-auth-brand");await auth.waitFor();
+     const b=await auth.boundingBox();assert(b&&Math.abs(b.width-480)<3,"Auth brand width "+JSON.stringify(b));
+     await p.waitForFunction(()=>[...document.querySelectorAll(".r07-auth-brand h2 img")].every(e=>e.complete&&e.naturalWidth>0));
+     const heading=await auth.locator("h2 img").first().boundingBox();assert(heading&&heading.width>150,"Auth heading collapsed");
+     await p.goto(base+"/#faq",{waitUntil:"domcontentloaded"});
+     const faq=p.locator(".r08-faq-layout");await faq.waitFor();
+     const outer=await p.locator("section.plts-r08").evaluate(e=>getComputedStyle(e).display);assert.notEqual(outer,"grid","Page wrapper incorrectly becomes grid");
+     const f=await faq.boundingBox();assert(f&&f.width>1100,"FAQ grid collapsed");
+     await p.goto(base+"/#payment-expired",{waitUntil:"domcontentloaded"});
+     const h1=p.locator(".r07 h1 img");const h2=p.locator(".r07-center h2 img");await h2.waitFor();
+     assert.notEqual(await h1.getAttribute("src"),await h2.getAttribute("src"),"Heading assets collide");
+     await p.goto(base+"/#order-detail?id=PLTS-1024",{waitUntil:"domcontentloaded"});
+     await p.getByText("SHIPPING ADDRESS",{exact:true}).waitFor();
+     assert(await p.getByText("Subtotal",{exact:true}).isVisible());
+     assert(await p.getByText("Shipping",{exact:true}).isVisible());
+     assert(await p.getByText("PAYMENT",{exact:true}).first().isVisible());
+   }finally{await c.close()}
  });
 }finally{
  await fs.writeFile(output+"/results.json",JSON.stringify(results,null,2));
