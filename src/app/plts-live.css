@@ -454,3 +454,19 @@
 @media(max-width:700px){
  #best-deals .pls-promo-v02-media>img{object-fit:cover;object-position:95% center}
 }
+
+/* Best Deals: a single-index flex track, independent from load/reveal events.
+   The track is exactly one viewport wide; each slide occupies one viewport. */
+#best-deals .pls-deal-track{display:flex;position:absolute;inset:0;width:100%;height:100%;transition:transform 520ms cubic-bezier(.22,.7,.27,1);will-change:transform}
+#best-deals .pls-deal-slide{position:relative;flex:0 0 100%;min-width:0;height:100%;overflow:hidden;background:#eeeae6}
+#best-deals .pls-deal-slide>img{display:block;width:100%;height:100%;object-fit:fill}
+#best-deals .pls-deal-slide.is-image-unavailable .pls-promo-v02-mobile-copy{display:block;position:absolute;top:30%;left:5%;right:5%;color:#332e29;z-index:2}
+#best-deals .pls-promo-pages .pls-deal-pause{width:24px;min-width:24px;color:#555;font-size:10px;line-height:16px;margin-left:3px}
+#best-deals .pls-promo-pages .pls-deal-pause::before{display:none}
+@media(max-width:700px){
+ #best-deals .pls-deal-slide>img{object-fit:cover;object-position:95% center}
+ #best-deals .pls-deal-slide::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#f5f2ecbb 0%,#f5f2ec55 45%,transparent 75%)}
+ #best-deals .pls-deal-slide-0::after{background:linear-gradient(180deg,#4a3936cc 0%,#4a393655 49%,transparent 77%)}
+ #best-deals .pls-deal-slide-0 .pls-promo-v02-mobile-copy{color:#fff}
+}
+@media(prefers-reduced-motion:reduce){#best-deals .pls-deal-track{transition:none}}
