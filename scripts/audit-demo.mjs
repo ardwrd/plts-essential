@@ -267,11 +267,15 @@ try {
    const routes=["thumb-toe","new-arrivals","best-deals","search-results","login","register","forgot-password","reset-password","my-account","edit-profile","address-book","edit-address","order-history","order-detail","order-tracking","payment-pending","payment-failed","payment-expired","return-request","return-status","contact","faq","shipping-delivery","returns-policy","privacy-policy","terms-conditions","payment-info","not-found","maintenance"];
    for(const route of routes){
      await p.goto(base+"/#"+route,{waitUntil:"domcontentloaded"});
-     const selector=routes.indexOf(route)<4?".pls-catalog-grid":routes.indexOf(route)<18?".r07":".plts-r08";
+     const selector=routes.indexOf(route)<4?".pls-discovery":routes.indexOf(route)<18?".r07":".plts-r08";
      await p.locator(selector).waitFor();
      assert.equal(await p.locator(".pls-demo-button,.pls-demo-panel").count(),0);
    }
-   return routes.length+" routes checked";
+   await p.goto(base+"/#thumb-toe",{waitUntil:"domcontentloaded"});
+   await p.locator(".pd-hero").waitFor();
+   assert.equal(await p.locator(".pd-products .pls-product-card").count(),3);
+   assert(await p.getByRole("heading",{name:"GRIP. MOVE. REPEAT."}).isVisible());
+   return routes.length+" routes checked; distinct Thumb Toe landing";
  });
 }finally{
  await fs.writeFile(output+"/results.json",JSON.stringify(results,null,2));
