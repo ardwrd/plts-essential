@@ -244,3 +244,14 @@
    Remove presentation-only status ribbon that shifted the whole layout by 26px,
    including the mobile navigation flyout and its overlay. */
 .pls-store>.pls-alert{display:none!important}
+
+/* V7 Mobile hero: downscale the original photograph, never zoom it to 790px height.
+   Render the source at 400-480px high within the pink editorial canvas. */
+@media (max-width:700px){
+ .pls-hero{
+   background-color:#be1d65;
+   background-size:100% 100%, auto clamp(400px,110vw,480px);
+   background-position:center center,77% bottom;
+   background-repeat:no-repeat,no-repeat;
+ }
+}
