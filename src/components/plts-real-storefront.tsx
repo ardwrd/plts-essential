@@ -1,7 +1,7 @@
 "use client";
 import {useCallback,useEffect,useMemo,useRef,useState} from "react";
-import PLTSR08,{isR08Page,R08_ROUTES,type R08Page} from "./plts-r08";
-import PLTSR07Account,{ACCOUNT_ROUTES,DISCOVERY_ROUTES,isAccountPage,isDiscoveryPage,type AccountPage,type DiscoveryPage} from "./plts-r07";
+import PLTSR08,{isR08Page,type R08Page} from "./plts-r08";
+import PLTSR07Account,{DISCOVERY_ROUTES,isAccountPage,isDiscoveryPage,type AccountPage,type DiscoveryPage} from "./plts-r07";
 type Page=AccountPage|DiscoveryPage|R08Page|"home"|"about"|"shop"|"category"|"product"|"wishlist"|"cart"|"checkout"|"confirmation";
 type Category="All"|"Sportswear"|"Props"|"Socks"|"Equipment";
 type Product={id:string;name:string;cat:Category;price:number;colors:string[];sizes:string[]};
@@ -130,7 +130,6 @@ export default function PLTSRealStorefront(){
  const [payment,setPayment]=useState("va");
  const [orderId,setOrderId]=useState("");
  const [orderTotal,setOrderTotal]=useState(0);
- const [navigator,setNavigator]=useState(false);
  const toastTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  const checkoutLockedRef=useRef(false);
  const stock=useMemo(()=>loaded?readDemoStock():null,[loaded,stockRevision]);
@@ -141,7 +140,7 @@ export default function PLTSRealStorefront(){
  const shipCost=shipping==="express"?35000:18000;
  const discount=couponValid?Math.floor(subtotal*.1):0;
  const total=subtotal+shipCost-discount;
- const go=useCallback((p:Page,detail?:string)=>{setPage(p);setRouteDetail(detail);if(isDiscoveryPage(p)){setCategory(p==="thumb-toe"?"Socks":"All");setQuery(p==="search-results"?detail??"":"");setSizeFilters([]);setInStockOnly(false)}setMenu(false);setCollectionsOpen(false);setMobileCollections(false);setNavigator(false);setDialog(null);setFilterOpen(false);window.location.hash=p+(detail?"?id="+encodeURIComponent(detail):"");window.scrollTo({top:0,behavior:"instant"})},[]);
+ const go=useCallback((p:Page,detail?:string)=>{setPage(p);setRouteDetail(detail);if(isDiscoveryPage(p)){setCategory(p==="thumb-toe"?"Socks":"All");setQuery(p==="search-results"?detail??"":"");setSizeFilters([]);setInStockOnly(false)}setMenu(false);setCollectionsOpen(false);setMobileCollections(false);setDialog(null);setFilterOpen(false);window.location.hash=p+(detail?"?id="+encodeURIComponent(detail):"");window.scrollTo({top:0,behavior:"instant"})},[]);
  const toast=(message:string)=>{setNotification(message);if(toastTimer.current)clearTimeout(toastTimer.current);toastTimer.current=setTimeout(()=>setNotification(""),2600)};
  useEffect(()=>{
   try{setCart(JSON.parse(localStorage.getItem("plts.v3.cart")||"[]"));setWishlist(JSON.parse(localStorage.getItem("plts.v3.wish")||"[]"))}catch{}
@@ -154,7 +153,7 @@ export default function PLTSRealStorefront(){
       if(!h)setPage("home");else if(pages.includes(h as Page)||isR08Page(h)||isAccountPage(h)||isDiscoveryPage(h))setPage(h as Page);else setPage("not-found");
    };
   hash();window.addEventListener("hashchange",hash);
-  const escape=(e:KeyboardEvent)=>{if(e.key==="Escape"){setMenu(false);setCollectionsOpen(false);setMobileCollections(false);setDialog(null);setFilterOpen(false);setNavigator(false)}};
+  const escape=(e:KeyboardEvent)=>{if(e.key==="Escape"){setMenu(false);setCollectionsOpen(false);setMobileCollections(false);setDialog(null);setFilterOpen(false)}};
   document.addEventListener("keydown",escape);
   return()=>{window.removeEventListener("hashchange",hash);document.removeEventListener("keydown",escape);if(toastTimer.current)clearTimeout(toastTimer.current)};
  },[]);
@@ -336,8 +335,6 @@ export default function PLTSRealStorefront(){
   </main>
   {!isR08Page(page)&&!isAccountPage(page)&&<section className="pls-newsletter"><div className="pls-container"><div><h2><Editorial title="Stay in the loop"/></h2><p>New arrivals, collection updates, and PLTS stories.</p></div><form onSubmit={e=>{e.preventDefault();setSubscribed(true);toast("Demo newsletter updated — no email sent")}}><input aria-label="Newsletter email" required type="email" value={newsletter} onChange={e=>setNewsletter(e.target.value)} placeholder="Your email address"/><button type="submit" className="pls-button is-primary">{subscribed?"SUBSCRIBED":"SUBSCRIBE"}</button></form></div></section>}
   <footer className="pls-footer" id="footer-about"><div className="pls-container"><div className="pls-footer-grid"><div><button className="pls-brand" onClick={()=>go("home")}><img className="pls-brand-symbol" src="/plts-logo.svg" alt="" /><span className="pls-brand-text">PLTS<small>ESSENTIAL</small></span></button><p>Premium activewear and Pilates essentials for movement, balance, and everyday confidence.</p></div><div><b>SHOP</b>{["All Products","New In","Sportswear","Props","Socks"].map(v=><button key={v} onClick={()=>v==="New In"?go("new-arrivals"):shopCategory(v==="All Products"?"All":v as Category)}>{v}</button>)}</div><div><b>COLLECTION</b>{["Sportswear","Thumb Toe","Equipment"].map(v=><button key={v} onClick={()=>v==="Thumb Toe"?go("thumb-toe"):shopCategory(v as Category)}>{v}</button>)}</div><div><b>ABOUT</b>{["Our Story","Brand Profile","Contact Us"].map(v=><button key={v} onClick={()=>v==="Contact Us"?go("contact"):go("about")}>{v}</button>)}</div><div><b>SUPPORT</b>{([["faq","FAQ"],["shipping-delivery","Shipping & Delivery"],["returns-policy","Returns & Exchanges"],["payment-info","Payment"],["privacy-policy","Privacy Policy"]] as const).map(([id,label])=><button key={id} onClick={()=>go(id)}>{label}</button>)}</div></div><div className="pls-copyright"><span>© 2026 PLTS Essential. All rights reserved.</span><span>MOVE WITH CONFIDENCE.</span></div></div></footer>
-  <button className="pls-demo-button" onClick={()=>setNavigator(!navigator)} aria-expanded={navigator}>DEMO {icon("sliders")}</button>
-  {navigator&&<aside className="pls-demo-panel"><b>PLTS ESSENTIAL · 38 SCREENS</b><p>Interactive demo · Desktop and Mobile</p><div>{[["home","Homepage"],["about","About Us"],["shop","Shop All"],["category","Category"],["product","Product Detail"],["wishlist","Wishlist"],["cart","Shopping Bag"],["checkout","Checkout"],["confirmation","Confirmation"],...DISCOVERY_ROUTES,...ACCOUNT_ROUTES,...R08_ROUTES].map(v=><button className={page===v[0]?"selected":""} key={v[0]} onClick={()=>go(v[0] as Page)}>{v[1]}</button>)}</div><button type="button" className="pls-demo-reset" onClick={()=>{window.location.href="./admin/"}}>OPEN ADMIN PANEL ↗</button><button className="pls-demo-reset" onClick={()=>{setCart([]);setWishlist([]);setOrderId("");setOrderTotal(0);setCoupon("");setCouponValid(false);try{sessionStorage.removeItem("plts.demo.lastOrder")}catch{}toast("Shopping bag and wishlist cleared")}}>RESET DEMO DATA</button></aside>}
   {notification&&<div className="pls-toast" role="status">{icon("circle-check")} {notification}</div>}
   {dialog&&<div className="pls-modal-shade" onMouseDown={e=>{if(e.target===e.currentTarget)setDialog(null)}}><div className="pls-modal" role="dialog" aria-modal="true" aria-label="PLTS dialog"><button className="pls-modal-close" aria-label="Close" onClick={()=>setDialog(null)}>{icon("xmark")}</button>
     {dialog==="quick"?<><h3>{getProduct(quickId).name}</h3><p>Choose your variant before adding to bag.</p><div className="pls-option"><b>COLOR</b><div className="pls-choices">{getProduct(quickId).colors.map(c=><button className={c===quickColor?"selected":""} aria-pressed={c===quickColor} key={c} onClick={()=>setQuickColor(c)}>{c}</button>)}</div></div><div className="pls-option"><b>SIZE</b><div className="pls-choices">{getProduct(quickId).sizes.map(s=><button className={s===quickSize?"selected":""} aria-pressed={s===quickSize} key={s} onClick={()=>setQuickSize(s)}>{s}</button>)}</div></div>{stock&&<p role="status" className="pls-muted">{stockFor(quickId,quickColor,quickSize)>0?"In stock":"Out of stock"}</p>}<button className="pls-button is-primary pls-full" disabled={stock!==null&&stockFor(quickId,quickColor,quickSize)===0} onClick={()=>add(getProduct(quickId),quickSize,quickColor)}>ADD TO BAG {icon("bag-shopping")}</button></>:
