@@ -255,3 +255,18 @@
    background-repeat:no-repeat,no-repeat;
  }
 }
+
+/* Mobile Hero V8 — dedicated 720x1460 photograph, separate from Desktop.
+   This image's native portrait ratio nearly matches 390x790, so cover does
+   not enlarge a landscape photo or cut the model's face and body. */
+@media (max-width:700px){
+ .pls-hero{
+   background-color:#bd1d67;
+   background-image:
+     linear-gradient(180deg,rgba(114,5,51,.16) 0%,rgba(114,5,51,0) 52%),
+     url("/hero-mobile.webp?v=portrait-v1");
+   background-size:100% 100%,cover;
+   background-position:center center,center center;
+   background-repeat:no-repeat,no-repeat;
+ }
+}
