@@ -239,3 +239,8 @@
 @media(hover:none), (prefers-reduced-motion:reduce){
  .pls-social-post>img{transform:none!important;transition:none!important}
 }
+
+/* V6.1 — SVG header starts at y=0 and Hero immediately after 92px header.
+   Remove presentation-only status ribbon that shifted the whole layout by 26px,
+   including the mobile navigation flyout and its overlay. */
+.pls-store>.pls-alert{display:none!important}
