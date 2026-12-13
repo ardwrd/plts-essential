@@ -36,23 +36,33 @@ try {
    return "1280×350, x=80";
  });
  await p.screenshot({path:output+"/desktop-home.png",fullPage:true});
- await test("Three official Best Deals images load, rotate and preserve layout",async()=>{
-   const slide=p.locator(".pls-promo-v02-media img");
-   const expected=[
-     ["01-movement.webp","MOVE FREELY."],
-     ["02-studio-essentials.webp","STUDIO ESSENTIALS"],
-     ["03-everyday-edit.webp","THE EVERYDAY EDIT"]
-   ];
+ await test("Best Deals: 3 images visible on click and auto-rotate without blank",async()=>{
+   const banner=p.locator("#best-deals .pls-promo");
+   await banner.scrollIntoViewIfNeeded();
+   const slides=p.locator("#best-deals .pls-promo-v02-media");
+   assert.equal(await slides.count(),3,"All three banners must be mounted simultaneously");
+   const expected=["01-movement.webp","02-studio-essentials.webp","03-everyday-edit.webp"];
+   await p.waitForFunction(()=>{
+      const images=[...document.querySelectorAll("#best-deals .pls-promo-v02-media img")];
+      return images.length===3&&images.every(img=>img.complete&&img.naturalWidth===1280&&img.naturalHeight===350);
+   },null,{timeout:12000});
    for(let i=0;i<3;i++){
-     await p.getByRole("button",{name:"Banner "+(i+1)}).click();
-     await p.waitForFunction((name)=>{const img=document.querySelector(".pls-promo-v02-media img");return img && img.getAttribute("src")?.endsWith(name) && img.complete && img.naturalWidth===1280},expected[i][0],{timeout:12000});
-     const data=await slide.evaluate(img=>({src:img.currentSrc,width:img.naturalWidth,height:img.naturalHeight,complete:img.complete}));
-     assert(data.src.includes(expected[i][0]),"Slide "+i+" source mismatch "+data.src);
-     assert(data.complete&&data.width===1280&&data.height===350,"Image not loaded "+JSON.stringify(data));
+      await p.getByRole("button",{name:"Banner "+(i+1)}).click();
+      await p.waitForFunction(i=>document.querySelectorAll("#best-deals .pls-promo-v02-media")[i]?.classList.contains("is-active"),i,{timeout:6000});
+      const state=await slides.nth(i).evaluate(el=>{
+        const image=el.querySelector("img");
+        const css=getComputedStyle(el);
+        return {url:image?.currentSrc||"",opacity:css.opacity,visibility:css.visibility};
+      });
+      assert(state.url.includes(expected[i]),"Unexpected slide "+i+" source "+state.url);
+      assert.equal(state.visibility,"visible","Slide "+i+" hidden");
+      await p.waitForTimeout(520);
+      assert.equal(await slides.nth(i).evaluate(el=>getComputedStyle(el).opacity),"1","Slide "+i+" is blank");
+      await banner.screenshot({path:output+"/best-deals-slide-"+(i+1)+".png"});
    }
    await p.getByRole("button",{name:"Banner 1"}).click();
-   await p.waitForFunction(()=>document.querySelector('#best-deals .pls-promo-pages button[aria-current="true"]')?.getAttribute("aria-label")==="Banner 2",null,{timeout:9000});
-   return "All 3 assets 1280×350; autoplay confirmed";
+   await p.waitForFunction(()=>document.querySelectorAll("#best-deals .pls-promo-v02-media")[1]?.classList.contains("is-active"),null,{timeout:9000});
+   return "Three visible slide screenshots + autoplay; no blank state";
  });
  await test("Wishlist adds, removes and persists removal after reload",async()=>{
    await p.locator("#new-in .pls-product-favorite").first().click();

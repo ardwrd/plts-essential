@@ -94,6 +94,8 @@ export default function PLTSRealStorefront(){
  const [color,setColor]=useState("Black");
  const [promo,setPromo]=useState(0);
  const [promoPaused,setPromoPaused]=useState(false);
+ const [promoReady,setPromoReady]=useState<boolean[]>([false,false,false]);
+ const [visiblePromo,setVisiblePromo]=useState(0);
  const [newOffset,setNewOffset]=useState(0);
  const [notification,setNotification]=useState("");
  const [newsletter,setNewsletter]=useState("");
@@ -134,6 +136,7 @@ export default function PLTSRealStorefront(){
   return()=>obs.disconnect();
  },[page,category,newOffset]);
  useEffect(()=>{if(page==="checkout")checkoutLockedRef.current=false},[page]);
+ useEffect(()=>{if(promoReady[promo])setVisiblePromo(promo)},[promo,promoReady]);
  useEffect(()=>{
    if(page!=="home"||promoPaused||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
    const timer=window.setInterval(()=>{if(document.visibilityState==="visible")setPromo(v=>(v+1)%3)},5800);
@@ -241,18 +244,21 @@ export default function PLTSRealStorefront(){
    {page==="home"&&<>
     <section className="pls-hero" aria-label="PLTS Essential hero campaign"><div className="pls-container pls-hero-content"><div className="pls-hero-left"><h1><Editorial title="MOVE FREELY."/><Editorial title="FEEL STRONGER."/></h1><p>Premium activewear and Pilates essentials designed for movement, balance, and everyday confidence.</p><form className="pls-searchbar" onSubmit={searchGo}><input value={search} onChange={e=>setSearch(e.target.value)} aria-label="Search products" placeholder="Search products, collections, and more"/><button aria-label="Search" type="submit">{icon("magnifying-glass")}</button></form><div className="pls-quick-categories"><b>SHOP BY CATEGORY</b><div>{["Leggings","Sports Bras","Sets","Props","Accessories"].map(c=><button key={c} onClick={()=>shopCategory(c==="Props"?"Props":c==="Accessories"?"Equipment":"Sportswear")}>{c}</button>)}</div></div></div><div className="pls-hero-benefits"><div>{icon("truck-fast")}<span>Official PLTS Store<small>Shop PLTS essentials</small></span></div><div>{icon("shield-halved")}<span>Secure Checkout<small>Integration planned</small></span></div><div>{icon("headset")}<span>Customer Support<small>We're here for you</small></span></div></div></div></section>
     <section className="pls-section" id="best-deals"><div className="pls-container"><SectionTitle title="BEST DEALS" description="Featured promotions and curated offers from PLTS Essential."/><div className={"pls-promo pls-reveal pls-promo-v02-slide-"+promo} aria-roledescription="carousel" aria-label="PLTS Essential Best Deals" onMouseEnter={()=>setPromoPaused(true)} onMouseLeave={()=>setPromoPaused(false)} onFocusCapture={()=>setPromoPaused(true)} onBlurCapture={()=>setPromoPaused(false)}>
-       <div key={promo} className="pls-promo-v02-media" aria-live="polite">
-         <img
-           src={["/best-deals/01-movement.webp","/best-deals/02-studio-essentials.webp","/best-deals/03-everyday-edit.webp"][promo]}
-           alt={["PLTS Essential — Move Freely campaign","PLTS Essential — Studio Essentials","PLTS Essential — The Everyday Edit"][promo]}
-           loading="eager" decoding="async"
-         />
+       {[
+         {src:"/best-deals/01-movement.webp",alt:"PLTS Essential — Move Freely campaign",title:"MOVE FREELY.",desc:"Everyday essentials for movement."},
+         {src:"/best-deals/02-studio-essentials.webp",alt:"PLTS Essential — Studio Essentials",title:"STUDIO ESSENTIALS",desc:"Made for your everyday practice."},
+         {src:"/best-deals/03-everyday-edit.webp",alt:"PLTS Essential — The Everyday Edit",title:"THE EVERYDAY EDIT",desc:"Considered pieces for every routine."}
+       ].map((banner,i)=><div key={banner.src}
+         className={"pls-promo-v02-media"+(visiblePromo===i?" is-active":"")}
+         aria-hidden={visiblePromo!==i}
+       >
+         <img src={banner.src} alt={banner.alt} loading="eager" decoding="sync"
+              fetchPriority={i===0?"high":"auto"}
+              onLoad={()=>setPromoReady(old=>old[i]?old:old.map((v,j)=>i===j?true:v))}/>
          <div className="pls-promo-v02-mobile-copy" aria-hidden="true">
-           <span>PLTS ESSENTIAL</span>
-           <h3>{["MOVE FREELY.","STUDIO ESSENTIALS","THE EVERYDAY EDIT"][promo]}</h3>
-           <p>{["Everyday essentials for movement.","Made for your everyday practice.","Considered pieces for every routine."][promo]}</p>
+           <span>PLTS ESSENTIAL</span><h3>{banner.title}</h3><p>{banner.desc}</p>
          </div>
-       </div>
+       </div>)}
        <button className="pls-button is-primary" onClick={()=>promo===0?shopCategory("Sportswear"):promo===1?shopCategory("Props"):jump("shop-the-set")}>SHOP NOW {icon("arrow-right")}</button>
       </div><div className="pls-promo-pages">{[0,1,2].map(i=><button key={i} aria-label={"Banner "+(i+1)} aria-current={promo===i} onClick={()=>setPromo(i)}/>)}</div></div></section>
     <section className="pls-section" id="new-in"><div className="pls-container"><SectionTitle title="NEW IN" description="Fresh arrivals selected from the latest PLTS Essential collection."><div className="pls-arrows"><button aria-label="Previous products" onClick={()=>setNewOffset(n=>(n+3)%4)}>{icon("angle-left")}</button><button aria-label="Next products" onClick={()=>setNewOffset(n=>(n+1)%4)}>{icon("angle-right")}</button></div></SectionTitle><div className="pls-grid4 pls-reveal">{[...DATA.slice(0,4).slice(newOffset),...DATA.slice(0,4).slice(0,newOffset)].map(p=>card(p))}</div><div className="pls-center"><button className="pls-button is-outline" onClick={()=>shopCategory("All")}>VIEW ALL PRODUCTS {icon("arrow-right")}</button></div></div></section>

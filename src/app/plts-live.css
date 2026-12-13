@@ -390,3 +390,21 @@
  #best-deals .pls-promo>.pls-button{right:15px;bottom:15px}
 }
 @media(prefers-reduced-motion:reduce){#best-deals .pls-promo-v02-media{animation:none!important}}
+
+
+/* Best Deals V02 blank-slide fix: all three assets stay mounted. Crossfade only
+   after the next image has loaded; never remove the currently visible image. */
+#best-deals .pls-promo-v02-media{
+  opacity:0;visibility:hidden;z-index:1;animation:none!important;
+  transition:opacity 440ms cubic-bezier(.22,.7,.27,1),visibility 0s linear 440ms;
+}
+#best-deals .pls-promo-v02-media.is-active{
+  opacity:1;visibility:visible;z-index:2;
+  transition:opacity 440ms cubic-bezier(.22,.7,.27,1),visibility 0s linear 0s;
+}
+#best-deals .pls-promo-v02-media>img{
+  display:block;width:100%;height:100%;object-fit:fill;
+}
+@media(prefers-reduced-motion:reduce){
+  #best-deals .pls-promo-v02-media{transition:none!important}
+}
