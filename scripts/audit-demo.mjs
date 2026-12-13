@@ -388,6 +388,66 @@ try {
      assert.equal(await page.locator(".r08-cols article h2").innerText(),request);
    }finally{await c.close()}
  });
+ await test("R08 payment scenarios preserve cart and exclude unpaid attempts from paid order queue",async()=>{
+   const c=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:"reduce"});
+   try{
+     const page=await c.newPage();
+     await page.goto(base+"/#product?id=flow",{waitUntil:"domcontentloaded"});
+     await page.getByRole("button",{name:/ADD TO BAG/}).first().click();
+     for(const scenario of ["pending","failed","expired"]){
+       await page.goto(base+"/#checkout",{waitUntil:"domcontentloaded"});
+       for(const [name,value] of Object.entries({first:"Demo",last:"Customer",email:"demo@example.test",phone:"081234567890",address:"Demo street",city:"Semarang",province:"Central Java",postal:"50166"}))
+         await page.locator("input[name='"+name+"']").fill(value);
+       await page.getByRole("combobox",{name:"Payment simulation"}).selectOption(scenario);
+       await page.getByRole("button",{name:/PLACE DEMO ORDER/}).click();
+       await page.waitForURL("**/#payment-"+scenario+"?id=*");
+       const attempt=await page.evaluate(()=>JSON.parse(sessionStorage.getItem("plts.demo.paymentAttempt.v1")||"null"));
+       assert.equal(attempt.payment,scenario);
+       await page.getByText(attempt.id,{exact:true}).waitFor();
+       assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("plts.demo.onlineOrders.v1")||"[]").length),0);
+       await page.reload();
+       await page.getByText(attempt.id,{exact:true}).waitFor();
+       if(scenario==="pending"){
+         await page.getByRole("button",{name:"CHECK PAYMENT STATUS"}).click();
+         await page.getByText("Payment is still pending. No funds were collected.",{exact:true}).waitFor();
+       }
+       await page.screenshot({path:output+"/checkout-scenario-"+scenario+".png",animations:"disabled"});
+       await page.goto(base+"/#cart",{waitUntil:"domcontentloaded"});
+       await page.locator(".pls-cart-line").first().waitFor();
+     }
+   }finally{await c.close()}
+ });
+ await test("R08 account profile and address fields survive session reload",async()=>{
+   const c=await browser.newContext({viewport:{width:390,height:844},reducedMotion:"reduce"});
+   try{
+     const page=await c.newPage();
+     await page.goto(base+"/#edit-profile",{waitUntil:"domcontentloaded"});
+     await page.locator('input[name="name"]').fill("Example Customer");
+     await page.locator('input[name="email"]').fill("fictional@example.test");
+     await page.locator('input[name="phone"]').fill("0000000000");
+     await page.getByRole("button",{name:"SAVE CHANGES",exact:true}).click();
+     await page.getByText("Demo profile updated.",{exact:true}).waitFor();
+     await page.reload();
+     await page.waitForFunction(()=>document.querySelector('input[name="name"]')?.value==="Example Customer");
+     await page.goto(base+"/#edit-address",{waitUntil:"domcontentloaded"});
+     await page.getByLabel("Address label").selectOption("Other");
+     await page.getByLabel("Recipient name").fill("Example Recipient");
+     await page.getByLabel("Phone number").fill("0000000000");
+     await page.getByLabel("Province").selectOption("Central Java");
+     await page.getByLabel("City / district").selectOption("Semarang");
+     await page.getByLabel("Postal code").fill("50166");
+     await page.getByLabel("Street address").fill("Fictional address 1");
+     await page.getByLabel("Set as default delivery address").check();
+     await page.getByRole("button",{name:"SAVE ADDRESS",exact:true}).click();
+     await page.waitForURL("**/#address-book");
+     await page.getByText("Fictional address 1",{exact:true}).waitFor();
+     await page.reload();
+     await page.getByText("Fictional address 1",{exact:true}).waitFor();
+     await page.locator(".r07-panel").first().getByRole("button",{name:"EDIT",exact:true}).click();
+     await page.waitForFunction(()=>document.querySelector('input[name="street"]')?.value==="Fictional address 1");
+     assert.equal(await page.getByLabel("City / district").inputValue(),"Semarang");
+   }finally{await c.close()}
+ });
 }finally{
  await fs.writeFile(output+"/results.json",JSON.stringify(results,null,2));
  await browser.close();
