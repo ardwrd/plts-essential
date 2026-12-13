@@ -347,3 +347,22 @@
  #best-deals .pls-promo>.pls-button{right:15px;bottom:15px}
 }
 @media(prefers-reduced-motion:reduce){#best-deals .pls-promo-scene{animation:none}}
+
+/* Wishlist: explicit remove affordance, integrated with the product card panel. */
+.pls-wishlist-remove{
+ display:flex;align-items:center;justify-content:center;gap:7px;
+ width:100%;min-height:35px;margin-top:7px;padding:8px 7px 6px;
+ border:0;border-top:1px solid #e8e5e1;background:transparent;
+ color:#776c64;font-family:"Plus Jakarta Sans",Arial,sans-serif;
+ font-size:9px;font-weight:700;letter-spacing:.035em;
+ transition:color 220ms var(--pls-ease),background-color 220ms var(--pls-ease);
+}
+.pls-wishlist-remove i{font-size:11px;transition:transform 260ms var(--pls-ease)}
+@media(hover:hover) and (pointer:fine){
+ .pls-wishlist-remove:hover{color:#2b2724;background:#faf8f6}
+ .pls-wishlist-remove:hover i{transform:rotate(90deg)}
+}
+.pls-wishlist-remove:active{background:#ede9e4}
+@media(max-width:700px){
+ .pls-wishlist-remove{font-size:8px;gap:5px;letter-spacing:0;min-height:38px}
+}
