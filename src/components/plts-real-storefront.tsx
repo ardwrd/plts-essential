@@ -104,6 +104,7 @@ export default function PLTSRealStorefront(){
  const [orderTotal,setOrderTotal]=useState(0);
  const [navigator,setNavigator]=useState(false);
  const toastTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+ const checkoutLockedRef=useRef(false);
  const current=getProduct(selectedId);
  const count=cart.reduce((n,item)=>n+item.quantity,0);
  const subtotal=cart.reduce((n,l)=>n+getProduct(l.id).price*l.quantity,0);
@@ -130,6 +131,7 @@ export default function PLTSRealStorefront(){
   document.querySelectorAll(".pls-reveal").forEach((el,i)=>{(el as HTMLElement).style.setProperty("--delay",((i%4)*45)+"ms");obs.observe(el)});
   return()=>obs.disconnect();
  },[page,category,newOffset]);
+ useEffect(()=>{if(page==="checkout")checkoutLockedRef.current=false},[page]);
  const jump=(id:string)=>{if(page!=="home"){go("home");setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"}),35)}else document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"});setMenu(false)};
  const shopCategory=(cat:Category)=>{setCategory(cat);setQuery("");setSizeFilters([]);go(cat==="All"?"shop":"category")};
  const chooseProduct=(p:Product)=>{setSelectedId(p.id);setColor(p.colors[0]);setSize(p.sizes[0]);go("product")};
@@ -151,8 +153,72 @@ export default function PLTSRealStorefront(){
  const changeQty=(key:string,delta:number)=>setCart(old=>old.map(l=>l.key===key?{...l,quantity:Math.max(0,l.quantity+delta)}:l).filter(l=>l.quantity>0));
  const searchGo=(e:React.FormEvent)=>{e.preventDefault();setQuery(search);setCategory("All");go("shop")};
  const submitOrder=(e:React.FormEvent<HTMLFormElement>)=>{
-  e.preventDefault();if(!cart.length){toast("Shopping bag is empty");return}
-  setOrderId("PLTS-DEMO-"+Date.now().toString().slice(-6));setOrderTotal(total);setCart([]);setCouponValid(false);go("confirmation");
+  e.preventDefault();
+  if(checkoutLockedRef.current)return;
+  if(!cart.length){toast("Shopping bag is empty");return}
+  checkoutLockedRef.current=true;
+  try{
+    const queueKey="plts.demo.onlineOrders.v1";
+    const rawQueue=JSON.parse(localStorage.getItem(queueKey)??"[]") as unknown;
+    if(!Array.isArray(rawQueue))throw new Error("Antrean order demo tidak valid.");
+    const queue=rawQueue as Array<{id?:string;payment?:string;items?:Array<{productId:string;color:string;size:string;qty:number}>}>;
+    const items=cart.map(l=>({productId:l.id,color:l.color,size:l.size,qty:l.quantity}));
+    if(items.some(x=>!DATA.some(p=>p.id===x.productId&&p.colors.includes(x.color)&&p.sizes.includes(x.size))||!Number.isSafeInteger(x.qty)||x.qty<1)){
+      throw new Error("Ada varian produk yang tidak dikenali admin. Periksa keranjang.");
+    }
+    // Read-only stock check. The admin is the only owner of its stock state.
+    // Reserve paid orders still in the queue but not yet imported by admin.
+    const rawAdmin=localStorage.getItem("plts.admin.demo.v3");
+    if(rawAdmin){
+      const admin=JSON.parse(rawAdmin) as {
+        variants?:Array<{pid:string;color:string;size:string;stock:number}>;
+        orders?:Array<{id:string}>;
+      };
+      if(Array.isArray(admin.variants)){
+        const imported=new Set((Array.isArray(admin.orders)?admin.orders:[]).map(x=>x.id));
+        for(const item of items){
+          const variant=admin.variants.find(v=>v.pid===item.productId&&v.color===item.color&&v.size===item.size);
+          if(!variant)throw new Error("Varian "+getProduct(item.productId).name+" belum ada di katalog admin.");
+          const outstanding=queue.filter(o=>o.payment==="Paid"&&o.id&&!imported.has(o.id))
+            .flatMap(o=>Array.isArray(o.items)?o.items:[])
+            .filter(x=>x.productId===item.productId&&x.color===item.color&&x.size===item.size)
+            .reduce((n,x)=>n+(Number.isSafeInteger(x.qty)?x.qty:0),0);
+          if(item.qty>Number(variant.stock)-outstanding){
+            throw new Error("Stok demo "+getProduct(item.productId).name+" ("+item.color+"/"+item.size+") tidak mencukupi.");
+          }
+        }
+      }
+    }
+    const d=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    const part=(type:string)=>d.find(x=>x.type===type)?.value??"";
+    const orderDate=part("year")+"-"+part("month")+"-"+part("day");
+    const paymentMethods:Record<string,string>={va:"Virtual Account",qris:"QRIS",ewallet:"E-wallet",transfer:"Bank Transfer"};
+    const timestamp=Date.now();
+    let id="PLTS-DEMO-"+timestamp;
+    let serial=1;
+    while(queue.some(o=>o.id===id)){id="PLTS-DEMO-"+timestamp+"-"+serial;serial++}
+    const demoOrder={
+      id,
+      customer:"Demo customer", // never persist email, phone or address
+      payment:"Paid" as const, // simulated payment; admin deducts stock on import
+      method:paymentMethods[payment]??"Virtual Account",
+      date:orderDate,
+      shipping:shipCost,
+      discount,
+      items
+    };
+    // Commit the paid order before clearing the storefront cart. If storage fails,
+    // checkout stays open so the customer can retry without losing products.
+    localStorage.setItem(queueKey,JSON.stringify([...queue,demoOrder]));
+    setOrderId(id);
+    setOrderTotal(total);
+    setCart([]);
+    setCouponValid(false);
+    go("confirmation");
+  }catch(err){
+    toast(err instanceof Error?err.message:"Pesanan belum tersimpan. Ulangi checkout.");
+    checkoutLockedRef.current=false;
+  }
  };
  const showInfo=(name:string)=>{setDescription(name);setDialog("info")};
  return <div className="pls-store">
@@ -189,7 +255,7 @@ export default function PLTSRealStorefront(){
    {page==="wishlist"&&<section className="pls-container pls-page"><div className="pls-breadcrumb"><button onClick={()=>go("home")}>Home</button>{icon("angle-right")}<span>Wishlist</span></div><h1><Editorial title="WISHLIST"/></h1><p className="pls-muted">{wishlist.length} saved products</p>{wishlist.length?<div className="pls-grid4">{wishlist.map(id=>card(getProduct(id)))}</div>:<div className="pls-empty">{icon("heart",true)}<h3>Your wishlist is empty</h3><p>Save your favorite PLTS pieces here.</p><button className="pls-button is-primary" onClick={()=>shopCategory("All")}>DISCOVER PRODUCTS</button></div>}</section>}
    {page==="cart"&&<section className="pls-container pls-page"><div className="pls-breadcrumb"><button onClick={()=>go("home")}>Home</button>{icon("angle-right")}<span>Shopping Bag</span></div><h1><Editorial title="SHOPPING BAG"/></h1><div className="pls-cart-layout"><div>{cart.length?cart.map(l=>{const p=getProduct(l.id);return <article className="pls-cart-line" key={l.key}><button className="pls-cart-image" onClick={()=>chooseProduct(p)}><Photo productId={p.id}/></button><div className="pls-cart-info"><button className="pls-cart-name" onClick={()=>chooseProduct(p)}>{p.name}</button><p>{l.color} / {l.size}</p><button className="pls-remove" onClick={()=>setCart(a=>a.filter(x=>x.key!==l.key))}>REMOVE</button></div><div className="pls-cart-amount"><strong>{fmt(p.price*l.quantity)}</strong><div className="pls-quantity"><button disabled={l.quantity<=1} aria-label="Decrease quantity" onClick={()=>changeQty(l.key,-1)}>−</button><output>{l.quantity}</output><button aria-label="Increase quantity" onClick={()=>changeQty(l.key,1)}>+</button></div></div></article>}):<div className="pls-empty"><h3>Your bag is empty</h3><p>Choose your next PLTS essential.</p><button className="pls-button is-primary" onClick={()=>shopCategory("All")}>SHOP ALL</button></div>}</div><aside className="pls-summary"><h3>ORDER SUMMARY</h3><div><span>Subtotal ({count} items)</span><b>{fmt(subtotal)}</b></div><div><span>Shipping</span><span>At checkout</span></div><div className="pls-total"><b>TOTAL</b><strong>{fmt(subtotal)}</strong></div><button className="pls-button is-primary pls-full" disabled={!cart.length} onClick={()=>go("checkout")}>PROCEED TO CHECKOUT {icon("arrow-right")}</button><button className="pls-continue" onClick={()=>shopCategory("All")}>CONTINUE SHOPPING</button><p>This is a simulation — no real payment.</p></aside></div></section>}
    {page==="checkout"&&<section className="pls-container pls-page"><div className="pls-breadcrumb"><button onClick={()=>go("cart")}>Shopping Bag</button>{icon("angle-right")}<span>Checkout</span></div><h1><Editorial title="CHECKOUT"/></h1>{!cart.length?<div className="pls-empty"><h3>Your bag is empty</h3><button className="pls-button is-primary" onClick={()=>shopCategory("All")}>SHOP NOW</button></div>:<form className="pls-checkout-layout" onSubmit={submitOrder}><div className="pls-checkout-fields"><h3>CONTACT INFORMATION</h3><div className="pls-field-grid">{[["First Name","first","text"],["Last Name","last","text"],["Email","email","email"],["Phone","phone","tel"]].map(v=><label key={v[1]}>{v[0]}<input required type={v[2]} name={v[1]} placeholder={v[0]} minLength={v[1]==="phone"?8:undefined}/></label>)}</div><h3>SHIPPING ADDRESS</h3><div className="pls-field-grid">{[["Address","address"],["City","city"],["Province","province"],["Postal Code","postal"]].map(v=><label key={v[1]}>{v[0]}<input required name={v[1]} placeholder={v[0]}/></label>)}</div><h3>SHIPPING METHOD</h3><div className="pls-pay-options">{[["standard","Regular shipping",18000],["express","Express shipping",35000]].map(v=><label key={v[0]}><input type="radio" name="shipping" checked={shipping===v[0]} onChange={()=>setShipping(String(v[0]))}/>{v[1]} <b>{fmt(Number(v[2]))}</b></label>)}</div><h3>PAYMENT METHOD</h3><div className="pls-pay-options">{[["va","Virtual Account"],["qris","QRIS"],["ewallet","E-wallet"],["transfer","Bank Transfer"]].map(v=><label key={v[0]}><input type="radio" name="payment" checked={payment===v[0]} onChange={()=>setPayment(v[0])}/>{v[1]} <small>SIMULATION</small></label>)}</div><button className="pls-button is-primary pls-full pls-submit" type="submit">PLACE DEMO ORDER {icon("arrow-right")}</button></div><aside className="pls-summary"><h3>YOUR ORDER</h3>{cart.map(l=><div key={l.key}><span>{getProduct(l.id).name} × {l.quantity}</span><b>{fmt(getProduct(l.id).price*l.quantity)}</b></div>)}<div className="pls-voucher"><b>VOUCHER CODE</b><div><input aria-label="Voucher code" placeholder="Enter code" value={coupon} onChange={e=>setCoupon(e.target.value)}/><button type="button" onClick={()=>{if(coupon.trim().toUpperCase()==="PLTSDEMO"){setCouponValid(true);toast("Voucher applied, 10% demo discount")}else{setCouponValid(false);toast("Invalid code. Try PLTSDEMO")}}}>APPLY</button></div>{couponValid&&<small>PLTSDEMO · 10% applied (demo)</small>}</div><div><span>Subtotal</span><b>{fmt(subtotal)}</b></div><div><span>Shipping</span><b>{fmt(shipCost)}</b></div>{couponValid&&<div><span>Discount</span><b>−{fmt(discount)}</b></div>}<div className="pls-total"><b>TOTAL</b><strong>{fmt(total)}</strong></div><p>All transactions are simulated. No payments are collected.</p></aside></form>}</section>}
-   {page==="confirmation"&&<section className="pls-container pls-confirm"><span>{icon("check")}</span><h1><Editorial title="ORDER CONFIRMED"/></h1><p>Your demo order has been completed successfully.</p><strong>{orderId||"PLTS-DEMO"}</strong><p>Simulated amount: {fmt(orderTotal)}</p><p>No real order was created or charged.</p><div><button className="pls-button is-primary" onClick={()=>shopCategory("All")}>CONTINUE SHOPPING</button><button className="pls-button is-outline" onClick={()=>go("home")}>BACK TO HOME</button></div></section>}
+   {page==="confirmation"&&<section className="pls-container pls-confirm"><span>{icon("check")}</span><h1><Editorial title="ORDER CONFIRMED"/></h1><p>Your demo order has been completed successfully.</p><strong>{orderId||"PLTS-DEMO"}</strong><p>Simulated amount: {fmt(orderTotal)}</p><p>Pembayaran simulasi berstatus Paid. Pesanan dikirim ke Admin PLTS di browser ini; tidak ada pembayaran nyata.</p><div><button className="pls-button is-primary" onClick={()=>shopCategory("All")}>CONTINUE SHOPPING</button><button className="pls-button is-outline" onClick={()=>go("home")}>BACK TO HOME</button><a className="pls-button is-outline" href="/admin/" target="_blank" rel="noopener noreferrer">VIEW IN ADMIN {icon("arrow-up-right-from-square")}</a></div></section>}
   </main>
   <section className="pls-newsletter"><div className="pls-container"><div><h2><Editorial title="Stay in the loop"/></h2><p>New arrivals, collection updates, and PLTS stories.</p></div><form onSubmit={e=>{e.preventDefault();setSubscribed(true);toast("Demo newsletter updated — no email sent")}}><input aria-label="Newsletter email" required type="email" value={newsletter} onChange={e=>setNewsletter(e.target.value)} placeholder="Your email address"/><button type="submit" className="pls-button is-primary">{subscribed?"SUBSCRIBED":"SUBSCRIBE"}</button></form></div></section>
   <footer className="pls-footer" id="about"><div className="pls-container"><div className="pls-footer-grid"><div><button className="pls-brand" onClick={()=>go("home")}><img className="pls-brand-symbol" src="/plts-logo.svg" alt="" /><span className="pls-brand-text">PLTS<small>ESSENTIAL</small></span></button><p>Premium activewear and Pilates essentials for movement, balance, and everyday confidence.</p></div><div><b>SHOP</b>{["All Products","New In","Sportswear","Props","Socks"].map(v=><button key={v} onClick={()=>v==="New In"?jump("new-in"):shopCategory(v==="All Products"?"All":v as Category)}>{v}</button>)}</div><div><b>COLLECTION</b>{["Sportswear","Thumb Toe","Equipment"].map(v=><button key={v} onClick={()=>shopCategory(v==="Thumb Toe"?"Socks":v as Category)}>{v}</button>)}</div><div><b>ABOUT</b>{["Our Story","Brand Profile","Contact Us"].map(v=><button key={v} onClick={()=>{setDescription(v);setDialog("info")}}>{v}</button>)}</div><div><b>SUPPORT</b>{["FAQ","Shipping & Delivery","Returns & Exchanges","Payment","Privacy Policy"].map(v=><button key={v} onClick={()=>{setDescription(v);setDialog("info")}}>{v}</button>)}</div></div><div className="pls-copyright"><span>© 2026 PLTS Essential. All rights reserved.</span><span>MOVE WITH CONFIDENCE.</span></div></div></footer>
