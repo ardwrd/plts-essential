@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "prebuild": "node scripts/verify-assets.mjs",
+    "dev": "node scripts/build-r08-display.mjs && next dev",
+    "prebuild": "node scripts/build-r08-display.mjs && node scripts/verify-assets.mjs",
     "build": "next build",
     "start": "next start",
     "check": "tsc --noEmit"
