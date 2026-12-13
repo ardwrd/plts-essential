@@ -470,3 +470,22 @@
  #best-deals .pls-deal-slide-0 .pls-promo-v02-mobile-copy{color:#fff}
 }
 @media(prefers-reduced-motion:reduce){#best-deals .pls-deal-track{transition:none}}
+
+/* Collections navigation: continuous hover area, keyboard and touch support. */
+.pls-collections-nav{position:relative;display:flex;align-items:center}
+.pls-collections-trigger i{transition:transform 220ms var(--pls-ease)}
+.pls-collections-nav.is-open .pls-collections-trigger i{transform:rotate(180deg)}
+.pls-collections-dropdown{position:absolute;top:100%;left:-18px;min-width:200px;display:flex;flex-direction:column;gap:2px;padding:8px;background:#fff;border:1px solid #e9e6e3;box-shadow:0 12px 26px #00000014;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-4px);transition:opacity 180ms ease,transform 180ms ease,visibility 0s linear 180ms;z-index:45}
+.pls-collections-nav.is-open .pls-collections-dropdown{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s}
+.pls-collections-dropdown button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:20px;width:100%;padding:11px 12px;font-weight:550;line-height:1.4}
+.pls-collections-dropdown button::after{display:none}
+.pls-collections-dropdown button:hover,.pls-collections-dropdown button:focus-visible{background:#f5f3f1}
+.pls-collections-dropdown button i{font-size:9px;color:#777}
+@media(max-width:700px){
+ .pls-mobile-menu{max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}
+ .pls-mobile-collections{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows 240ms var(--pls-panel),opacity 180ms ease}
+ .pls-mobile-collections.is-open{grid-template-rows:1fr;opacity:1}
+ .pls-mobile-collections>div{min-height:0;overflow:hidden}
+ .pls-mobile-collections button{padding:12px 12px 12px 19px;font-size:12px;font-weight:500;background:#f8f7f5}
+}
+@media(prefers-reduced-motion:reduce){.pls-collections-dropdown,.pls-mobile-collections,.pls-collections-trigger i{transition:none}}
