@@ -97,6 +97,9 @@ export default function PLTSRealStorefront(){
  const [wishlist,setWishlist]=useState<string[]>([]);
  const [loaded,setLoaded]=useState(false);
  const [menu,setMenu]=useState(false);
+ const [collectionsOpen,setCollectionsOpen]=useState(false);
+ const [mobileCollections,setMobileCollections]=useState(false);
+ const collectionsRef=useRef<HTMLDivElement>(null);
  const [dialog,setDialog]=useState<Dialog>(null);
  const [quickId,setQuickId]=useState("flow");
  const [quickSize,setQuickSize]=useState("S");
@@ -135,7 +138,7 @@ export default function PLTSRealStorefront(){
  const shipCost=shipping==="express"?35000:18000;
  const discount=couponValid?Math.floor(subtotal*.1):0;
  const total=subtotal+shipCost-discount;
- const go=useCallback((p:Page,detail?:string)=>{setPage(p);setMenu(false);setNavigator(false);setDialog(null);setFilterOpen(false);window.location.hash=p+(detail?"?id="+encodeURIComponent(detail):"");window.scrollTo({top:0,behavior:"instant"})},[]);
+ const go=useCallback((p:Page,detail?:string)=>{setPage(p);setMenu(false);setCollectionsOpen(false);setMobileCollections(false);setNavigator(false);setDialog(null);setFilterOpen(false);window.location.hash=p+(detail?"?id="+encodeURIComponent(detail):"");window.scrollTo({top:0,behavior:"instant"})},[]);
  const toast=(message:string)=>{setNotification(message);if(toastTimer.current)clearTimeout(toastTimer.current);toastTimer.current=setTimeout(()=>setNotification(""),2600)};
  useEffect(()=>{
   try{setCart(JSON.parse(localStorage.getItem("plts.v3.cart")||"[]"));setWishlist(JSON.parse(localStorage.getItem("plts.v3.wish")||"[]"))}catch{}
@@ -148,7 +151,7 @@ export default function PLTSRealStorefront(){
       if(!h)setPage("home");else if(pages.includes(h as Page))setPage(h as Page);
    };
   hash();window.addEventListener("hashchange",hash);
-  const escape=(e:KeyboardEvent)=>{if(e.key==="Escape"){setMenu(false);setDialog(null);setFilterOpen(false);setNavigator(false)}};
+  const escape=(e:KeyboardEvent)=>{if(e.key==="Escape"){setMenu(false);setCollectionsOpen(false);setMobileCollections(false);setDialog(null);setFilterOpen(false);setNavigator(false)}};
   document.addEventListener("keydown",escape);
   return()=>{window.removeEventListener("hashchange",hash);document.removeEventListener("keydown",escape);if(toastTimer.current)clearTimeout(toastTimer.current)};
  },[]);
@@ -168,7 +171,8 @@ export default function PLTSRealStorefront(){
    const timer=window.setTimeout(()=>setPromo(v=>(v+1)%3),4500);
    return()=>window.clearTimeout(timer);
  },[page,promoPaused,promo]);
- const jump=(id:string)=>{if(page!=="home"){go("home");setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"}),35)}else document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"});setMenu(false)};
+ useEffect(()=>{if(!collectionsOpen)return;const outside=(e:PointerEvent)=>{if(!collectionsRef.current?.contains(e.target as Node))setCollectionsOpen(false)};document.addEventListener("pointerdown",outside);return()=>document.removeEventListener("pointerdown",outside)},[collectionsOpen]);
+ const jump=(id:string)=>{if(page!=="home"){go("home");setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"}),35)}else document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"});setMenu(false);setCollectionsOpen(false);setMobileCollections(false)};
  const shopCategory=(cat:Category)=>{setCategory(cat);setQuery("");setSizeFilters([]);go(cat==="All"?"shop":"category",cat==="All"?undefined:cat)};
  const chooseProduct=(p:Product)=>{setSelectedId(p.id);setColor(p.colors[0]);setSize(p.sizes[0]);go("product",p.id)};
  const toggleWish=(p:Product)=>{const liked=wishlist.includes(p.id);setWishlist(old=>liked?old.filter(id=>id!==p.id):[...old,p.id]);toast(liked?"Removed from wishlist":"Saved to wishlist")};
@@ -249,12 +253,12 @@ export default function PLTSRealStorefront(){
  return <div className="pls-store">
   <div className="pls-alert">PLTS ESSENTIAL <span>DESIGN PREVIEW · PRODUCT PRICES AND TRANSACTIONS ARE SIMULATED</span></div>
   <header className="pls-header"><div className="pls-container pls-header-body">
-   <button type="button" className="pls-header-icon pls-menu-button" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-label={menu?"Close menu":"Open menu"}>{icon(menu?"xmark":"bars")}</button>
+   <button type="button" className="pls-header-icon pls-menu-button" onClick={()=>{setMenu(!menu);setMobileCollections(false)}} aria-expanded={menu} aria-label={menu?"Close menu":"Open menu"}>{icon(menu?"xmark":"bars")}</button>
    <button className="pls-brand" onClick={()=>go("home")} aria-label="PLTS Essential Homepage"><img className="pls-brand-symbol" src="/plts-logo.svg" alt="" /><span className="pls-brand-text">PLTS<small>ESSENTIAL</small></span></button>
-   <nav className="pls-nav"><button onClick={()=>shopCategory("All")}>Shop</button><button onClick={()=>jump("new-in")}>New In</button><button onClick={()=>jump("collections")}>Collections {icon("angle-down")}</button><button onClick={()=>jump("thumb-toe")}>Thumb Toe</button><button onClick={()=>go("about")} aria-current={page==="about"?"page":undefined}>About</button></nav>
+   <nav className="pls-nav"><button onClick={()=>shopCategory("All")}>Shop</button><button onClick={()=>jump("new-in")}>New In</button><div ref={collectionsRef} className={"pls-collections-nav"+(collectionsOpen?" is-open":"")} onMouseEnter={()=>setCollectionsOpen(true)} onMouseLeave={()=>setCollectionsOpen(false)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setCollectionsOpen(false)}}><button type="button" className="pls-collections-trigger" aria-expanded={collectionsOpen} aria-controls="pls-collections-dropdown" onClick={()=>setCollectionsOpen(v=>!v)} onKeyDown={e=>{if(e.key==="ArrowDown"){e.preventDefault();setCollectionsOpen(true);requestAnimationFrame(()=>collectionsRef.current?.querySelector<HTMLButtonElement>(".pls-collections-dropdown button")?.focus())}if(e.key==="Escape")setCollectionsOpen(false)}}>Collections {icon("angle-down")}</button><div id="pls-collections-dropdown" className="pls-collections-dropdown" inert={!collectionsOpen}><button onClick={()=>jump("collections")}>All Collections {icon("angle-right")}</button>{(["Sportswear","Props","Socks","Equipment"] as Category[]).map(cat=><button key={cat} onClick={()=>shopCategory(cat)}>{cat}{icon("angle-right")}</button>)}</div></div><button onClick={()=>jump("thumb-toe")}>Thumb Toe</button><button onClick={()=>go("about")} aria-current={page==="about"?"page":undefined}>About</button></nav>
    <div className="pls-header-tools"><button className="pls-header-icon" aria-label="Search products" onClick={()=>setDialog("search")}>{icon("magnifying-glass")}</button><button className="pls-header-icon pls-account-button" aria-label="Account" onClick={()=>setDialog("account")}>{icon("user",true)}</button><button className="pls-header-icon" aria-label={"Wishlist "+wishlist.length} onClick={()=>go("wishlist")}>{icon("heart",true)}{wishlist.length>0&&<span className="pls-indicator"/>}</button><button className="pls-header-icon" aria-label={"Shopping bag "+count} onClick={()=>go("cart")}>{icon("bag-shopping")}{count>0&&<span className="pls-count">{count}</span>}</button></div>
   </div></header>
-  {menu&&<><button className="pls-scrim" aria-label="Close mobile menu" onClick={()=>setMenu(false)}/><nav className="pls-mobile-menu">{[["Shop All",()=>shopCategory("All")],["New In",()=>jump("new-in")],["Collections",()=>jump("collections")],["Thumb Toe",()=>jump("thumb-toe")],["About Us",()=>go("about")],["Wishlist",()=>go("wishlist")],["Shopping Bag",()=>go("cart")]].map(([name,act])=><button key={String(name)} onClick={act as ()=>void}>{String(name)}{icon("angle-right")}</button>)}</nav></>}
+  {menu&&<><button className="pls-scrim" aria-label="Close mobile menu" onClick={()=>{setMenu(false);setMobileCollections(false)}}/><nav className="pls-mobile-menu"><button onClick={()=>shopCategory("All")}>Shop All {icon("angle-right")}</button><button onClick={()=>jump("new-in")}>New In {icon("angle-right")}</button><button aria-expanded={mobileCollections} aria-controls="pls-mobile-collections" onClick={()=>setMobileCollections(v=>!v)}>Collections {icon(mobileCollections?"angle-up":"angle-down")}</button><div id="pls-mobile-collections" className={"pls-mobile-collections"+(mobileCollections?" is-open":"")} inert={!mobileCollections}><div><button onClick={()=>jump("collections")}>All Collections {icon("angle-right")}</button>{(["Sportswear","Props","Socks","Equipment"] as Category[]).map(cat=><button key={cat} onClick={()=>shopCategory(cat)}>{cat}{icon("angle-right")}</button>)}</div></div>{[["Thumb Toe",()=>jump("thumb-toe")],["About Us",()=>go("about")],["Wishlist",()=>go("wishlist")],["Shopping Bag",()=>go("cart")]].map(([name,act])=><button key={String(name)} onClick={act as ()=>void}>{String(name)}{icon("angle-right")}</button>)}</nav></>}
   <main className="pls-main" key={page}>
    {page==="home"&&<>
     <section className="pls-hero" aria-label="PLTS Essential hero campaign"><div className="pls-container pls-hero-content"><div className="pls-hero-left"><h1><Editorial title="MOVE FREELY."/><Editorial title="FEEL STRONGER."/></h1><p>Premium activewear and Pilates essentials designed for movement, balance, and everyday confidence.</p><form className="pls-searchbar" onSubmit={searchGo}><input value={search} onChange={e=>setSearch(e.target.value)} aria-label="Search products" placeholder="Search products, collections, and more"/><button aria-label="Search" type="submit">{icon("magnifying-glass")}</button></form><div className="pls-quick-categories"><b>SHOP BY CATEGORY</b><div>{["Leggings","Sports Bras","Sets","Props","Accessories"].map(c=><button key={c} onClick={()=>shopCategory(c==="Props"?"Props":c==="Accessories"?"Equipment":"Sportswear")}>{c}</button>)}</div></div></div><div className="pls-hero-benefits"><div>{icon("truck-fast")}<span>Official PLTS Store<small>Shop PLTS essentials</small></span></div><div>{icon("shield-halved")}<span>Secure Checkout<small>Demo payment options</small></span></div><div>{icon("headset")}<span>Customer Support<small>We're here for you</small></span></div></div></div></section>
