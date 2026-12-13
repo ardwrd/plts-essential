@@ -78,6 +78,8 @@ try {
    await p.locator(".pls-about-page").waitFor();
    await p.locator(".pls-nav button").filter({hasText:"Shop"}).click();
    await p.locator(".pls-catalog-grid").waitFor();
+   await p.locator(".pls-brand").first().click();
+   await p.locator("#new-in").waitFor();
    return "1280x520 campaign; three value columns; navigation and hash persistence";
  });
  await test("Wishlist adds, removes and persists removal after reload",async()=>{
