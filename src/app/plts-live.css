@@ -136,3 +136,39 @@
  .pls-confirm h1 .pls-editorial-svg{height:32px}
 }
 @media(prefers-reduced-motion:reduce){.pls-hero{background-attachment:scroll}}
+
+/* V5 - ORIGINAL HERO, PIXEL-PRESERVING COMPOSITION.
+   Photo was exported 1440x650 and must never be enlarged to fill 1920px screens.
+   Desktop wider than 1440px: artwork stays 1440px, pink gutters fill remaining space.
+   Mobile: the same 1440px-wide source is cropped, never enlarged. */
+.pls-hero{
+  background-color:#be1d65;
+  background-image:
+    linear-gradient(90deg,rgba(114,5,51,.11) 0%,rgba(114,5,51,0) 55%),
+    url("/hero-banner.webp?v=native-1440x650");
+  background-size:100% 100%, min(100vw,1440px) auto;
+  background-position:center center,center center;
+  background-repeat:no-repeat,no-repeat;
+}
+@media(min-width:1100px) and (max-width:1440px){
+ .pls-hero-content{min-height:45.138889vw}
+}
+@media(max-width:700px){
+ .pls-hero{
+   background-image:
+      linear-gradient(180deg,rgba(114,5,51,.24) 0%,rgba(114,5,51,.12) 50%,rgba(114,5,51,0) 100%),
+      url("/hero-banner.webp?v=native-1440x650");
+   background-size:100% 100%, 1440px 650px;
+   background-position:center center,76% bottom;
+ }
+ .pls-hero-content{min-height:790px}
+}
+/* Actual product photos: retain the approved full panel and its photo aspect ratio. */
+.pls-photo.has-photo{padding:0;overflow:hidden;border:0;background:#f5f5f5}
+.pls-photo.has-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 360ms var(--pls-panel)}
+@media(hover:hover) and (pointer:fine){
+ .pls-product-open:hover .pls-photo.has-photo img{transform:scale(1.018)}
+}
+@media(hover:none), (prefers-reduced-motion:reduce){
+ .pls-photo.has-photo img{transform:none!important}
+}
