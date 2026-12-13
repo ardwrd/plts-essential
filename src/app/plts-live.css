@@ -366,3 +366,27 @@
 @media(max-width:700px){
  .pls-wishlist-remove{font-size:8px;gap:5px;letter-spacing:0;min-height:38px}
 }
+
+
+/* Official Best Deals V02 — original reviewed, logo-accurate 1280x350 files.
+   No recreated text, unofficial wordmark or image upscaling on Desktop. */
+#best-deals .pls-promo-v02-media{position:absolute;inset:0;overflow:hidden;animation:plts-promo-v02-in 420ms cubic-bezier(.25,.7,.25,1) both}
+#best-deals .pls-promo-v02-media>img{display:block;width:100%;height:100%;object-fit:fill}
+@keyframes plts-promo-v02-in{from{opacity:.2;transform:translateX(12px)}to{opacity:1;transform:none}}
+#best-deals .pls-promo-v02-mobile-copy{display:none}
+#best-deals .pls-promo>.pls-button{position:absolute;right:25px;bottom:25px;z-index:4;border-radius:3px}
+#best-deals .pls-promo-pages button{min-width:19px;min-height:16px;position:relative;background:transparent}
+#best-deals .pls-promo-pages button::before{content:"";position:absolute;inset:6px 0 7px;background:#d9d7d4;transition:background 220ms,width 220ms}
+#best-deals .pls-promo-pages button[aria-current=true]::before{background:#38332e}
+@media(max-width:700px){
+ #best-deals .pls-promo-v02-media>img{object-fit:cover;object-position:95% center}
+ #best-deals .pls-promo-v02-media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#f5f2ecbb 0%,#f5f2ec55 45%,transparent 75%)}
+ #best-deals .pls-promo-v02-slide-0 .pls-promo-v02-media::after{background:linear-gradient(180deg,#4a3936cc 0%,#4a393655 49%,transparent 77%)}
+ #best-deals .pls-promo-v02-mobile-copy{position:absolute;z-index:2;top:24px;left:19px;right:17px;display:block;color:#2b2621}
+ #best-deals .pls-promo-v02-slide-0 .pls-promo-v02-mobile-copy{color:#fff}
+ #best-deals .pls-promo-v02-mobile-copy span{font-size:9px;letter-spacing:.12em;font-weight:700}
+ #best-deals .pls-promo-v02-mobile-copy h3{font-family:"After Regular","After","Plus Jakarta Sans",Arial,sans-serif;font-size:26px;font-weight:750;line-height:1.05;letter-spacing:-.035em;margin:13px 0 11px;max-width:310px}
+ #best-deals .pls-promo-v02-mobile-copy p{font-size:11px;line-height:1.55;max-width:210px}
+ #best-deals .pls-promo>.pls-button{right:15px;bottom:15px}
+}
+@media(prefers-reduced-motion:reduce){#best-deals .pls-promo-v02-media{animation:none!important}}

@@ -36,13 +36,23 @@ try {
    return "1280×350, x=80";
  });
  await p.screenshot({path:output+"/desktop-home.png",fullPage:true});
- await test("Best Deals slides visibly change, not just selected dot",async()=>{
-   assert.equal((await p.locator(".pls-promo-copy h3").innerText()).trim(),"MOVE FREELY.");
-   await p.getByRole("button",{name:"Banner 2"}).click();
-   assert.equal(await p.getByRole("button",{name:"Banner 2"}).getAttribute("aria-current"),"true");
-   assert.equal((await p.locator(".pls-promo-copy h3").innerText()).trim(),"GRIP SOCKS");
-   await p.getByRole("button",{name:"Banner 3"}).click();
-   assert.equal((await p.locator(".pls-promo-copy h3").innerText()).trim(),"SHOP THE SET");
+ await test("Three official Best Deals images load, rotate and preserve layout",async()=>{
+   const slide=p.locator(".pls-promo-v02-media img");
+   const expected=[
+     ["01-movement.webp","MOVE FREELY."],
+     ["02-studio-essentials.webp","STUDIO ESSENTIALS"],
+     ["03-everyday-edit.webp","THE EVERYDAY EDIT"]
+   ];
+   for(let i=0;i<3;i++){
+     await p.getByRole("button",{name:"Banner "+(i+1)}).click();
+     await slide.waitFor();
+     const data=await slide.evaluate(img=>({src:img.currentSrc,width:img.naturalWidth,height:img.naturalHeight,complete:img.complete}));
+     assert(data.src.includes(expected[i][0]),"Slide "+i+" source mismatch "+data.src);
+     assert(data.complete&&data.width===1280&&data.height===350,"Image not loaded "+JSON.stringify(data));
+   }
+   await p.getByRole("button",{name:"Banner 1"}).click();
+   await p.waitForFunction(()=>document.querySelector('#best-deals .pls-promo-pages button[aria-current="true"]')?.getAttribute("aria-label")==="Banner 2",null,{timeout:9000});
+   return "All 3 assets 1280×350; autoplay confirmed";
  });
  await test("Wishlist adds, removes and persists removal after reload",async()=>{
    await p.locator("#new-in .pls-product-favorite").first().click();
