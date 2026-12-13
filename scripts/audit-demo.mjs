@@ -45,7 +45,7 @@ try {
    ];
    for(let i=0;i<3;i++){
      await p.getByRole("button",{name:"Banner "+(i+1)}).click();
-     await slide.waitFor();
+     await p.waitForFunction((name)=>{const img=document.querySelector(".pls-promo-v02-media img");return img && img.getAttribute("src")?.endsWith(name) && img.complete && img.naturalWidth===1280},expected[i][0],{timeout:12000});
      const data=await slide.evaluate(img=>({src:img.currentSrc,width:img.naturalWidth,height:img.naturalHeight,complete:img.complete}));
      assert(data.src.includes(expected[i][0]),"Slide "+i+" source mismatch "+data.src);
      assert(data.complete&&data.width===1280&&data.height===350,"Image not loaded "+JSON.stringify(data));
