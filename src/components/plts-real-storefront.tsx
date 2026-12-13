@@ -21,7 +21,7 @@ const DATA:Product[]=[
 const fmt=(n:number)=>"Rp"+n.toLocaleString("id-ID");
 const getProduct=(id:string)=>DATA.find(x=>x.id===id)??DATA[0];
 const pages:Page[]=["home","shop","category","product","wishlist","cart","checkout","confirmation"];
-const icon=(name:string,regular=false)=><i aria-hidden="true" className={(regular?"fa-regular fa-":"fa-solid fa-")+name}/>;
+const icon=(name:string,regular=false)=><i aria-hidden="true" className={(name==="instagram"?"fa-brands fa-":regular?"fa-regular fa-":"fa-solid fa-")+name}/>;
 function Photo({label="PLACE FOTO",className=""}:{label?:string;className?:string}){
  return <div className={"pls-photo "+className}>{icon("camera")}<span>{label}</span><small>FOTO PRODUK MENYUSUL</small></div>;
 }
