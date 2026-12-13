@@ -36,9 +36,13 @@ try {
    return "1280×350, x=80";
  });
  await p.screenshot({path:output+"/desktop-home.png",fullPage:true});
- await test("Best Deals pagination works",async()=>{
+ await test("Best Deals slides visibly change, not just selected dot",async()=>{
+   assert.equal((await p.locator(".pls-promo-copy h3").innerText()).trim(),"MOVE FREELY.");
    await p.getByRole("button",{name:"Banner 2"}).click();
    assert.equal(await p.getByRole("button",{name:"Banner 2"}).getAttribute("aria-current"),"true");
+   assert.equal((await p.locator(".pls-promo-copy h3").innerText()).trim(),"GRIP SOCKS");
+   await p.getByRole("button",{name:"Banner 3"}).click();
+   assert.equal((await p.locator(".pls-promo-copy h3").innerText()).trim(),"SHOP THE SET");
  });
  await test("Wishlist saves item",async()=>{
    await p.locator("#new-in .pls-product-favorite").first().click();
