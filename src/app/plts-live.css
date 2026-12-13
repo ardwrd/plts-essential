@@ -53,3 +53,30 @@
 .pls-brand img.pls-brand-symbol{display:block;width:37px;height:37px;object-fit:contain;transform:none;flex:0 0 auto}
 .pls-brand:hover img.pls-brand-symbol{transform:none}
 @media(max-width:700px){.pls-brand img.pls-brand-symbol{width:29px;height:29px}}
+
+/* Mobile Thumb Toe: readable horizontal product rail instead of three squeezed cards. */
+@media(max-width:700px){
+ .pls-thumb .pls-thumb-cards{
+   display:grid!important;grid-auto-flow:column;grid-auto-columns:177px;
+   grid-template-columns:none!important;gap:12px!important;
+   overflow-x:auto;overscroll-behavior-inline:contain;
+   scroll-snap-type:x mandatory;scrollbar-width:none;
+   padding:0 2px 9px;align-items:stretch;
+ }
+ .pls-thumb .pls-thumb-cards::-webkit-scrollbar{display:none}
+ .pls-thumb .pls-thumb-cards .pls-product-card{scroll-snap-align:start}
+ .pls-thumb .pls-thumb-cards .pls-product-open .pls-photo{height:170px}
+ .pls-thumb .pls-thumb-cards .pls-product-meta{padding:11px}
+ .pls-thumb .pls-thumb-cards .pls-product-title{font-size:11px!important}
+ .pls-thumb .pls-thumb-cards .pls-product-price{font-size:11px}
+ .pls-thumb .pls-thumb-cards .pls-product-bag{width:29px;height:29px;font-size:14px}
+}
+/* Touch: use native press acknowledgement only, not sticky mouse-hover states. */
+@media(hover:none) and (pointer:coarse){
+ .pls-header-icon:hover i,.pls-product-favorite:hover i,.pls-product-bag:hover,
+ .pls-arrows button:hover,.pls-collection:hover,.pls-button:hover i{
+   transform:none!important;
+ }
+ .pls-button:active,.pls-quick-categories button:active,.pls-collection:active{transform:scale(.98)}
+ .pls-header-icon:active i,.pls-product-favorite:active i,.pls-product-bag:active{transform:scale(.92)!important}
+}
