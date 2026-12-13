@@ -317,10 +317,20 @@ try {
        const dlg=page.getByRole("dialog",{name:"Size Guide"});
        await dlg.waitFor();
        assert.equal(await dlg.locator("tbody tr").count(),5);
+       await dlg.evaluate(async el=>{await Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})))});
        const box=await dlg.boundingBox();assert(box);
-       assert(width===1440?Math.abs(box.width-660)<3:Math.abs(box.width-390)<3);
-       if(width===390)assert(Math.abs(box.y+box.height-height)<3,"Mobile sheet not anchored at bottom");
+       const target=width===1440?660:390;
+       assert(Math.abs(box.width-target)<3,"Size Guide "+width+": expected "+target+", actual "+JSON.stringify(box));
+       if(width===390)assert(Math.abs(box.y+box.height-height)<3,"Mobile sheet not anchored at bottom: "+JSON.stringify(box));
        await page.screenshot({path:output+"/size-guide-"+width+".png"});
+       await dlg.getByRole("button",{name:"DONE"}).click();
+       await dlg.waitFor({state:"hidden"});
+       await page.goto(base+"/#product?id=sculpt",{waitUntil:"domcontentloaded"});
+       await page.getByRole("button",{name:/Size Guide/}).first().click();
+       await dlg.waitFor();
+       assert((await dlg.innerText()).includes("Sculpt Leggings"),"Incorrect product selected in Size Guide");
+       assert((await dlg.locator("tbody tr").count())>0,"Sculpt sizes not shown");
+       await page.screenshot({path:output+"/size-guide-sculpt-"+width+".png",animations:"disabled"});
        await dlg.getByRole("button",{name:"DONE"}).click();
        await dlg.waitFor({state:"hidden"});
      }finally{await c.close()}
