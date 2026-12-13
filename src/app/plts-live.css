@@ -48,3 +48,8 @@
 }
 @media(hover:none){.pls-product-card:hover,.pls-collection:hover{transform:none;box-shadow:none}.pls-social-post>span{display:none}.pls-product-arrow{display:none}.pls-header-icon:hover i{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.pls-store *, .pls-store *:before,.pls-store *:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}.pls-reveal{opacity:1!important;transform:none!important}}
+
+/* Preserve the supplied PLTS emblem's geometry and proportions. */
+.pls-brand img.pls-brand-symbol{display:block;width:37px;height:37px;object-fit:contain;transform:none;flex:0 0 auto}
+.pls-brand:hover img.pls-brand-symbol{transform:none}
+@media(max-width:700px){.pls-brand img.pls-brand-symbol{width:29px;height:29px}}
