@@ -46,6 +46,12 @@ jobs:
           grab "https://thumbtoe.shop/web/product/big/202505/80a4390daaa68948ac7682bfc36e8a94.jpg" "public/thumbtoe/featured-01.jpg"
           grab "https://thumbtoe.shop/web/product/small/202610/71edcf3ec9f856fb6a28f284cd48a966.jpg" "public/thumbtoe/featured-02.jpg"
           grab "https://thumbtoe.shop/web/product/small/202601/243bc111641e03901808cb03c551ddfd.jpg" "public/thumbtoe/featured-03.jpg"
+      - name: Generate PLTS mobile editorial Hero
+        run: |
+          python3 -m pip install --quiet --disable-pip-version-check Pillow
+          python3 scripts/build_mobile_hero.py
+          test -s public/hero-mobile.webp
+          file public/hero-mobile.webp
       - name: Prepare fidelity SVG and build
         env:
           NEXT_PUBLIC_SITE_BASE_PATH: "" # Custom domain: plts.astakula.com
