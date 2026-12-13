@@ -20,6 +20,32 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Download approved Thumb Toe product images
+        shell: bash
+        run: |
+          mkdir -p public/thumbtoe
+          grab() {
+            local url="$1" dest="$2"
+            if curl -fLsS --compressed --connect-timeout 10 --max-time 30 --retry 2 \
+              -A "Mozilla/5.0 (compatible; PLTS-Essential-Demo/1.0)" \
+              "$url" -o "$dest"; then
+              local content_type
+              content_type=$(file --brief --mime-type "$dest")
+              case "$content_type" in
+                image/jpeg|image/png|image/webp)
+                  echo "OK: $dest ($(wc -c < "$dest") bytes; $content_type)" ;;
+                *)
+                  echo "::warning::Invalid source content-type for $dest: $content_type"
+                  rm -f "$dest" ;;
+              esac
+            else
+              echo "::warning::Could not mirror $url; client-side original URL fallback remains available"
+              rm -f "$dest"
+            fi
+          }
+          grab "https://thumbtoe.shop/web/product/big/202505/80a4390daaa68948ac7682bfc36e8a94.jpg" "public/thumbtoe/featured-01.jpg"
+          grab "https://thumbtoe.shop/web/product/small/202610/71edcf3ec9f856fb6a28f284cd48a966.jpg" "public/thumbtoe/featured-02.jpg"
+          grab "https://thumbtoe.shop/web/product/small/202601/243bc111641e03901808cb03c551ddfd.jpg" "public/thumbtoe/featured-03.jpg"
       - name: Prepare fidelity SVG and build
         env:
           NEXT_PUBLIC_SITE_BASE_PATH: "" # Custom domain: plts.astakula.com
