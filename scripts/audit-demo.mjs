@@ -20,6 +20,10 @@ try {
    assert.equal(response.status(),200);
    await p.locator(".pls-store").waitFor();
  });
+ await test("Storefront demo launcher removed on desktop",async()=>{
+   assert.equal(await p.locator(".pls-demo-button,.pls-demo-panel").count(),0);
+   assert.equal(await p.getByRole("button",{name:"DEMO",exact:true}).count(),0);
+ });
  await test("Desktop Hero 1440 by 650",async()=>{
    const rect=await p.locator(".pls-hero").boundingBox();
    assert(rect,"No Hero");
@@ -231,6 +235,7 @@ try {
      const m=await mobile.newPage();m.setDefaultTimeout(12000);
      await m.goto(base+"/",{waitUntil:"domcontentloaded"});
      await m.locator(".pls-store").waitFor();
+     assert.equal(await m.locator(".pls-demo-button,.pls-demo-panel").count(),0,"Mobile demo launcher must be absent");
      const rect=await m.locator("#best-deals .pls-promo").boundingBox();
      assert(rect,"Mobile Best Deals not found");
      assert(Math.abs(rect.width-350)<2&&Math.abs(rect.height-350)<2,"Mobile Best Deals "+rect.width+"×"+rect.height);
@@ -257,6 +262,16 @@ try {
 
      return "350×350, no horizontal overflow, menu to catalogue";
    }finally{await mobile.close()}
+ });
+ await test("R07/R08 routes available without demo launcher",async()=>{
+   const routes=["thumb-toe","new-arrivals","best-deals","search-results","login","register","forgot-password","reset-password","my-account","edit-profile","address-book","edit-address","order-history","order-detail","order-tracking","payment-pending","payment-failed","payment-expired","return-request","return-status","contact","faq","shipping-delivery","returns-policy","privacy-policy","terms-conditions","payment-info","not-found","maintenance"];
+   for(const route of routes){
+     await p.goto(base+"/#"+route,{waitUntil:"domcontentloaded"});
+     const selector=routes.indexOf(route)<4?".pls-catalog-grid":routes.indexOf(route)<18?".r07":".plts-r08";
+     await p.locator(selector).waitFor();
+     assert.equal(await p.locator(".pls-demo-button,.pls-demo-panel").count(),0);
+   }
+   return routes.length+" routes checked";
  });
 }finally{
  await fs.writeFile(output+"/results.json",JSON.stringify(results,null,2));
