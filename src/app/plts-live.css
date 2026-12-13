@@ -489,3 +489,17 @@
  .pls-mobile-collections button{padding:12px 12px 12px 19px;font-size:12px;font-weight:500;background:#f8f7f5}
 }
 @media(prefers-reduced-motion:reduce){.pls-collections-dropdown,.pls-mobile-collections,.pls-collections-trigger i{transition:none}}
+
+
+/* R08: same outline-based typography strategy as the deployed Homepage. */
+.pls-display-outline{display:block;width:auto;height:1em;max-width:100%;object-fit:contain;object-position:left center;flex-shrink:1}
+.pls-discovery h1 .pls-display-outline,.r07 h1 .pls-display-outline,.plts-r08 h1 .pls-display-outline{height:44px}
+.pd-copy h2 .pls-display-outline{height:48px}
+.pd-body>h2 .pls-display-outline{height:36px}
+.r07-auth-brand h2 .pls-display-outline{height:32px}
+.r07 h2 .pls-display-outline{height:28px}
+.r07-center h2 .pls-display-outline,.r08-center h1 .pls-display-outline{margin-inline:auto;object-position:center}
+.r07,.plts-r08,.pls-discovery{font-family:"Plus Jakarta Sans",Arial,sans-serif}
+.r07 button,.r07 input,.r07 select,.plts-r08 button,.plts-r08 input,.plts-r08 select,.plts-r08 textarea{font-family:inherit}
+.pls-modal h3{font-family:"Plus Jakarta Sans",Arial,sans-serif;font-weight:600;line-height:1.3}
+@media(max-width:767px){.pls-discovery h1 .pls-display-outline,.r07 h1 .pls-display-outline,.plts-r08 h1 .pls-display-outline{height:32px}.pd-copy h2 .pls-display-outline{height:28px}.pd-body>h2 .pls-display-outline{height:26px}.r07 h2 .pls-display-outline{height:24px}}
