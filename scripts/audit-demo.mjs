@@ -39,29 +39,39 @@ try {
  await test("Best Deals: 3 images visible on click and auto-rotate without blank",async()=>{
    const banner=p.locator("#best-deals .pls-promo");
    await banner.scrollIntoViewIfNeeded();
-   const slides=p.locator("#best-deals .pls-promo-v02-media");
+   const slides=p.locator("#best-deals .pls-deal-slide");
    assert.equal(await slides.count(),3,"All three banners must be mounted simultaneously");
    const expected=["01-movement.webp","02-studio-essentials.webp","03-everyday-edit.webp"];
    await p.waitForFunction(()=>{
-      const images=[...document.querySelectorAll("#best-deals .pls-promo-v02-media img")];
+      const images=[...document.querySelectorAll("#best-deals .pls-deal-slide img")];
       return images.length===3&&images.every(img=>img.complete&&img.naturalWidth===1280&&img.naturalHeight===350);
    },null,{timeout:12000});
+   const waitForSlide=async(i)=>{
+     await p.waitForFunction(i=>{
+       const banner=document.querySelector("#best-deals .pls-promo");
+       const slide=document.querySelectorAll("#best-deals .pls-deal-slide")[i];
+       const image=slide?.querySelector("img");
+       if(!banner||!slide||!image)return false;
+       const b=banner.getBoundingClientRect(),r=slide.getBoundingClientRect(),im=image.getBoundingClientRect();
+       const css=getComputedStyle(image);
+       return slide.getAttribute("aria-hidden")==="false"&&Math.abs(b.left-r.left)<2&&Math.abs(b.width-r.width)<2&&Math.abs(b.height-r.height)<2&&Math.abs(b.left-im.left)<2&&Math.abs(b.width-im.width)<2&&Math.abs(b.height-im.height)<2&&image.complete&&image.naturalWidth>0&&css.visibility==="visible"&&Number(css.opacity)>0;
+     },i,{timeout:9000});
+   };
+   await p.getByRole("button",{name:"Pause banners",exact:true}).click();
    for(let i=0;i<3;i++){
-      await p.getByRole("button",{name:"Banner "+(i+1)}).click();
-      await p.waitForFunction(i=>document.querySelectorAll("#best-deals .pls-promo-v02-media")[i]?.classList.contains("is-active"),i,{timeout:6000});
-      const state=await slides.nth(i).evaluate(el=>{
-        const image=el.querySelector("img");
-        const css=getComputedStyle(el);
-        return {url:image?.currentSrc||"",opacity:css.opacity,visibility:css.visibility};
-      });
-      assert(state.url.includes(expected[i]),"Unexpected slide "+i+" source "+state.url);
-      assert.equal(state.visibility,"visible","Slide "+i+" hidden");
-      await p.waitForTimeout(520);
-      assert.equal(await slides.nth(i).evaluate(el=>getComputedStyle(el).opacity),"1","Slide "+i+" is blank");
-      await banner.screenshot({path:output+"/best-deals-slide-"+(i+1)+".png"});
+     await p.getByRole("button",{name:"Banner "+(i+1),exact:true}).click();
+     await waitForSlide(i);
+     const url=await slides.nth(i).locator("img").evaluate(img=>img.currentSrc);
+     assert(url.includes(expected[i]),"Unexpected slide "+i+" source "+url);
+     assert.equal(await p.getByRole("button",{name:"Banner "+(i+1),exact:true}).getAttribute("aria-current"),"true");
+     await banner.screenshot({path:output+"/best-deals-slide-"+(i+1)+".png"});
    }
-   await p.getByRole("button",{name:"Banner 1"}).click();
-   await p.waitForFunction(()=>document.querySelectorAll("#best-deals .pls-promo-v02-media")[1]?.classList.contains("is-active"),null,{timeout:9000});
+   await p.getByRole("button",{name:"Banner 1",exact:true}).click();
+   await waitForSlide(0);
+   await p.getByRole("button",{name:"Play banners",exact:true}).click();
+   await waitForSlide(1);
+   await waitForSlide(2);
+   await waitForSlide(0);
    return "Three visible slide screenshots + autoplay; no blank state";
  });
  await test("About Us Desktop and Mobile navigation / editorial content",async()=>{
