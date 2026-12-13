@@ -172,3 +172,70 @@
 @media(hover:none), (prefers-reduced-motion:reduce){
  .pls-photo.has-photo img{transform:none!important}
 }
+
+/* V6 — Desktop Hero follows the 1440x650 SVG artboard, never the full browser width.
+   On 1920 screens, the section itself is centered at 1440; there are no extended pink gutters.
+   The 1440x650 photo is displayed at its native size, without upscaling. */
+@media(min-width:701px){
+ .pls-hero{
+   display:block;
+   width:100%;
+   max-width:1440px;
+   height:650px;
+   min-height:650px;
+   margin-left:auto;
+   margin-right:auto;
+   background-size:100% 100%,1440px 650px;
+   background-position:center center,center center;
+   background-repeat:no-repeat;
+ }
+ .pls-hero .pls-hero-content{height:650px;min-height:650px}
+}
+@media(max-width:700px){
+ .pls-hero{width:100%;max-width:100%;height:790px;min-height:790px;margin-inline:auto}
+ .pls-hero .pls-hero-content{height:790px;min-height:790px}
+}
+/* No 'photo coming soon' text or wireframe placeholders at presentation time.
+   Neutral PLTS brand surfaces are used where approved photography isn't available. */
+.pls-photo.pls-brand-image{
+ border:0;
+ background:linear-gradient(140deg,#f5f3f0 0%,#eeebe7 54%,#e7e1d9 100%);
+}
+.pls-photo-brand{
+ font:400 26px/1.1 Georgia,serif;
+ letter-spacing:.17em;
+ color:#ab9d8c;
+ text-align:center;
+}
+.pls-photo-brand small{
+ display:block;
+ margin-top:7px;
+ font:600 8px/1.2 "Plus Jakarta Sans",Arial,sans-serif;
+ letter-spacing:.29em;
+}
+/* Five photographic, square editorial tiles instead of transparent fake social cards. */
+.pls-social-post{
+ display:block;
+ position:relative;
+ min-width:0;
+ aspect-ratio:1/1;
+ overflow:hidden;
+ border:0;
+ background:#eee8e4;
+}
+.pls-social-post>img{
+ display:block;
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transform:scale(1);
+ transition:transform 380ms var(--pls-panel),filter 260ms var(--pls-ease);
+}
+@media(hover:hover) and (pointer:fine){
+ .pls-social-post:hover>img,.pls-social-post:focus-visible>img{transform:scale(1.025);filter:brightness(.94)}
+}
+@media(hover:none), (prefers-reduced-motion:reduce){
+ .pls-social-post>img{transform:none!important;transition:none!important}
+}
