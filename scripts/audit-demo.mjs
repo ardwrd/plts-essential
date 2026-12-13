@@ -92,6 +92,22 @@ try {
    await p.locator("#new-in").waitFor();
    return "1280x520 campaign; three value columns; navigation and hash persistence";
  });
+ await test("Desktop Collections dropdown opens on hover and routes to category",async()=>{
+   const trigger=p.locator(".pls-collections-trigger");
+   await trigger.hover();
+   const dropdown=p.locator("#pls-collections-dropdown");
+   await dropdown.getByRole("button",{name:"Sportswear",exact:true}).click();
+   await p.locator(".pls-catalog-grid").waitFor();
+   assert(p.url().includes("#category?id=Sportswear"),"Wrong Collections category URL");
+   assert.equal(await p.locator(".pls-catalog-grid .pls-product-card").count(),6,"Unexpected Sportswear catalogue");
+   await p.locator(".pls-brand").first().click();
+   await p.locator("#new-in").waitFor();
+   await trigger.hover();
+   await p.waitForFunction(()=>document.querySelector(".pls-collections-trigger")?.getAttribute("aria-expanded")==="true");
+   await p.keyboard.press("Escape");
+   assert.equal(await trigger.getAttribute("aria-expanded"),"false");
+   return "Hover, category routing, and Escape";
+ });
  await test("Wishlist adds, removes and persists removal after reload",async()=>{
    await p.locator("#new-in .pls-product-favorite").first().click();
    await p.locator(".pls-header-tools button[aria-label^='Wishlist']").click();
@@ -223,8 +239,11 @@ try {
      await m.screenshot({path:output+"/mobile-home.png",fullPage:true});
      await m.locator(".pls-menu-button").click();
      await m.locator(".pls-mobile-menu").waitFor();
-     await m.locator(".pls-mobile-menu button").first().click();
+     await m.locator(".pls-mobile-menu > button").filter({hasText:"Collections"}).click();
+     await m.locator("#pls-mobile-collections").getByRole("button",{name:"Socks",exact:true}).click();
      await m.locator(".pls-catalog-grid").waitFor();
+     assert(m.url().includes("#category?id=Socks"),"Wrong mobile Collections category URL");
+     assert.equal(await m.locator(".pls-catalog-grid .pls-product-card").count(),3,"Unexpected Socks catalogue");
      await m.screenshot({path:output+"/mobile-catalog.png",fullPage:true});
      await m.locator(".pls-menu-button").click();
      await m.locator(".pls-mobile-menu button").filter({hasText:"About Us"}).click();
