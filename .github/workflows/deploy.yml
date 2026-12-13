@@ -24,6 +24,11 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_BASE_PATH: "" # Custom domain: plts.astakula.com
         run: npm run build
+      - name: Verify exported Next.js site
+        run: |
+          test -s out/index.html
+          test -d out/_next/static
+          echo "Next.js static HTML and JS assets ready for GitHub Pages"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
