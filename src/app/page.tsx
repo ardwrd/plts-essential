@@ -1,2 +1,2 @@
-import { StorefrontDemo } from "@/components/storefront-demo";
-export default function Home(){return <StorefrontDemo/>}
+import PLTSRealStorefront from "@/components/plts-real-storefront";
+export default function Home(){return <PLTSRealStorefront/>}
