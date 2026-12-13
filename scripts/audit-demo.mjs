@@ -360,6 +360,34 @@ try {
      assert(await p.getByText("PAYMENT",{exact:true}).first().isVisible());
    }finally{await c.close()}
  });
+ await test("R08 interactions: size filter, customer care mobile, return request persistence",async()=>{
+   const c=await browser.newContext({viewport:{width:390,height:844},reducedMotion:"reduce"});
+   try{
+     const page=await c.newPage();
+     await page.goto(base+"/#new-arrivals",{waitUntil:"domcontentloaded"});
+     await page.locator(".pd-filter").click();
+     const size=page.getByRole("button",{name:"Filter size M",exact:true});
+     await size.click();assert.equal(await size.getAttribute("aria-pressed"),"true");
+     await size.click();assert.equal(await size.getAttribute("aria-pressed"),"false");
+     await page.goto(base+"/#faq",{waitUntil:"domcontentloaded"});
+     await page.getByRole("combobox",{name:"FAQ topic"}).selectOption("Shipping");
+     assert(await page.getByText("How can I change my delivery address?",{exact:true}).isVisible());
+     await page.goto(base+"/#privacy-policy",{waitUntil:"domcontentloaded"});
+     await page.getByRole("combobox",{name:"Customer care pages"}).selectOption("terms-conditions");
+     await page.waitForURL("**/#terms-conditions");
+     await page.goto(base+"/#return-request",{waitUntil:"domcontentloaded"});
+     await page.locator('select[name="reason"]').selectOption("Wrong size");
+     await page.locator('select[name="resolution"]').selectOption("Exchange");
+     await page.getByLabel("Additional details").fill("Fictional demo request");
+     await page.getByRole("button",{name:"SUBMIT REQUEST",exact:true}).click();
+     await page.waitForURL("**/#return-status");
+     await page.getByText("REQUEST RECEIVED",{exact:true}).waitFor();
+     const request=await page.locator(".r08-cols article h2").innerText();
+     await page.reload();
+     await page.getByText("REQUEST RECEIVED",{exact:true}).waitFor();
+     assert.equal(await page.locator(".r08-cols article h2").innerText(),request);
+   }finally{await c.close()}
+ });
 }finally{
  await fs.writeFile(output+"/results.json",JSON.stringify(results,null,2));
  await browser.close();
