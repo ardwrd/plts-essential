@@ -107,6 +107,46 @@ try {
    await a.screenshot({path:output+"/admin-after-order.png",fullPage:true});
    return "Stock "+start+" → "+variant.stock;
  });
+ await test("Admin POS sale deducts shared inventory",async()=>{
+   const admin=await ctx.newPage();
+   await admin.goto(base+"/admin/",{waitUntil:"domcontentloaded"});
+   const before=await admin.evaluate(()=>JSON.parse(localStorage.getItem("plts.admin.demo.v3")));
+   const v=before.variants.find(x=>x.pid==="flow"&&x.color==="Black"&&x.size==="S");
+   assert(v&&v.stock>=1,"POS test variant out of stock");
+   const previousIds=new Set(before.orders.map(o=>o.id));
+   await admin.locator('[data-page="Point of Sale"]').click();
+   await admin.locator('[data-action="pick:flow"]').click();
+   await admin.locator('#dialog select[name="vid"]').selectOption(v.id);
+   await admin.locator('#dialog button[type="submit"]').click();
+   await admin.locator('[data-action="checkout"]').click();
+   await admin.locator('#dialog button[type="submit"]').click();
+   const after=await admin.evaluate(()=>JSON.parse(localStorage.getItem("plts.admin.demo.v3")));
+   const newOffline=after.orders.find(o=>o.channel==="Offline"&&!previousIds.has(o.id));
+   assert(newOffline,"POS sale not added");
+   assert.equal(newOffline.payment,"Paid");
+   assert.equal(after.variants.find(x=>x.id===v.id).stock,v.stock-1,"POS did not subtract stock");
+   await admin.screenshot({path:output+"/admin-pos.png",fullPage:true});
+   return newOffline.id+" stock "+v.stock+" → "+(v.stock-1);
+ });
+ await test("Admin Payments settles pending order and deducts stock",async()=>{
+   const admin=await ctx.newPage();
+   await admin.goto(base+"/admin/",{waitUntil:"domcontentloaded"});
+   const before=await admin.evaluate(()=>JSON.parse(localStorage.getItem("plts.admin.demo.v3")));
+   const pending=before.orders.find(o=>o.id==="PLTS-1083");
+   assert(pending&&pending.payment==="Pending","No pending seed order for payment test");
+   const vid=pending.lines[0].vid;
+   const stock=before.variants.find(v=>v.id===vid).stock;
+   assert(stock>=pending.lines[0].qty,"Pending seed order lacks stock");
+   await admin.locator('[data-page="Payments"]').click();
+   await admin.locator('[data-action="payment-demo:PLTS-1083"]').click();
+   await admin.locator('#dialog button[type="submit"]').click();
+   const after=await admin.evaluate(()=>JSON.parse(localStorage.getItem("plts.admin.demo.v3")));
+   const updated=after.orders.find(o=>o.id==="PLTS-1083");
+   assert.equal(updated.payment,"Paid");
+   assert.equal(updated.status,"Processing");
+   assert.equal(after.variants.find(v=>v.id===vid).stock,stock-pending.lines[0].qty);
+   return "Pending → Paid; stock "+stock+" → "+(stock-pending.lines[0].qty);
+ });
  await p.screenshot({path:output+"/desktop-confirmation.png",fullPage:true});
  await test("Mobile Best Deals 350 by 350 and menu works",async()=>{
    const mobile=await browser.newContext({...devices["iPhone 13"],viewport:{width:390,height:844},deviceScaleFactor:1});
