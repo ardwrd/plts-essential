@@ -525,3 +525,6 @@
 @keyframes pls-size-guide-sheet-in{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 @media(max-width:767px){.pls-modal-shade:has(.pls-size-guide){padding:0;place-items:end center}.pls-modal.pls-size-guide{width:100vw;max-width:100%;animation:pls-size-guide-sheet-in var(--pls-panel-time) var(--pls-panel)}}
 @media(prefers-reduced-motion:reduce){.pls-modal.pls-size-guide{animation:none}}
+
+/* Checkout demo outcomes use the existing form styling. */
+.pls-demo-payment-choice{display:grid;gap:8px;margin:20px 0;font-size:12px;font-weight:600}.pls-demo-payment-choice select{width:100%;min-height:44px;border:1px solid #dedbd7;border-radius:2px;background:#fff;padding:10px 14px;color:#202020;font:inherit;font-weight:400}
