@@ -64,6 +64,22 @@ try {
    await p.waitForFunction(()=>document.querySelectorAll("#best-deals .pls-promo-v02-media")[1]?.classList.contains("is-active"),null,{timeout:9000});
    return "Three visible slide screenshots + autoplay; no blank state";
  });
+ await test("About Us Desktop and Mobile navigation / editorial content",async()=>{
+   await p.locator(".pls-nav button").filter({hasText:"About"}).click();
+   await p.locator(".pls-about-page").waitFor();
+   assert.equal(await p.locator(".pls-about-values article").count(),3);
+   assert(await p.getByText("Pieces for an active routine.").isVisible());
+   const photo=await p.locator(".pls-about-campaign img").evaluate(el=>({complete:el.complete,naturalWidth:el.naturalWidth}));
+   assert(photo.complete&&photo.naturalWidth>0,"About campaign image failed");
+   const box=await p.locator(".pls-about-campaign").boundingBox();
+   assert(box&&Math.abs(box.width-1280)<2&&Math.abs(box.height-520)<2,"About campaign geometry mismatch");
+   await p.screenshot({path:output+"/desktop-about.png",fullPage:true});
+   await p.reload({waitUntil:"domcontentloaded"});
+   await p.locator(".pls-about-page").waitFor();
+   await p.locator(".pls-nav button").filter({hasText:"Shop"}).click();
+   await p.locator(".pls-catalog-grid").waitFor();
+   return "1280x520 campaign; three value columns; navigation and hash persistence";
+ });
  await test("Wishlist adds, removes and persists removal after reload",async()=>{
    await p.locator("#new-in .pls-product-favorite").first().click();
    await p.locator(".pls-header-tools button[aria-label^='Wishlist']").click();
@@ -198,6 +214,16 @@ try {
      await m.locator(".pls-mobile-menu button").first().click();
      await m.locator(".pls-catalog-grid").waitFor();
      await m.screenshot({path:output+"/mobile-catalog.png",fullPage:true});
+     await m.locator(".pls-menu-button").click();
+     await m.locator(".pls-mobile-menu button").filter({hasText:"About Us"}).click();
+     await m.locator(".pls-about-page").waitFor();
+     assert.equal(await m.locator(".pls-about-values article").count(),3);
+     const campaign=await m.locator(".pls-about-campaign").boundingBox();
+     assert(campaign&&Math.abs(campaign.width-390)<2,"Mobile About image must be 390px edge-to-edge");
+     const aboutWidth=await m.evaluate(()=>document.documentElement.scrollWidth);
+     assert(aboutWidth<=390,"About horizontal overflow "+aboutWidth);
+     await m.screenshot({path:output+"/mobile-about.png",fullPage:true});
+
      return "350×350, no horizontal overflow, menu to catalogue";
    }finally{await mobile.close()}
  });

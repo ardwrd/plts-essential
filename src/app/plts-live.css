@@ -408,3 +408,44 @@
 @media(prefers-reduced-motion:reduce){
   #best-deals .pls-promo-v02-media{transition:none!important}
 }
+
+
+/* About Us: responsive reconstruction from 07_about.svg desktop 1440 and mobile 390.
+   Shared header/footer are not duplicated; only the body geometry is reproduced.
+   Imagery is an approved original PLTS campaign image instead of PLACE FOTO. */
+.pls-about-page{width:100%;color:#26221f;background:#fff}
+.pls-about-intro{background:#f7f7f7;padding:28px 0 28px}
+.pls-about-intro .pls-breadcrumb{padding:0;margin:0 0 16px}
+.pls-about-title{margin:0;line-height:1}
+.pls-about-title .pls-editorial-svg{display:block;width:250px;max-width:100%;height:auto}
+.pls-about-content{padding-top:30px;padding-bottom:116px}
+.pls-about-campaign{height:520px;overflow:hidden;background:#eee5de}
+.pls-about-campaign img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;transition:transform 800ms cubic-bezier(.16,.6,.23,1)}
+@media(hover:hover) and (pointer:fine){
+  .pls-about-campaign:hover img{transform:scale(1.008)}
+}
+.pls-about-narrative{margin-top:56px}
+.pls-about-narrative h2{font-weight:400;margin:0 0 28px;line-height:1.16}
+.pls-about-narrative picture,.pls-about-narrative picture img{display:block;width:min(635px,100%);height:auto}
+.pls-about-narrative p{max-width:535px;font-size:15px;line-height:1.75;color:#545454;margin:0}
+.pls-about-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px;margin-top:85px}
+.pls-about-values article{border-top:1px solid #dedbd7;padding-top:24px}
+.pls-about-values h3{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:400;letter-spacing:-.025em;line-height:1.2;margin:0 0 14px}
+.pls-about-values p{font-family:"Plus Jakarta Sans",Arial,sans-serif;color:#686868;font-size:12px;line-height:1.7;margin:0}
+@media(max-width:700px){
+ .pls-about-intro{padding:22px 0 28px}
+ .pls-about-intro .pls-breadcrumb{font-size:11px;margin:0 0 20px}
+ .pls-about-title .pls-editorial-svg{width:210px}
+ .pls-about-content{padding-top:0;padding-bottom:90px;width:100%}
+ .pls-about-campaign{width:100%;height:370px}
+ .pls-about-campaign img{object-position:82% center}
+ .pls-about-narrative{padding:0 20px;margin-top:50px}
+ .pls-about-narrative picture,.pls-about-narrative picture img{width:min(335px,100%)}
+ .pls-about-narrative h2{margin-bottom:24px}
+ .pls-about-narrative p{font-size:13px;line-height:1.75;max-width:350px}
+ .pls-about-values{display:flex;flex-direction:column;gap:0;margin:70px 20px 0}
+ .pls-about-values article{padding:25px 0 30px}
+ .pls-about-values h3{font-size:22px}
+ .pls-about-values p{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.pls-about-campaign img{transition:none!important;transform:none!important}}
