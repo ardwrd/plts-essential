@@ -44,10 +44,19 @@ try {
    await p.getByRole("button",{name:"Banner 3"}).click();
    assert.equal((await p.locator(".pls-promo-copy h3").innerText()).trim(),"SHOP THE SET");
  });
- await test("Wishlist saves item",async()=>{
+ await test("Wishlist adds, removes and persists removal after reload",async()=>{
    await p.locator("#new-in .pls-product-favorite").first().click();
    await p.locator(".pls-header-tools button[aria-label^='Wishlist']").click();
-   assert((await p.locator(".pls-product-card").count())>0);
+   assert.equal(await p.locator(".pls-product-card").count(),1,"Saved product missing");
+   const remove=p.locator(".pls-wishlist-remove").first();
+   assert(await remove.isVisible(),"Remove button not visible");
+   await remove.click();
+   await p.locator(".pls-empty").waitFor();
+   assert.equal(await p.locator(".pls-product-card").count(),0,"Item still visible");
+   await p.waitForFunction(()=>JSON.parse(localStorage.getItem("plts.v3.wish")||"[]").length===0);
+   await p.reload({waitUntil:"domcontentloaded"});
+   await p.locator(".pls-empty").waitFor();
+   assert.equal(await p.locator(".pls-product-card").count(),0,"Removed item returned after reload");
  });
  await test("Catalogue sorting and product selection",async()=>{
    await p.locator(".pls-nav button").first().click();
