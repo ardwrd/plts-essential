@@ -77,6 +77,16 @@ function otherHotspots(key:Screen,v:Viewport):H[]{
  ];
  return [];
 }
+type HotspotMotion="none"|"nav"|"icon"|"product"|"action";
+function hotspotMotion(h:H,viewport:Viewport):HotspotMotion{
+ const headerHeight=viewport==="Mobile"?74:102;
+ if(h.kind==="detail"||h.kind==="cart-item")return "product";
+ if(h.kind==="wishlist"||h.kind==="add"||h.kind==="menu"||h.kind==="search")return "icon";
+ if(h.kind==="cart"&&h.y<headerHeight)return "icon";
+ if(h.y<headerHeight&&["shop","home-new","category","home-thumb"].includes(h.kind))return "nav";
+ if(h.kind==="home")return "none";
+ return "action";
+}
 export function StorefrontDemo(){
  const [screen,setScreen]=useState<Screen>("home");
  const [forceViewport,setForceViewport]=useState<"auto"|Viewport>("auto");
@@ -132,7 +142,12 @@ export function StorefrontDemo(){
    <div key={screen+viewport} className="visual-layer screen-fade">
     <img className="master-artwork" src={imgSrc} width={dimensions.w} height={dimensions.h} alt={`PLTS Essential ${meta.label} — master SVG ${viewport}`} draggable={false}/>
     <div className="layer-hotspots" aria-label={`Interaksi demo ${meta.label}`}>
-     {hotspots.map((h,i)=><button key={i} className="hotspot" type="button" aria-label={h.label??`${h.kind} ${h.item!==undefined?h.item+1:""}`} style={{left:`${100*h.x/dimensions.w}%`,top:`${100*h.y/dimensions.h}%`,width:`${100*h.w/dimensions.w}%`,height:`${100*h.h/dimensions.h}%`}} onClick={()=>onHotspot(h)}/>)}
+     {hotspots.map((h,i)=><button key={i} className="hotspot" type="button"
+      data-motion={hotspotMotion(h,viewport)}
+      aria-label={h.label??`${h.kind} ${h.item!==undefined?h.item+1:""}`}
+      aria-pressed={h.kind==="wishlist"&&h.item!==undefined?wish.includes(productNames[h.item]??demoProduct):undefined}
+      style={{left:`${100*h.x/dimensions.w}%`,top:`${100*h.y/dimensions.h}%`,width:`${100*h.w/dimensions.w}%`,height:`${100*h.h/dimensions.h}%`}}
+      onClick={(e)=>{const target=e.currentTarget;target.dataset.justClicked="true";window.setTimeout(()=>{delete target.dataset.justClicked},280);onHotspot(h)}}/>)}
     </div>
    </div>
   </main>
