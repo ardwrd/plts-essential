@@ -17,7 +17,7 @@ for(const file of files){
  }
 }
 const titles=["THUMB TOE","NEW ARRIVALS","BEST DEALS","SEARCH RESULTS","SIGN IN","CREATE ACCOUNT","FORGOT PASSWORD","RESET PASSWORD","MY ACCOUNT","EDIT PROFILE","ADDRESS BOOK","ADD / EDIT ADDRESS","ORDER HISTORY","ORDER DETAILS","TRACK ORDER","PAYMENT PENDING","PAYMENT FAILED","PAYMENT EXPIRED","REQUEST A RETURN","RETURN STATUS","CONTACT US","FAQ","SHIPPING & DELIVERY","RETURNS & EXCHANGES","PRIVACY POLICY","TERMS & CONDITIONS","PAYMENT INFORMATION","PAGE NOT FOUND","WE’LL BE BACK SOON","WE'LL BE BACK SOON","GRIP. MOVE.","REPEAT.","GRIP. MOVE. REPEAT.","SHOP GRIP SOCKS","THE STUDIO EDIT","SHOP THE OFFERS","MOVE WITH","CONFIDENCE.","Welcome back.","Awaiting payment","Payment expired","Payment unsuccessful"];
-const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+(s===s.toUpperCase()?"-upper":"-mixed");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 fs.mkdirSync("public/typography/r08",{recursive:true});
 const partial=[];
