@@ -136,6 +136,18 @@ export default function PLTSRealStorefront(){
   return()=>obs.disconnect();
  },[page,category,newOffset]);
  useEffect(()=>{if(page==="checkout")checkoutLockedRef.current=false},[page]);
+ useEffect(()=>{
+   if(page!=="home")return;
+   const nodes=Array.from(document.querySelectorAll<HTMLImageElement>("#best-deals .pls-promo-v02-media>img"));
+   const cleanup: Array<()=>void>=[];
+   nodes.forEach((img,i)=>{
+     const markReady=()=>{if(img.naturalWidth>0)setPromoReady(old=>old[i]?old:old.map((value,index)=>index===i?true:value))};
+     img.addEventListener("load",markReady);
+     if(img.complete)markReady(); // cached images can finish loading before React hydration
+     cleanup.push(()=>img.removeEventListener("load",markReady));
+   });
+   return()=>cleanup.forEach(fn=>fn());
+ },[page]);
  useEffect(()=>{if(promoReady[promo])setVisiblePromo(promo)},[promo,promoReady]);
  useEffect(()=>{
    if(page!=="home"||promoPaused||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
