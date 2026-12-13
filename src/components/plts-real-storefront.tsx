@@ -114,8 +114,6 @@ export default function PLTSRealStorefront(){
  const [color,setColor]=useState("Black");
  const [promo,setPromo]=useState(0);
  const [promoPaused,setPromoPaused]=useState(false);
- const [promoReady,setPromoReady]=useState<boolean[]>([false,false,false]);
- const [visiblePromo,setVisiblePromo]=useState(0);
  const [newOffset,setNewOffset]=useState(0);
  const [notification,setNotification]=useState("");
  const [newsletter,setNewsletter]=useState("");
@@ -166,23 +164,10 @@ export default function PLTSRealStorefront(){
  },[page,category,newOffset]);
  useEffect(()=>{if(page==="checkout")checkoutLockedRef.current=false},[page]);
  useEffect(()=>{
-   if(page!=="home")return;
-   const nodes=Array.from(document.querySelectorAll<HTMLImageElement>("#best-deals .pls-promo-v02-media>img"));
-   const cleanup: Array<()=>void>=[];
-   nodes.forEach((img,i)=>{
-     const markReady=()=>{if(img.naturalWidth>0)setPromoReady(old=>old[i]?old:old.map((value,index)=>index===i?true:value))};
-     img.addEventListener("load",markReady);
-     if(img.complete)markReady(); // cached images can finish loading before React hydration
-     cleanup.push(()=>img.removeEventListener("load",markReady));
-   });
-   return()=>cleanup.forEach(fn=>fn());
- },[page]);
- useEffect(()=>{if(promoReady[promo])setVisiblePromo(promo)},[promo,promoReady]);
- useEffect(()=>{
    if(page!=="home"||promoPaused||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-   const timer=window.setInterval(()=>{if(document.visibilityState==="visible")setPromo(v=>(v+1)%3)},5800);
-   return()=>window.clearInterval(timer);
- },[page,promoPaused]);
+   const timer=window.setTimeout(()=>setPromo(v=>(v+1)%3),4500);
+   return()=>window.clearTimeout(timer);
+ },[page,promoPaused,promo]);
  const jump=(id:string)=>{if(page!=="home"){go("home");setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"}),35)}else document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"});setMenu(false)};
  const shopCategory=(cat:Category)=>{setCategory(cat);setQuery("");setSizeFilters([]);go(cat==="All"?"shop":"category",cat==="All"?undefined:cat)};
  const chooseProduct=(p:Product)=>{setSelectedId(p.id);setColor(p.colors[0]);setSize(p.sizes[0]);go("product",p.id)};
@@ -273,24 +258,22 @@ export default function PLTSRealStorefront(){
   <main className="pls-main" key={page}>
    {page==="home"&&<>
     <section className="pls-hero" aria-label="PLTS Essential hero campaign"><div className="pls-container pls-hero-content"><div className="pls-hero-left"><h1><Editorial title="MOVE FREELY."/><Editorial title="FEEL STRONGER."/></h1><p>Premium activewear and Pilates essentials designed for movement, balance, and everyday confidence.</p><form className="pls-searchbar" onSubmit={searchGo}><input value={search} onChange={e=>setSearch(e.target.value)} aria-label="Search products" placeholder="Search products, collections, and more"/><button aria-label="Search" type="submit">{icon("magnifying-glass")}</button></form><div className="pls-quick-categories"><b>SHOP BY CATEGORY</b><div>{["Leggings","Sports Bras","Sets","Props","Accessories"].map(c=><button key={c} onClick={()=>shopCategory(c==="Props"?"Props":c==="Accessories"?"Equipment":"Sportswear")}>{c}</button>)}</div></div></div><div className="pls-hero-benefits"><div>{icon("truck-fast")}<span>Official PLTS Store<small>Shop PLTS essentials</small></span></div><div>{icon("shield-halved")}<span>Secure Checkout<small>Demo payment options</small></span></div><div>{icon("headset")}<span>Customer Support<small>We're here for you</small></span></div></div></div></section>
-    <section className="pls-section" id="best-deals"><div className="pls-container"><SectionTitle title="BEST DEALS" description="Featured promotions and curated offers from PLTS Essential."/><div className={"pls-promo pls-promo-v02-slide-"+visiblePromo} aria-roledescription="carousel" aria-label="PLTS Essential Best Deals" onMouseEnter={()=>setPromoPaused(true)} onMouseLeave={()=>setPromoPaused(false)} onFocusCapture={()=>setPromoPaused(true)} onBlurCapture={()=>setPromoPaused(false)}>
+    <section className="pls-section" id="best-deals"><div className="pls-container"><SectionTitle title="BEST DEALS" description="Featured promotions and curated offers from PLTS Essential."/><div className="pls-promo" aria-roledescription="carousel" aria-label="PLTS Essential Best Deals"><div className="pls-deal-track" style={{transform:`translate3d(-${promo*100}%,0,0)`}}>
        {[
          {src:"/best-deals/01-movement.webp",alt:"PLTS Essential — Move Freely campaign",title:"MOVE FREELY.",desc:"Everyday essentials for movement."},
          {src:"/best-deals/02-studio-essentials.webp",alt:"PLTS Essential — Studio Essentials",title:"STUDIO ESSENTIALS",desc:"Made for your everyday practice."},
          {src:"/best-deals/03-everyday-edit.webp",alt:"PLTS Essential — The Everyday Edit",title:"THE EVERYDAY EDIT",desc:"Considered pieces for every routine."}
        ].map((banner,i)=><div key={banner.src}
-         className={"pls-promo-v02-media"+(visiblePromo===i?" is-active":"")}
-         aria-hidden={visiblePromo!==i}
+         className={"pls-deal-slide pls-deal-slide-"+i}
+         aria-hidden={promo!==i}
        >
-         <img src={banner.src} alt={banner.alt} loading="eager" decoding="sync"
-              fetchPriority={i===0?"high":"auto"}
-              onLoad={()=>setPromoReady(old=>old[i]?old:old.map((v,j)=>i===j?true:v))}/>
+         <img src={banner.src} alt={banner.alt} loading="eager" decoding="async" fetchPriority={i===0?"high":"auto"} onError={e=>{e.currentTarget.style.visibility="hidden";e.currentTarget.parentElement?.classList.add("is-image-unavailable")}}/>
          <div className="pls-promo-v02-mobile-copy" aria-hidden="true">
            <span>PLTS ESSENTIAL</span><h3>{banner.title}</h3><p>{banner.desc}</p>
          </div>
-       </div>)}
-       <button className="pls-button is-primary" onClick={()=>visiblePromo===0?shopCategory("Sportswear"):visiblePromo===1?shopCategory("Props"):jump("shop-the-set")}>SHOP NOW {icon("arrow-right")}</button>
-      </div><div className="pls-promo-pages">{[0,1,2].map(i=><button key={i} aria-label={"Banner "+(i+1)} aria-current={visiblePromo===i} onClick={()=>setPromo(i)}/>)}</div></div></section>
+       </div>)}</div>
+       <button className="pls-button is-primary" onClick={()=>promo===0?shopCategory("Sportswear"):promo===1?shopCategory("Props"):jump("shop-the-set")}>SHOP NOW {icon("arrow-right")}</button>
+      </div><div className="pls-promo-pages">{[0,1,2].map(i=><button key={i} aria-label={"Banner "+(i+1)} aria-current={promo===i} onClick={()=>setPromo(i)}/>) }<button type="button" className="pls-deal-pause" aria-label={promoPaused?"Play banners":"Pause banners"} onClick={()=>setPromoPaused(v=>!v)}>{icon(promoPaused?"play":"pause")}</button></div></div></section>
     <section className="pls-section" id="new-in"><div className="pls-container"><SectionTitle title="NEW IN" description="Fresh arrivals selected from the latest PLTS Essential collection."><div className="pls-arrows"><button aria-label="Previous products" onClick={()=>setNewOffset(n=>(n+3)%4)}>{icon("angle-left")}</button><button aria-label="Next products" onClick={()=>setNewOffset(n=>(n+1)%4)}>{icon("angle-right")}</button></div></SectionTitle><div className="pls-grid4 pls-reveal">{[...DATA.slice(0,4).slice(newOffset),...DATA.slice(0,4).slice(0,newOffset)].map(p=>card(p))}</div><div className="pls-center"><button className="pls-button is-outline" onClick={()=>shopCategory("All")}>VIEW ALL PRODUCTS {icon("arrow-right")}</button></div></div></section>
     <div className="pls-services"><div className="pls-container">{[["bag-shopping","Curated Collections","PLTS essentials"],["shield-halved","Secure Checkout","Demo payment options"],["receipt","Order Updates","Track your order"],["headset","Customer Care","Support from PLTS"]].map(v=><div key={v[0]}>{icon(v[0])}<span><b>{v[1]}</b><small>{v[2]}</small></span></div>)}</div></div>
     <section className="pls-section" id="collections"><div className="pls-container"><SectionTitle title="COLLECTIONS" description="Find the pieces that fit your practice and your everyday."/><div className="pls-grid4 pls-reveal">{[["Sportswear","Leggings, tops, and sets"],["Props","Mats, blocks, and rings"],["Socks","Grip socks and more"],["Equipment","Studio essentials"]].map(v=><button className="pls-collection" key={v[0]} onClick={()=>shopCategory(v[0] as Category)}><Photo label={v[0]}/><span><b>{v[0]}</b><small>{v[1]}</small><strong>SHOP NOW {icon("angle-right")}</strong></span></button>)}</div></div></section>
