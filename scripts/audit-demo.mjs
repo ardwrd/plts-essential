@@ -611,6 +611,47 @@ try {
      }finally{await c.close()}
    }
  });
+ await test("R08 approved Customer Account geometry and compact order cards",async()=>{
+   for(const [width,height] of [[1440,900],[390,844]]){
+     const c=await browser.newContext({viewport:{width,height},reducedMotion:"reduce"});
+     try{
+       const page=await c.newPage();
+       await page.goto(base+"/#my-account",{waitUntil:"domcontentloaded"});
+       const cards=page.locator(".r07-account-cards .r07-panel");
+       await cards.first().waitFor();assert.equal(await cards.count(),3);
+       const boxes=await cards.evaluateAll(es=>es.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,height:e.getBoundingClientRect().height})));
+       if(width>=768)assert(boxes.every(b=>Math.abs(b.y-boxes[0].y)<2),"Expected three desktop columns");
+       else assert(boxes[1].y>=boxes[0].y+boxes[0].height,"Expected one mobile column");
+       await page.getByRole("button",{name:"EDIT PROFILE",exact:true}).click();
+       const profile=page.locator(".r07-account-form");await profile.waitFor();
+       if(width>=768)assert(Math.abs((await profile.boundingBox()).width-600)<3);
+       await page.goto(base+"/#address-book",{waitUntil:"domcontentloaded"});
+       const addresses=page.locator(".r07-address-card");await addresses.first().waitFor();
+       assert.equal(await addresses.count(),2);
+       assert(await addresses.first().getByText("Default",{exact:true}).isVisible());
+       await addresses.nth(1).getByRole("button",{name:"SET AS DEFAULT",exact:true}).click();
+       await addresses.first().getByText("Office",{exact:true}).waitFor();
+       assert(await addresses.first().getByText("Default",{exact:true}).isVisible());
+       const add=page.getByRole("button",{name:"ADD ADDRESS",exact:true});
+       if(width<768){const b=await add.boundingBox();const card=await addresses.first().boundingBox();assert(b&&card&&Math.abs(b.width-card.width)<3);}
+       await add.click();
+       const form=page.locator(".r07-address-form");await form.waitFor();
+       if(width>=768)assert(Math.abs((await form.boundingBox()).width-640)<3);
+       await page.getByRole("button",{name:"Cancel",exact:true}).click();
+       await page.waitForURL("**/#address-book");
+       await page.goto(base+"/#order-history",{waitUntil:"domcontentloaded"});
+       const orderCards=page.locator(".r07-history-card");await orderCards.first().waitFor();
+       assert.equal(await orderCards.count(),3);
+       assert.equal(await orderCards.locator(".r07-photo").count(),0);
+       await orderCards.first().getByRole("button",{name:"VIEW ORDER",exact:true}).click();
+       await page.locator(".r07-detail-items").waitFor();
+       assert(await page.locator(".r07-order-total").getByText("Subtotal",{exact:true}).isVisible());
+       await page.getByRole("button",{name:"TRACK ORDER",exact:true}).click();
+       await page.locator(".r07-timeline li.done").waitFor();
+       assert.equal(await page.locator(".r07-timeline li.previous").count(),3);
+     }finally{await c.close()}
+   }
+ });
 }finally{
  await fs.writeFile(output+"/results.json",JSON.stringify(results,null,2));
  await browser.close();
