@@ -448,6 +448,50 @@ try {
      assert.equal(await page.getByLabel("City / district").inputValue(),"Semarang");
    }finally{await c.close()}
  });
+ await test("R08 auth session, reset flow and approved order history fixtures",async()=>{
+   const c=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:"reduce"});
+   try{
+     const page=await c.newPage();
+     await page.goto(base+"/#register",{waitUntil:"domcontentloaded"});
+     await page.getByLabel("Full name",{exact:true}).fill("Example Member");
+     await page.getByLabel("Email address",{exact:true}).fill("fictional@example.test");
+     await page.getByLabel("Phone number",{exact:true}).fill("0000000000");
+     await page.locator('input[name="password"]').fill("Fictional-demo-123");
+     await page.locator('input[name="confirm"]').fill("Fictional-demo-123");
+     await page.locator('.r07-auth input[type="checkbox"]').check();
+     await page.getByRole("button",{name:"CREATE ACCOUNT",exact:true}).click();
+     await page.waitForURL("**/#my-account");
+     await page.getByText(/Example Member · Manage/).waitFor();
+     await page.getByRole("button",{name:"Sign Out",exact:true}).click();
+     await page.waitForURL("**/#login");
+     await page.getByRole("button",{name:"Forgot password?",exact:true}).click();
+     await page.getByLabel("Email address",{exact:true}).fill("fictional@example.test");
+     await page.getByRole("button",{name:"SEND RESET LINK",exact:true}).click();
+     await page.getByRole("button",{name:"PREVIEW RESET PASSWORD"}).click();
+     await page.locator('input[name="password"]').fill("Fictional-reset-123");
+     await page.locator('input[name="confirm"]').fill("Fictional-reset-123");
+     await page.getByRole("button",{name:"RESET PASSWORD",exact:true}).click();
+     await page.getByText("Demo password reset complete. You can sign in.",{exact:true}).waitFor();
+     await page.getByLabel("Email address",{exact:true}).fill("fictional@example.test");
+     await page.locator('input[name="password"]').fill("Fictional-reset-123");
+     await page.getByLabel("Remember me").check();
+     await page.getByRole("button",{name:"SIGN IN",exact:true}).click();
+     await page.waitForURL("**/#my-account");
+     assert.equal(await page.evaluate(()=>localStorage.getItem("plts.r07.rememberDemo")),"1");
+     await page.goto(base+"/#order-history",{waitUntil:"domcontentloaded"});
+     await page.locator(".r07-history-card").first().waitFor();
+     assert.equal(await page.locator(".r07-history-card").count(),3);
+     await page.getByRole("combobox",{name:"Filter order status"}).selectOption("Delivered");
+     assert.equal(await page.locator(".r07-history-card").count(),1);
+     await page.getByRole("button",{name:"VIEW ORDER",exact:true}).click();
+     await page.waitForURL("**/#order-detail?id=PLTS-1016");
+     await page.getByRole("button",{name:"TRACK ORDER",exact:true}).click();
+     await page.waitForURL("**/#order-tracking?id=PLTS-1016");
+     assert(await page.locator(".r07-status-badge").getByText("Delivered",{exact:true}).isVisible());
+     await page.getByRole("button",{name:"Sign Out",exact:true}).click();
+     assert.equal(await page.evaluate(()=>localStorage.getItem("plts.r07.rememberDemo")),null);
+   }finally{await c.close()}
+ });
 }finally{
  await fs.writeFile(output+"/results.json",JSON.stringify(results,null,2));
  await browser.close();
