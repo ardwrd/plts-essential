@@ -93,8 +93,8 @@ function ProductCard({p,liked,compact=false,removable=false,onOpen,onWish,onQuic
   </div>
  </article>;
 }
-export default function PLTSRealStorefront(){
- const [page,setPage]=useState<Page>("home");
+export default function PLTSRealStorefront({initialPage="home"}:{initialPage?:"home"|"not-found"}={}){
+ const [page,setPage]=useState<Page>(initialPage);
  const [routeDetail,setRouteDetail]=useState<string|undefined>();
  const [selectedId,setSelectedId]=useState("flow");
  const [cart,setCart]=useState<Line[]>([]);
@@ -145,17 +145,18 @@ export default function PLTSRealStorefront(){
  const shipCost=shipping==="express"?35000:18000;
  const discount=couponValid?Math.floor(subtotal*.1):0;
  const total=subtotal+shipCost-discount;
- const go=useCallback((p:Page,detail?:string)=>{setPage(p);setRouteDetail(detail);if(isDiscoveryPage(p)){setCategory(p==="thumb-toe"?"Socks":"All");setQuery(p==="search-results"?detail??"":"");setSizeFilters([]);setInStockOnly(false)}setMenu(false);setCollectionsOpen(false);setMobileCollections(false);setDialog(null);setFilterOpen(false);window.location.hash=p+(detail?"?id="+encodeURIComponent(detail):"");window.scrollTo({top:0,behavior:"instant"})},[]);
+ const go=useCallback((p:Page,detail?:string)=>{if(initialPage==="not-found"&&location.pathname!=="/"){location.assign("/#"+p+(detail?"?id="+encodeURIComponent(detail):""));return}setPage(p);setRouteDetail(detail);if(isDiscoveryPage(p)){setCategory(p==="thumb-toe"?"Socks":"All");setQuery(p==="search-results"?detail??"":"");setSizeFilters([]);setInStockOnly(false)}setMenu(false);setCollectionsOpen(false);setMobileCollections(false);setDialog(null);setFilterOpen(false);window.location.hash=p+(detail?"?id="+encodeURIComponent(detail):"");window.scrollTo({top:0,behavior:"instant"})},[initialPage]);
  const toast=(message:string)=>{setNotification(message);if(toastTimer.current)clearTimeout(toastTimer.current);toastTimer.current=setTimeout(()=>setNotification(""),2600)};
  useEffect(()=>{
   try{setCart(JSON.parse(localStorage.getItem("plts.v3.cart")||"[]"));setWishlist(JSON.parse(localStorage.getItem("plts.v3.wish")||"[]"))}catch{}
   try{const last=JSON.parse(sessionStorage.getItem("plts.demo.lastOrder")||"null");if(last&&typeof last.id==="string"&&Number.isFinite(last.total)){setOrderId(last.id);setOrderTotal(last.total)}}catch{}
    setLoaded(true);
   const hash=()=>{const [h,params]=location.hash.replace(/^#\/?/,"").split("?");const id=new URLSearchParams(params??"").get("id");setRouteDetail(id??undefined);if(isDiscoveryPage(h)){setCategory(h==="thumb-toe"?"Socks":"All");setQuery(h==="search-results"?id??"":"");if(h==="search-results")setSearch(id??"");setSizeFilters([]);setInStockOnly(false)}
-      if(h==="product"&&id){const p=DATA.find(x=>x.id===id);if(p){setSelectedId(p.id);setSize(old=>p.sizes.includes(old)?old:p.sizes[0]);setColor(old=>p.colors.includes(old)?old:p.colors[0])}}
+      if(h==="product"&&id){const p=DATA.find(x=>x.id===id);if(!p){setPage("not-found");return}if(p){setSelectedId(p.id);setSize(old=>p.sizes.includes(old)?old:p.sizes[0]);setColor(old=>p.colors.includes(old)?old:p.colors[0])}}
+      if(h==="category"&&(!id||!["Sportswear","Props","Socks","Equipment"].includes(id))){setPage("not-found");return}
       if(h==="category"&&id&&["Sportswear","Props","Socks","Equipment"].includes(id)){setCategory(id as Category);setQuery("")}
       if(h==="shop"){setCategory("All");setQuery(id??"");if(id)setSearch(id)}
-      if(!h)setPage("home");else if(pages.includes(h as Page)||isR08Page(h)||isAccountPage(h)||isDiscoveryPage(h))setPage(h as Page);else setPage("not-found");
+      if(!h)setPage(initialPage);else if(pages.includes(h as Page)||isR08Page(h)||isAccountPage(h)||isDiscoveryPage(h))setPage(h as Page);else setPage("not-found");
    };
   hash();window.addEventListener("hashchange",hash);
   const escape=(e:KeyboardEvent)=>{if(e.key==="Escape"){setMenu(false);setCollectionsOpen(false);setMobileCollections(false);setDialog(null);setFilterOpen(false)}};
