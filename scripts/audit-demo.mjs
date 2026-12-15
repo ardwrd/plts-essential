@@ -277,6 +277,27 @@ try {
    assert(await p.getByRole("heading",{name:"GRIP. MOVE. REPEAT."}).isVisible());
    return routes.length+" routes checked; distinct Thumb Toe landing";
  });
+ await test("R08 source After Regular artwork integrity and zero fallback",async()=>{
+   const c=await browser.newContext();
+   try{
+     const page=await c.newPage();
+     const manifest=await page.request.get(base+"/typography/r08/audit.json");
+     assert.equal(manifest.status(),200);
+     const data=await manifest.json();
+     assert.equal(data.source,"User-supplied After Regular OTF");
+     assert.equal(data.sourceSha256,"9add39bcd6af065bc5906c9e50958b0248b182446305ed729d2b3fb8fbdb421a");
+     assert.equal(data.headings,42);
+     assert.equal(data.uniqueAssets,42);
+     assert.equal(data.partial.length,0);
+     for(const asset of ["payment-expired-upper","payment-expired-mixed","shipping-delivery-upper","returns-exchanges-upper","add-edit-address-upper","we-ll-be-back-soon-upper-straight","we-ll-be-back-soon-upper-curly"]){
+       const response=await page.request.get(base+"/typography/r08/"+asset+".svg");
+       assert.equal(response.status(),200,asset);
+       const svg=await response.text();
+       assert(svg.includes("<path ")&&!svg.includes("<text"),asset+" has fallback text");
+     }
+     return "42 exact static outlines; no fallback";
+   }finally{await c.close()}
+ });
  await test("R08 exhaustive responsive design and typography smoke audit",async()=>{
    const routes=["thumb-toe","new-arrivals","best-deals","search-results","login","register","forgot-password","reset-password","my-account","edit-profile","address-book","edit-address","order-history","order-detail","order-tracking","payment-pending","payment-failed","payment-expired","return-request","return-status","contact","faq","shipping-delivery","returns-policy","privacy-policy","terms-conditions","payment-info","not-found","maintenance"];
    const findings=[];
