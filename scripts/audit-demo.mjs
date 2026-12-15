@@ -587,6 +587,30 @@ try {
      }finally{await c.close()}
    }
  });
+ await test("R08 approved authentication geometry, breadcrumbs, CTA and password visibility",async()=>{
+   for(const [width,height] of [[1440,900],[390,844]]){
+     const c=await browser.newContext({viewport:{width,height},reducedMotion:"reduce"});
+     try{
+       const page=await c.newPage();
+       for(const [route,title,panelHeight] of [["login","Sign In",460],["register","Create Account",700],["forgot-password","Forgot Password",460],["reset-password","Reset Password",460]]){
+         await page.goto(base+"/#"+route,{waitUntil:"domcontentloaded"});
+         const auth=page.locator(".r07-auth-"+route);await auth.waitFor();
+         assert((await page.locator(".r07-crumb").innerText()).includes(title));
+         assert.equal(await auth.locator(".r07-cta-arrow:visible").count(),1);
+         if(width>=768){const b=await auth.locator(".r07-auth-brand").boundingBox();assert(b&&Math.abs(b.width-480)<3&&Math.abs(b.height-panelHeight)<3,"Panel geometry "+route+" "+JSON.stringify(b));}
+         else assert(!(await auth.locator(".r07-auth-brand").isVisible()));
+         if(route!=="reset-password")assert(await auth.locator(".r07-input-icon .fa-envelope").isVisible());
+         if(route==="register"||route==="reset-password"){
+           const field=auth.locator('input[name="confirm"]');
+           await auth.getByRole("button",{name:"Show confirm password",exact:true}).click();
+           assert.equal(await field.getAttribute("type"),"text");
+           await auth.getByRole("button",{name:"Hide confirm password",exact:true}).click();
+           assert.equal(await field.getAttribute("type"),"password");
+         }
+       }
+     }finally{await c.close()}
+   }
+ });
 }finally{
  await fs.writeFile(output+"/results.json",JSON.stringify(results,null,2));
  await browser.close();
