@@ -280,7 +280,7 @@ try {
  await test("R08 exhaustive responsive design and typography smoke audit",async()=>{
    const routes=["thumb-toe","new-arrivals","best-deals","search-results","login","register","forgot-password","reset-password","my-account","edit-profile","address-book","edit-address","order-history","order-detail","order-tracking","payment-pending","payment-failed","payment-expired","return-request","return-status","contact","faq","shipping-delivery","returns-policy","privacy-policy","terms-conditions","payment-info","not-found","maintenance"];
    const findings=[];
-   for(const [device,width,height] of [["desktop",1440,900],["mobile",390,844]]){
+   for(const [device,width,height] of [["desktop",1440,900],["tablet",1024,768],["mobile",390,844]]){
      const c=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,isMobile:device==="mobile",hasTouch:device==="mobile"});
      try{
        const page=await c.newPage();page.setDefaultTimeout(12000);
@@ -295,7 +295,9 @@ try {
            headings:document.querySelectorAll("main h1 .pls-display-outline").length,
            headers:document.querySelectorAll(".pls-header").length,footers:document.querySelectorAll(".pls-footer").length,
            demo:document.querySelectorAll(".pls-demo-button,.pls-demo-panel").length,
-           bodyFont:getComputedStyle(document.querySelector(".pls-store")).fontFamily
+           bodyFont:getComputedStyle(document.querySelector(".pls-store")).fontFamily,
+           headingHeight:parseFloat(getComputedStyle(document.querySelector(".pls-discovery h1 img,.r07 h1 img,.plts-r08 h1 img")).height),
+           headingAlt:document.querySelector(".pls-discovery h1 img,.r07 h1 img,.plts-r08 h1 img")?.getAttribute("alt")
          }));
          findings.push({device,route,...check,outlineCount:await imgs.count()});
          await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
@@ -304,9 +306,9 @@ try {
      }finally{await c.close()}
    }
    await fs.writeFile(output+"/r08-responsive-audit.json",JSON.stringify(findings,null,2));
-   const failures=findings.filter(f=>f.width>f.viewport+2||f.headers!==1||f.footers!==1||f.demo!==0||f.outlineCount<1);
+   const failures=findings.filter(f=>f.width>f.viewport+2||f.headers!==1||f.footers!==1||f.demo!==0||f.outlineCount<1||Math.abs(f.headingHeight-(f.device==="mobile"?25:38))>1||!f.bodyFont.includes("Plus Jakarta Sans"));
    assert.equal(failures.length,0,JSON.stringify(failures));
-   return findings.length+" desktop/mobile screen screenshots; display assets loaded, overflow/header/footer checked";
+   return findings.length+" desktop/tablet/mobile screen screenshots; heading sizes, body typography, overflow/header/footer checked";
  });
  await test("Size Guide desktop modal and mobile bottom sheet",async()=>{
    for(const [width,height] of [[1440,900],[390,844]]){
