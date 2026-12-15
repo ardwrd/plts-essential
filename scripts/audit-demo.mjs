@@ -306,7 +306,8 @@ try {
      try{
        const page=await c.newPage();page.setDefaultTimeout(12000);
        for(const route of routes){
-         await page.goto(base+"/#"+route,{waitUntil:"domcontentloaded"});
+         await page.goto(base+"/#"+route+(route==="search-results"?"?id=leggings":""),{waitUntil:"domcontentloaded"});
+         if(route==="search-results"){await page.getByText("Results for “leggings”",{exact:true}).waitFor();assert.equal(await page.locator(".pd-item").count(),3);}
          await page.locator(".pls-discovery h1,.r07 h1,.plts-r08 h1").waitFor();
          await page.evaluate(()=>document.fonts.ready);
          const imgs=page.locator(".pls-display-outline");
@@ -558,6 +559,33 @@ try {
      await page.getByRole("button",{name:"BACK TO HOMEPAGE",exact:true}).click();
      await page.waitForURL("**/#home");
    }finally{await c.close()}
+ });
+ await test("R08 approved discovery typography, search and reveal motion",async()=>{
+   for(const [width,height] of [[1440,900],[390,844]]){
+     const c=await browser.newContext({viewport:{width,height},reducedMotion:"no-preference"});
+     try{
+       const page=await c.newPage();
+       await page.goto(base+"/#thumb-toe",{waitUntil:"domcontentloaded"});
+       const visible=page.locator(".pd-thumb-heading img:visible");
+       await visible.first().waitFor();
+       assert.equal(await visible.count(),width<768?1:2);
+       if(width<768)assert.equal(await visible.first().getAttribute("alt"),"GRIP. MOVE. REPEAT.");
+       await page.goto(base+"/#search-results?id=leggings",{waitUntil:"domcontentloaded"});
+       await page.getByText("Results for “leggings”",{exact:true}).waitFor();
+       assert.equal(await page.locator(".pd-item").count(),3);
+       await page.locator(".pd-item").last().scrollIntoViewIfNeeded();
+       await page.waitForFunction(()=>document.querySelector(".pd-item:last-child")?.classList.contains("pls-revealed"));
+       await page.locator(".pd-search input").fill("sculpt");
+       await page.locator(".pd-search input").press("Enter");
+       await page.getByText("Results for “sculpt”",{exact:true}).waitFor();
+       assert.equal(await page.locator(".pd-item").count(),1);
+       await page.locator(".pd-item").first().scrollIntoViewIfNeeded();
+       await page.waitForFunction(()=>document.querySelector(".pd-item")?.classList.contains("pls-revealed"));
+       await page.getByRole("button",{name:"Clear search",exact:true}).click();
+       await page.getByText("All products",{exact:true}).waitFor();
+       assert((await page.locator(".pd-item").count())>3);
+     }finally{await c.close()}
+   }
  });
 }finally{
  await fs.writeFile(output+"/results.json",JSON.stringify(results,null,2));
