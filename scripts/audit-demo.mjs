@@ -652,6 +652,43 @@ try {
      }finally{await c.close()}
    }
  });
+ await test("R08 Payment States approved summary hierarchy and responsive CTA dimensions",async()=>{
+   for(const [width,height] of [[1440,900],[390,844]]){
+     const c=await browser.newContext({viewport:{width,height},reducedMotion:"reduce"});
+     try{
+       const page=await c.newPage();
+       for(const [state,primary,secondary] of [["pending","CHECK PAYMENT STATUS","VIEW PAYMENT INSTRUCTIONS"],["failed","TRY PAYMENT AGAIN","CHANGE PAYMENT METHOD"],["expired","RETURN TO SHOPPING BAG","CONTINUE SHOPPING"]]){
+         await page.goto(base+"/#payment-"+state,{waitUntil:"domcontentloaded"});
+         const summary=page.locator(".r07-pay-summary");await summary.waitFor();
+         assert((await page.locator(".r07-crumb").innerText()).includes("Checkout / Payment"));
+         const b=await summary.boundingBox();assert(b&&Math.abs(b.width-(width===1440?560:350))<2,"Payment summary width "+JSON.stringify(b));
+         const rows=await summary.locator(".r07-line>span:first-child").allTextContents();
+         assert.deepEqual(rows,state==="pending"?["Order number","Payment method","Total","Pay before"]:["Order number","Payment method","Total"]);
+         const total=summary.locator(".r07-pay-total span:last-child");
+         assert.equal(await total.evaluate(e=>getComputedStyle(e).fontSize),"20px");
+         assert.equal(await total.innerText(),"Rp908.000");
+         const p=page.getByRole("button",{name:primary,exact:true});const q=page.getByRole("button",{name:secondary,exact:true});
+         const pb=await p.boundingBox(),qb=await q.boundingBox();
+         assert(pb&&qb&&Math.abs(pb.width-b.width)<2&&Math.abs(pb.height-(width===1440?50:48))<2);
+         assert(Math.abs(qb.height-pb.height)<2);
+         assert.equal(await p.locator(".r07-pay-arrow:visible").count(),1);
+         const help=page.getByRole("button",{name:"Need help? Contact Customer Care",exact:true});
+         assert.equal(await help.evaluate(e=>getComputedStyle(e).textAlign),"center");
+         if(state==="pending"){
+           const copy=page.getByRole("button",{name:"Copy demo virtual account",exact:true});
+           assert.equal(await copy.innerText(),"COPY");await copy.click();
+           await page.getByRole("status").waitFor();
+           assert((await page.getByRole("status").innerText()).match(/Demo reference copied|Copy unavailable/));
+           await p.click();await page.getByText("Payment is still pending. No funds were collected.",{exact:true}).waitFor();
+           await q.click();await page.waitForURL("**/#payment-info");
+         }else{
+           assert.equal(await page.locator(".r07-va").count(),0);
+           await p.click();await page.waitForURL(state==="failed"?"**/#checkout":"**/#cart");
+         }
+       }
+     }finally{await c.close()}
+   }
+ });
 }finally{
  await fs.writeFile(output+"/results.json",JSON.stringify(results,null,2));
  await browser.close();
