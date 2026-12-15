@@ -528,3 +528,29 @@
 
 /* Checkout demo outcomes use the existing form styling. */
 .pls-demo-payment-choice{display:grid;gap:8px;margin:20px 0;font-size:12px;font-weight:600}.pls-demo-payment-choice select{width:100%;min-height:44px;border:1px solid #dedbd7;border-radius:2px;background:#fff;padding:10px 14px;color:#202020;font:inherit;font-weight:400}
+
+
+/* R08 display sizes are taken from approved desktop/mobile SVG text attributes.
+   Outline viewBox uses 1000 units per em; preserve natural source spacing. */
+.pls-discovery h1 .pls-display-outline,.r07 h1 .pls-display-outline,.plts-r08 h1 .pls-display-outline{height:38px}
+.pls-discovery .pd-copy h2 .pls-display-outline{height:42px}
+.pls-discovery .pd-body>h2 .pls-display-outline{height:30px}
+.r07 .r07-auth-brand h2 .pls-display-outline{height:36px}
+.r07 .r07-center h2 .pls-display-outline,.r07 .r07-layout h2 .pls-display-outline{height:32px}
+/* Share Homepage timing, palette and interaction feedback; preserve approved form CTA geometry. */
+.pls-store :is(.r07-btn,.r08-btn){font-family:inherit;background:#1f1f1f;border-color:#1f1f1f;transition:color var(--pls-hover) var(--pls-ease),background-color var(--pls-hover) var(--pls-ease),border-color var(--pls-hover) var(--pls-ease),transform var(--pls-press) var(--pls-ease),box-shadow var(--pls-hover) var(--pls-ease)}
+.pls-store :is(.r07-btn,.r08-btn):hover{background:#38342f;box-shadow:0 5px 16px #00000013}
+.pls-store :is(.r07-btn,.r08-btn).outline{background:#fff;color:#1f1f1f}
+.pls-store :is(.r07-btn,.r08-btn).outline:hover{background:#f5f4f2;box-shadow:none}
+.pls-store :is(.r07-btn,.r08-btn,.pd-size-options button):active{transform:scale(.985)}
+.pls-store :is(.r07,.plts-r08,.pls-discovery) :is(button,input,select,textarea,a):focus-visible{outline:2px solid #a58d78;outline-offset:2px}
+.pls-store :is(.r07,.plts-r08,.pls-discovery) :is(input[type=checkbox],input[type=radio]){accent-color:#1f1f1f;flex-shrink:0;width:16px;height:16px;vertical-align:middle;cursor:pointer}
+.pls-store :is(.r07,.plts-r08,.pls-discovery) select{font-family:inherit;color:#202020}
+@media(max-width:767px){
+.pls-discovery h1 .pls-display-outline,.r07 h1 .pls-display-outline,.plts-r08 h1 .pls-display-outline{height:25px}
+.pls-discovery .pd-copy h2 .pls-display-outline{height:25px}
+.pls-discovery .pd-body>h2 .pls-display-outline{height:23px}
+.r07 .r07-layout h2 .pls-display-outline{height:25px}
+.r07 .r07-center h2 .pls-display-outline{height:24px}
+}
+@media(prefers-reduced-motion:reduce){.pls-store :is(.r07-btn,.r08-btn,.pd-size-options button){transition:none}.pls-store :is(.r07-btn,.r08-btn,.pd-size-options button):active{transform:none}}
