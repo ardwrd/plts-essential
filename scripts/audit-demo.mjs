@@ -380,7 +380,7 @@ try {
      await page.locator('select[name="resolution"]').selectOption("Exchange");
      await page.getByLabel("Additional details").fill("Fictional demo request");
      await page.getByRole("button",{name:"SUBMIT REQUEST",exact:true}).click();
-     await page.waitForURL("**/#return-status");
+     await page.waitForURL("**/#return-status?id=PLTS-1024");
      await page.getByText("REQUEST RECEIVED",{exact:true}).waitFor();
      const request=await page.locator(".r08-cols article h2").innerText();
      await page.reload();
@@ -490,6 +490,50 @@ try {
      assert(await page.locator(".r07-status-badge").getByText("Delivered",{exact:true}).isVisible());
      await page.getByRole("button",{name:"Sign Out",exact:true}).click();
      assert.equal(await page.evaluate(()=>localStorage.getItem("plts.r07.rememberDemo")),null);
+   }finally{await c.close()}
+ });
+ await test("R08 returns share order data and isolate requests by order ID",async()=>{
+   const c=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:"reduce"});
+   try{
+     const page=await c.newPage();
+     const saved=[];
+     for(const [id,product,price] of [["PLTS-1024","Flow Leggings","Rp 890.000"],["PLTS-1016","Sculpt Leggings","Rp 930.000"]]){
+       await page.goto(base+"/#order-detail?id="+id,{waitUntil:"domcontentloaded"});
+       await page.getByRole("button",{name:"REQUEST A RETURN",exact:true}).click();
+       await page.waitForURL("**/#return-request?id="+id);
+       const order=page.locator(".r08-cols>aside .r08-box");
+       await order.getByText("ORDER #"+id,{exact:true}).waitFor();
+       assert((await order.innerText()).includes(product));
+       assert((await order.innerText()).includes(price));
+       assert((await order.innerText()).includes("Black / M"));
+       await page.locator('select[name="reason"]').selectOption("Wrong size");
+       await page.locator('select[name="resolution"]').selectOption("Exchange");
+       await page.getByLabel("Additional details").fill("Fictional demo request");
+       await page.getByRole("button",{name:"SUBMIT REQUEST",exact:true}).click();
+       await page.waitForURL("**/#return-status?id="+id);
+       await page.getByText("REQUEST RECEIVED",{exact:true}).waitFor();
+       saved.push(await page.locator(".r08-cols article h2").innerText());
+       await page.getByRole("button",{name:"VIEW ORDER DETAILS",exact:true}).click();
+       await page.waitForURL("**/#order-detail?id="+id);
+     }
+     assert.notEqual(saved[0],saved[1]);
+     await page.goto(base+"/#return-status?id=PLTS-1024",{waitUntil:"domcontentloaded"});
+     await page.getByText("REQUEST RECEIVED",{exact:true}).waitFor();
+     assert.equal(await page.locator(".r08-cols article h2").innerText(),saved[0]);
+   }finally{await c.close()}
+ });
+ await test("R08 custom not-found export and invalid catalogue routes",async()=>{
+   const c=await browser.newContext({viewport:{width:390,height:844},reducedMotion:"reduce"});
+   try{
+     const page=await c.newPage();
+     await page.goto(base+"/#product?id=invalid-demo-product",{waitUntil:"domcontentloaded"});
+     await page.getByRole("heading",{name:"PAGE NOT FOUND",exact:true}).waitFor();
+     await page.getByRole("button",{name:"SHOP ALL",exact:true}).last().click();
+     await page.waitForURL("**/#shop");
+     await page.goto(base+"/404.html",{waitUntil:"domcontentloaded"});
+     await page.getByRole("heading",{name:"PAGE NOT FOUND",exact:true}).waitFor();
+     await page.getByRole("button",{name:"BACK TO HOMEPAGE",exact:true}).click();
+     await page.waitForURL("**/#home");
    }finally{await c.close()}
  });
 }finally{
