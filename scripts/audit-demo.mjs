@@ -689,6 +689,43 @@ try {
      }finally{await c.close()}
    }
  });
+ await test("R08 approved returns geometry and responsive order summary",async()=>{
+   for(const [width,height] of [[1440,900],[390,844]]){
+     const c=await browser.newContext({viewport:{width,height},reducedMotion:"reduce"});
+     try{
+       const page=await c.newPage();
+       await page.goto(base+"/#return-request?id=PLTS-1024",{waitUntil:"domcontentloaded"});
+       const form=page.locator(".r08-return-request .r08-form");
+       await form.waitFor();
+       const measure=async(locator)=>{const box=await locator.boundingBox();assert(box);return box};
+       const cols=await measure(page.locator(".r08-cols"));
+       const order=await measure(page.locator(".r08-return-order"));
+       const item=await measure(form.locator(".r08-return-item"));
+       assert(Math.abs(item.height-90)<2);
+       assert(Math.abs(order.height-176)<2);
+       if(width===1440){assert(Math.abs(cols.width-1280)<2);assert(Math.abs(order.width-496)<2);assert(Math.abs(item.width-744)<2);}
+       else {assert(Math.abs(order.width-350)<5);assert(order.y<item.y);}
+       const textarea=await measure(form.locator("textarea"));
+       assert(Math.abs(textarea.height-112)<2);
+       assert(Math.abs((await measure(form.locator(".r08-upload"))).height-70)<2);
+       const select=await measure(form.locator('select[name="reason"]'));
+       assert(Math.abs(select.height-(width===1440?50:48))<2);
+       const submit=await measure(form.getByRole("button",{name:"SUBMIT REQUEST",exact:true}));
+       assert(Math.abs(submit.height-(width===1440?50:48))<2);
+       assert(Math.abs(submit.width-(width===1440?240:item.width))<2);
+       await page.goto(base+"/#return-status?id=PLTS-1024",{waitUntil:"domcontentloaded"});
+       const status=page.locator(".r08-status");await status.waitFor();
+       assert((await measure(status)).height>=104);
+       const steps=page.locator(".r08-timeline li");assert.equal(await steps.count(),4);
+       assert.equal(await page.locator(".r08-timeline li.done").count(),2);
+       const dimensions=await steps.evaluateAll(els=>els.map(e=>e.getBoundingClientRect().height));
+       assert(dimensions.every(h=>Math.abs(h-66)<2),JSON.stringify(dimensions));
+       assert.equal(await page.locator(".r08-return-order").isVisible(),width===1440);
+       await page.getByRole("button",{name:"VIEW ORDER DETAILS",exact:true}).click();
+       await page.waitForURL("**/#order-detail?id=PLTS-1024");
+     }finally{await c.close()}
+   }
+ });
 }finally{
  await fs.writeFile(output+"/results.json",JSON.stringify(results,null,2));
  await browser.close();
