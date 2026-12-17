@@ -726,6 +726,53 @@ try {
      }finally{await c.close()}
    }
  });
+ await test("R08 Customer Support approved contact geometry and FAQ interaction",async()=>{
+   for(const [width,height] of [[1440,900],[390,844]]){
+     const c=await browser.newContext({viewport:{width,height},reducedMotion:"reduce"});
+     try{
+       const page=await c.newPage();
+       await page.goto(base+"/#contact",{waitUntil:"domcontentloaded"});
+       const form=page.locator(".r08-contact .r08-form");await form.waitFor();
+       const measure=async(locator)=>{const b=await locator.boundingBox();assert(b);return b};
+       const card=page.locator(".r08-customer");
+       const cb=await measure(card),fb=await measure(form);
+       assert(Math.abs(cb.height-(width===1440?252:160))<2,JSON.stringify(cb));
+       if(width===1440){assert(Math.abs(fb.width-744)<2);assert(Math.abs(cb.width-496)<2);}
+       else assert(cb.y>fb.y+fb.height);
+       const name=form.getByLabel("Full name",{exact:true});
+       const email=form.getByLabel("Email address",{exact:true});
+       const msg=form.getByLabel("Message",{exact:true});
+       assert(Math.abs((await measure(name)).height-(width===1440?50:48))<2);
+       assert(Math.abs((await measure(msg)).height-112)<2);
+       const submit=form.getByRole("button",{name:"SEND MESSAGE",exact:true});
+       assert(Math.abs((await measure(submit)).height-(width===1440?50:48))<2);
+       await name.fill("Demo Customer");await email.fill("demo@example.com");
+       await form.getByLabel("Topic",{exact:true}).selectOption("Orders");
+       await msg.fill("Fictional order support preview.");await submit.click();
+       await form.getByText("Demo message validated. No message was sent or stored.",{exact:true}).waitFor();
+       assert.equal(await name.inputValue(),"");
+       await card.getByRole("button",{name:width===1440?"WhatsApp":"CONTACT US",exact:true}).click();
+       await card.getByText(/Official WhatsApp and email details have not been configured/).waitFor();
+       await page.goto(base+"/#faq",{waitUntil:"domcontentloaded"});
+       const faq=page.locator(".r08-faq-layout");await faq.waitFor();
+       const details=faq.locator("details");assert.equal(await details.count(),6);
+       assert(await details.first().evaluate(e=>e.open));
+       assert(Math.abs((await measure(details.nth(1))).height-53)<2);
+       await details.nth(1).locator("summary").click();
+       assert(await details.nth(1).evaluate(e=>e.open));
+       if(width===1440){const sidebar=faq.locator(".r08-side");const sb=await measure(sidebar);assert(Math.abs(sb.width-288)<2);assert(Math.abs(sb.height-252)<2);await sidebar.getByRole("button",{name:"Shipping",exact:true}).click();}
+       else await faq.getByRole("combobox",{name:"FAQ topic"}).selectOption("Shipping");
+       assert.equal(await details.count(),1);
+       await faq.getByLabel("Search questions",{exact:true}).fill("no-matching-question");
+       await faq.getByText("No matching questions.",{exact:true}).waitFor();
+       await faq.getByRole("button",{name:"CLEAR FILTERS",exact:true}).click();
+       assert.equal(await details.count(),6);
+       const help=faq.locator(".r08-help");
+       assert(Math.abs((await measure(help)).height-(width===1440?152:160))<2);
+       await help.getByRole("button",{name:"CONTACT US",exact:true}).click();await page.waitForURL("**/#contact");
+     }finally{await c.close()}
+   }
+ });
 }finally{
  await fs.writeFile(output+"/results.json",JSON.stringify(results,null,2));
  await browser.close();
