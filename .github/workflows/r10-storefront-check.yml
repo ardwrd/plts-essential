@@ -1,0 +1,87 @@
+name: R10 storefront interaction review audit
+on:
+  pull_request:
+    paths:
+      - 'src/components/plts-real-storefront.tsx'
+      - 'src/app/plts-live.css'
+      - 'scripts/audit-r10-interactions.py'
+      - 'scripts/audit-demo.mjs'
+      - '.github/workflows/r10-storefront-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Download approved Thumb Toe product images
+        shell: bash
+        run: |
+          mkdir -p public/thumbtoe
+          grab() {
+            local url="$1" dest="$2"
+            if curl -fLsS --compressed --connect-timeout 10 --max-time 30 --retry 2 \
+              -A "Mozilla/5.0 (compatible; PLTS-Essential-Demo/1.0)" \
+              "$url" -o "$dest"; then
+              local content_type
+              content_type=$(file --brief --mime-type "$dest")
+              case "$content_type" in
+                image/jpeg|image/png|image/webp)
+                  echo "OK: $dest ($(wc -c < "$dest") bytes; $content_type)" ;;
+                *)
+                  echo "::warning::Invalid source content-type for $dest: $content_type"
+                  rm -f "$dest" ;;
+              esac
+            else
+              echo "::warning::Could not mirror $url; client-side original URL fallback remains available"
+              rm -f "$dest"
+            fi
+          }
+          grab "https://thumbtoe.shop/web/product/big/202505/80a4390daaa68948ac7682bfc36e8a94.jpg" "public/thumbtoe/featured-01.jpg"
+          grab "https://thumbtoe.shop/web/product/small/202610/71edcf3ec9f856fb6a28f284cd48a966.jpg" "public/thumbtoe/featured-02.jpg"
+          grab "https://thumbtoe.shop/web/product/small/202601/243bc111641e03901808cb03c551ddfd.jpg" "public/thumbtoe/featured-03.jpg"
+      - name: Generate PLTS mobile editorial Hero
+        run: |
+          python3 -m pip install --quiet --disable-pip-version-check Pillow
+          python3 scripts/build_mobile_hero.py
+          test -s public/hero-mobile.webp
+          file public/hero-mobile.webp
+      - name: Prepare fidelity SVG and build
+        env:
+          NEXT_PUBLIC_SITE_BASE_PATH: "" # Custom domain: plts.astakula.com
+        run: npm run build
+      - name: Verify exported Next.js site
+        run: |
+          test -s out/index.html
+          test -d out/_next/static
+          echo "Next.js static HTML and JS assets ready for GitHub Pages"
+      - name: Browser smoke audit (frontend + Admin)
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.56.1
+          npx playwright install chromium
+          if ! node -e 'const {chromium}=require("playwright"); (async()=>{const b=await chromium.launch({headless:true}); await b.close()})().catch(e=>{console.error(e);process.exit(1)})'; then
+            for attempt in 1 2 3; do
+              if npx playwright install-deps chromium; then break; fi
+              if [ "$attempt" -eq 3 ]; then exit 1; fi
+              sleep 5
+            done
+          fi
+          python3 -m http.server 4173 --directory out >/tmp/plts-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/audit-demo.mjs
+      - name: R10 interaction review audit
+        run: |
+          python3 -m pip install --quiet playwright
+          export CHROMIUM="$(node -e 'console.log(require("playwright").chromium.executablePath())')"
+          python3 scripts/audit-r10-interactions.py

@@ -565,3 +565,79 @@
 .pls-discovery .pd-search-title{display:block;font-size:23px;font-weight:650;line-height:1.4}
 @media(max-width:767px){.pls-discovery .pd-thumb-heading-desktop{display:none}.pls-discovery .pd-thumb-heading-mobile{display:block}.pls-discovery .pd-thumb-heading{width:100%;min-width:0}.pls-discovery .pd-thumb-heading-mobile .pls-display-outline{height:25px;max-width:100%;object-fit:contain}.pls-discovery .pd-search{max-width:none;width:100%}.pls-discovery .pd-search-title{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.pls-discovery .pd-search .pd-search-icon{transition:none}.pls-discovery .pd-search .pd-search-icon:active{transform:none}}
+
+/* R10 interaction review candidates (42, 44, 45); source master remains pending approval. */
+.pls-product-image{position:relative}
+.pls-r10-preview-btn{position:absolute;z-index:2;bottom:12px;left:50%;transform:translateX(-50%);border:1px solid #dedad5;background:white;padding:8px 14px;font-size:11px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity 160ms ease}
+.pls-product-card:hover .pls-r10-preview-btn,.pls-r10-preview-btn:focus-visible{opacity:1}
+.pls-zoom-open{display:block;width:100%;border:0;padding:0;background:transparent;text-align:center;cursor:zoom-in;min-width:0}
+.pls-r10-shade{background:#1f1f1f80}
+.pls-modal.pls-r10-quick-view{width:min(880px,calc(100vw - 36px));height:min(580px,calc(100dvh - 36px));max-height:calc(100dvh - 36px);padding:26px 32px;box-sizing:border-box}
+.pls-r10-title{font-size:23px!important;margin:0 0 20px!important;border-bottom:1px solid #dedbd7;padding:0 42px 14px 0}
+.pls-r10-qv-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:34px;align-items:start}
+.pls-r10-qv-photo .pls-photo{height:440px;background:#f1efed}
+.pls-r10-qv-body>h3{font-size:27px;margin:6px 0 10px}
+.pls-r10-qv-body>.pls-option{margin:24px 0}
+.pls-r10-qv-body>p{margin:16px 0}
+.pls-r10-detail-link{display:block;margin:14px auto 0;background:none;border:0;text-decoration:underline;font-size:12px}
+.pls-r10-shade:has(.pls-r10-zoom),.pls-r10-shade:has(.pls-r10-mini){padding:0}
+.pls-modal.pls-r10-zoom{width:100vw;max-height:100dvh;height:100dvh;padding:18px 20px;overflow:auto;box-sizing:border-box}
+.pls-r10-zoom>h3{font-size:20px;margin:0 0 14px;text-align:center}
+.pls-r10-zoom-main{display:flex;align-items:center;justify-content:center;gap:42px}
+.pls-r10-zoom-main>.pls-photo{width:min(760px,calc(100vw - 150px));height:min(690px,calc(100dvh - 210px));background:#f1efed}
+.pls-r10-zoom-main>.pls-photo.has-photo img{object-fit:contain}
+.pls-r10-zoom-arrow{width:38px;height:38px;border:1px solid #dedbd7;background:white;flex:none}
+.pls-r10-zoom-thumbs{display:flex;gap:9px;justify-content:center;margin-top:15px}
+.pls-r10-zoom-thumbs button{border:1px solid #dedbd7;background:white;padding:3px;width:60px}
+.pls-r10-zoom-thumbs button.selected{border-color:#1f1f1f;box-shadow:0 0 0 1px #1f1f1f}
+.pls-r10-zoom-thumbs .pls-photo{height:42px;font-size:8px}
+.pls-r10-zoom-thumbs .pls-photo-brand{font-size:13px}.pls-r10-zoom-thumbs .pls-photo-brand small{font-size:5px}
+.pls-r10-zoom-count{text-align:center;font-size:12px;margin-top:9px}
+.pls-r10-shade:has(.pls-r10-mini){place-items:stretch end}
+.pls-modal.pls-r10-mini{width:min(470px,100vw);max-height:100dvh;height:100dvh;padding:24px 25px;display:flex;flex-direction:column;box-sizing:border-box}
+.pls-r10-mini-lines{flex:1;overflow:auto}
+.pls-r10-mini-line{display:grid;grid-template-columns:94px minmax(0,1fr) 30px;gap:15px;border-bottom:1px solid #dedbd7;padding:12px 0 16px}
+.pls-r10-mini-line .pls-photo{height:112px}
+.pls-r10-mini-line b,.pls-r10-mini-line small,.pls-r10-mini-line strong{display:block;margin:4px 0;font-size:12px}
+.pls-r10-mini-line small{color:#777}.pls-r10-mini-line .pls-quantity{margin-top:9px}
+.pls-r10-remove{border:0;background:none;align-self:start}
+.pls-r10-mini-summary{border-top:1px solid #dedbd7;padding-top:18px}
+.pls-r10-mini-summary>div{display:flex;justify-content:space-between}
+.pls-r10-mini-summary .pls-button+.pls-button{margin-top:9px}
+@media(max-width:767px){
+ .pls-r10-preview-btn{opacity:1;font-size:10px;padding:5px 9px;bottom:7px}
+ .pls-r10-shade:has(.pls-r10-quick-view){padding:0}
+ .pls-modal.pls-r10-quick-view{width:100vw;height:100dvh;max-height:100dvh;padding:20px}
+ .pls-r10-qv-grid{display:block}.pls-r10-qv-photo .pls-photo{height:228px}
+ .pls-r10-qv-body>h3{margin-top:18px;font-size:23px}
+ .pls-r10-qv-body>.pls-option{margin:17px 0}.pls-r10-qv-body>p{margin:12px 0}
+ .pls-r10-zoom-main{position:relative;gap:0}.pls-r10-zoom-main>.pls-photo{width:100%;height:min(560px,calc(100dvh - 230px))}
+ .pls-r10-zoom-arrow{position:absolute;left:6px;z-index:1}.pls-r10-zoom-arrow:last-child{left:auto;right:6px}
+ .pls-modal.pls-r10-mini{width:100vw;padding:20px}
+}
+.pls-r10-shade .pls-modal-close{font-size:28px;font-weight:700;line-height:28px}
+.pls-r10-qv-body{display:flex;flex-direction:column;min-height:458px}
+.pls-r10-qv-body>h3{font-weight:600;margin:0 0 8px}
+.pls-r10-qv-body>.pls-option{margin:20px 0 0}
+.pls-r10-qv-body .pls-choices:not(.pls-r10-swatches){display:flex;gap:7px}
+.pls-r10-qv-body .pls-choices:not(.pls-r10-swatches) button{flex:1;border-radius:3px}
+.pls-r10-swatches button{border:1px solid #dedbd7;border-radius:50%;width:24px;min-width:24px;height:24px;padding:0}
+.pls-r10-swatches button.selected{outline:1px solid #1f1f1f;outline-offset:2px;border-color:#fff}
+.pls-r10-qv-body>p{margin:10px 0 0;color:#256345}
+.pls-r10-qv-actions{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.pls-r10-qv-actions .pls-r10-detail-link{margin:0 auto}
+.pls-r10-qv-actions .pls-button{height:49px;border-radius:4px}
+.pls-r10-zoom>h3{line-height:38px;text-align:left}
+.pls-r10-zoom-arrow{font-size:34px;line-height:34px}
+.pls-r10-zoom-count{margin-top:12px}
+.pls-r10-zoom-thumbs{margin-top:10px}
+.pls-r10-remove{font-size:22px}
+@media(max-width:767px){
+ .pls-r10-qv-body{min-height:0}
+ .pls-r10-qv-body>h3{margin-top:16px}
+ .pls-r10-qv-actions{margin-top:20px}
+ .pls-r10-zoom>h3{line-height:44px}
+ .pls-r10-zoom-arrow{border:0;background:transparent}
+ .pls-r10-mini-line{grid-template-columns:72px minmax(0,1fr) 28px;gap:16px}
+ .pls-r10-mini-line .pls-photo{height:72px}
+}

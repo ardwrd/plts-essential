@@ -139,6 +139,7 @@ try {
    await p.locator(".pls-detail-info .pls-choices").nth(1).locator("button").first().click();
    await p.getByRole("button",{name:/ADD TO BAG/}).first().click();
    await p.locator(".pls-header-tools button[aria-label^='Shopping bag']").click();
+   await p.getByRole("dialog",{name:"Shopping Bag preview"}).getByRole("button",{name:"VIEW SHOPPING BAG",exact:true}).click();
    assert.equal(await p.locator(".pls-cart-line").count(),1);
    const box=await p.locator(".pls-summary").boundingBox(),item=await p.locator(".pls-cart-line").boundingBox();
    assert(box&&item);assert(box.x>=item.x+item.width-2,"Order Summary not on right");
