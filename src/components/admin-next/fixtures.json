@@ -1,0 +1,1417 @@
+{
+  "products": [
+    {
+      "id": "flow",
+      "name": "Flow Leggings",
+      "category": "Sportswear",
+      "price": 890000,
+      "colors": [
+        "Black",
+        "White",
+        "Navy"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "sculpt",
+      "name": "Sculpt Leggings",
+      "category": "Sportswear",
+      "price": 930000,
+      "colors": [
+        "Black",
+        "Navy",
+        "Olive"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "drape",
+      "name": "Drape Pants",
+      "category": "Sportswear",
+      "price": 850000,
+      "colors": [
+        "Black",
+        "Brown",
+        "Mocha"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ]
+    },
+    {
+      "id": "ruched",
+      "name": "Ruched Skirt Leggings",
+      "category": "Sportswear",
+      "price": 980000,
+      "colors": [
+        "Brown",
+        "Black"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ]
+    },
+    {
+      "id": "frame",
+      "name": "Frame Zip Jacket",
+      "category": "Sportswear",
+      "price": 1200000,
+      "colors": [
+        "Black",
+        "White"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "airport",
+      "name": "Airport Flare Pants",
+      "category": "Sportswear",
+      "price": 950000,
+      "colors": [
+        "White",
+        "Black"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ]
+    },
+    {
+      "id": "woody",
+      "name": "Woody Grip Socks",
+      "category": "Socks",
+      "price": 350000,
+      "colors": [
+        "Natural"
+      ],
+      "sizes": [
+        "S",
+        "M"
+      ]
+    },
+    {
+      "id": "sapphire",
+      "name": "Sapphire Grip Socks",
+      "category": "Socks",
+      "price": 350000,
+      "colors": [
+        "Blue"
+      ],
+      "sizes": [
+        "S",
+        "M"
+      ]
+    },
+    {
+      "id": "ocean",
+      "name": "Ocean Grip Socks",
+      "category": "Socks",
+      "price": 350000,
+      "colors": [
+        "Blue"
+      ],
+      "sizes": [
+        "S",
+        "M"
+      ]
+    },
+    {
+      "id": "props",
+      "name": "Pilates Props Set",
+      "category": "Props",
+      "price": 560000,
+      "colors": [
+        "Neutral"
+      ],
+      "sizes": [
+        "One Size"
+      ]
+    },
+    {
+      "id": "equipment",
+      "name": "Pilates Equipment",
+      "category": "Equipment",
+      "price": 1150000,
+      "colors": [
+        "Neutral"
+      ],
+      "sizes": [
+        "One Size"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "flow-0-0",
+      "pid": "flow",
+      "color": "Black",
+      "size": "S",
+      "stock": 2
+    },
+    {
+      "id": "flow-0-1",
+      "pid": "flow",
+      "color": "Black",
+      "size": "M",
+      "stock": 7
+    },
+    {
+      "id": "flow-0-2",
+      "pid": "flow",
+      "color": "Black",
+      "size": "L",
+      "stock": 12
+    },
+    {
+      "id": "flow-0-3",
+      "pid": "flow",
+      "color": "Black",
+      "size": "XL",
+      "stock": 17
+    },
+    {
+      "id": "flow-1-0",
+      "pid": "flow",
+      "color": "White",
+      "size": "S",
+      "stock": 9
+    },
+    {
+      "id": "flow-1-1",
+      "pid": "flow",
+      "color": "White",
+      "size": "M",
+      "stock": 14
+    },
+    {
+      "id": "flow-1-2",
+      "pid": "flow",
+      "color": "White",
+      "size": "L",
+      "stock": 19
+    },
+    {
+      "id": "flow-1-3",
+      "pid": "flow",
+      "color": "White",
+      "size": "XL",
+      "stock": 24
+    },
+    {
+      "id": "flow-2-0",
+      "pid": "flow",
+      "color": "Navy",
+      "size": "S",
+      "stock": 16
+    },
+    {
+      "id": "flow-2-1",
+      "pid": "flow",
+      "color": "Navy",
+      "size": "M",
+      "stock": 21
+    },
+    {
+      "id": "flow-2-2",
+      "pid": "flow",
+      "color": "Navy",
+      "size": "L",
+      "stock": 0
+    },
+    {
+      "id": "flow-2-3",
+      "pid": "flow",
+      "color": "Navy",
+      "size": "XL",
+      "stock": 5
+    },
+    {
+      "id": "sculpt-0-0",
+      "pid": "sculpt",
+      "color": "Black",
+      "size": "S",
+      "stock": 13
+    },
+    {
+      "id": "sculpt-0-1",
+      "pid": "sculpt",
+      "color": "Black",
+      "size": "M",
+      "stock": 18
+    },
+    {
+      "id": "sculpt-0-2",
+      "pid": "sculpt",
+      "color": "Black",
+      "size": "L",
+      "stock": 23
+    },
+    {
+      "id": "sculpt-0-3",
+      "pid": "sculpt",
+      "color": "Black",
+      "size": "XL",
+      "stock": 2
+    },
+    {
+      "id": "sculpt-1-0",
+      "pid": "sculpt",
+      "color": "Navy",
+      "size": "S",
+      "stock": 20
+    },
+    {
+      "id": "sculpt-1-1",
+      "pid": "sculpt",
+      "color": "Navy",
+      "size": "M",
+      "stock": 25
+    },
+    {
+      "id": "sculpt-1-2",
+      "pid": "sculpt",
+      "color": "Navy",
+      "size": "L",
+      "stock": 4
+    },
+    {
+      "id": "sculpt-1-3",
+      "pid": "sculpt",
+      "color": "Navy",
+      "size": "XL",
+      "stock": 9
+    },
+    {
+      "id": "sculpt-2-0",
+      "pid": "sculpt",
+      "color": "Olive",
+      "size": "S",
+      "stock": 1
+    },
+    {
+      "id": "sculpt-2-1",
+      "pid": "sculpt",
+      "color": "Olive",
+      "size": "M",
+      "stock": 6
+    },
+    {
+      "id": "sculpt-2-2",
+      "pid": "sculpt",
+      "color": "Olive",
+      "size": "L",
+      "stock": 11
+    },
+    {
+      "id": "sculpt-2-3",
+      "pid": "sculpt",
+      "color": "Olive",
+      "size": "XL",
+      "stock": 16
+    },
+    {
+      "id": "drape-0-0",
+      "pid": "drape",
+      "color": "Black",
+      "size": "S",
+      "stock": 24
+    },
+    {
+      "id": "drape-0-1",
+      "pid": "drape",
+      "color": "Black",
+      "size": "M",
+      "stock": 3
+    },
+    {
+      "id": "drape-0-2",
+      "pid": "drape",
+      "color": "Black",
+      "size": "L",
+      "stock": 8
+    },
+    {
+      "id": "drape-1-0",
+      "pid": "drape",
+      "color": "Brown",
+      "size": "S",
+      "stock": 5
+    },
+    {
+      "id": "drape-1-1",
+      "pid": "drape",
+      "color": "Brown",
+      "size": "M",
+      "stock": 10
+    },
+    {
+      "id": "drape-1-2",
+      "pid": "drape",
+      "color": "Brown",
+      "size": "L",
+      "stock": 15
+    },
+    {
+      "id": "drape-2-0",
+      "pid": "drape",
+      "color": "Mocha",
+      "size": "S",
+      "stock": 12
+    },
+    {
+      "id": "drape-2-1",
+      "pid": "drape",
+      "color": "Mocha",
+      "size": "M",
+      "stock": 17
+    },
+    {
+      "id": "drape-2-2",
+      "pid": "drape",
+      "color": "Mocha",
+      "size": "L",
+      "stock": 22
+    },
+    {
+      "id": "ruched-0-0",
+      "pid": "ruched",
+      "color": "Brown",
+      "size": "S",
+      "stock": 9
+    },
+    {
+      "id": "ruched-0-1",
+      "pid": "ruched",
+      "color": "Brown",
+      "size": "M",
+      "stock": 14
+    },
+    {
+      "id": "ruched-0-2",
+      "pid": "ruched",
+      "color": "Brown",
+      "size": "L",
+      "stock": 19
+    },
+    {
+      "id": "ruched-1-0",
+      "pid": "ruched",
+      "color": "Black",
+      "size": "S",
+      "stock": 16
+    },
+    {
+      "id": "ruched-1-1",
+      "pid": "ruched",
+      "color": "Black",
+      "size": "M",
+      "stock": 21
+    },
+    {
+      "id": "ruched-1-2",
+      "pid": "ruched",
+      "color": "Black",
+      "size": "L",
+      "stock": 0
+    },
+    {
+      "id": "frame-0-0",
+      "pid": "frame",
+      "color": "Black",
+      "size": "S",
+      "stock": 20
+    },
+    {
+      "id": "frame-0-1",
+      "pid": "frame",
+      "color": "Black",
+      "size": "M",
+      "stock": 25
+    },
+    {
+      "id": "frame-0-2",
+      "pid": "frame",
+      "color": "Black",
+      "size": "L",
+      "stock": 4
+    },
+    {
+      "id": "frame-0-3",
+      "pid": "frame",
+      "color": "Black",
+      "size": "XL",
+      "stock": 9
+    },
+    {
+      "id": "frame-1-0",
+      "pid": "frame",
+      "color": "White",
+      "size": "S",
+      "stock": 1
+    },
+    {
+      "id": "frame-1-1",
+      "pid": "frame",
+      "color": "White",
+      "size": "M",
+      "stock": 6
+    },
+    {
+      "id": "frame-1-2",
+      "pid": "frame",
+      "color": "White",
+      "size": "L",
+      "stock": 11
+    },
+    {
+      "id": "frame-1-3",
+      "pid": "frame",
+      "color": "White",
+      "size": "XL",
+      "stock": 16
+    },
+    {
+      "id": "airport-0-0",
+      "pid": "airport",
+      "color": "White",
+      "size": "S",
+      "stock": 5
+    },
+    {
+      "id": "airport-0-1",
+      "pid": "airport",
+      "color": "White",
+      "size": "M",
+      "stock": 10
+    },
+    {
+      "id": "airport-0-2",
+      "pid": "airport",
+      "color": "White",
+      "size": "L",
+      "stock": 15
+    },
+    {
+      "id": "airport-1-0",
+      "pid": "airport",
+      "color": "Black",
+      "size": "S",
+      "stock": 12
+    },
+    {
+      "id": "airport-1-1",
+      "pid": "airport",
+      "color": "Black",
+      "size": "M",
+      "stock": 17
+    },
+    {
+      "id": "airport-1-2",
+      "pid": "airport",
+      "color": "Black",
+      "size": "L",
+      "stock": 22
+    },
+    {
+      "id": "woody-0-0",
+      "pid": "woody",
+      "color": "Natural",
+      "size": "S",
+      "stock": 16
+    },
+    {
+      "id": "woody-0-1",
+      "pid": "woody",
+      "color": "Natural",
+      "size": "M",
+      "stock": 21
+    },
+    {
+      "id": "sapphire-0-0",
+      "pid": "sapphire",
+      "color": "Blue",
+      "size": "S",
+      "stock": 1
+    },
+    {
+      "id": "sapphire-0-1",
+      "pid": "sapphire",
+      "color": "Blue",
+      "size": "M",
+      "stock": 6
+    },
+    {
+      "id": "ocean-0-0",
+      "pid": "ocean",
+      "color": "Blue",
+      "size": "S",
+      "stock": 12
+    },
+    {
+      "id": "ocean-0-1",
+      "pid": "ocean",
+      "color": "Blue",
+      "size": "M",
+      "stock": 17
+    },
+    {
+      "id": "props-0-0",
+      "pid": "props",
+      "color": "Neutral",
+      "size": "One Size",
+      "stock": 23
+    },
+    {
+      "id": "equipment-0-0",
+      "pid": "equipment",
+      "color": "Neutral",
+      "size": "One Size",
+      "stock": 8
+    }
+  ],
+  "orders": [
+    {
+      "id": "PLTS-1086",
+      "customer": "Customer 01",
+      "channel": "Online",
+      "lines": [
+        {
+          "vid": "flow-0-0",
+          "qty": 1,
+          "price": 890000
+        }
+      ],
+      "payment": "Paid",
+      "status": "Processing",
+      "date": "2026-12-13"
+    },
+    {
+      "id": "PLTS-1085",
+      "customer": "Customer 02",
+      "channel": "Online",
+      "lines": [
+        {
+          "vid": "sculpt-0-1",
+          "qty": 1,
+          "price": 930000
+        }
+      ],
+      "payment": "Paid",
+      "status": "Processing",
+      "date": "2026-12-13"
+    },
+    {
+      "id": "PLTS-1084",
+      "customer": "Walk-in customer",
+      "channel": "Offline",
+      "lines": [
+        {
+          "vid": "woody-0-0",
+          "qty": 2,
+          "price": 350000
+        }
+      ],
+      "payment": "Paid",
+      "status": "Completed",
+      "date": "2026-12-13"
+    },
+    {
+      "id": "PLTS-1083",
+      "customer": "Customer 03",
+      "channel": "Online",
+      "lines": [
+        {
+          "vid": "frame-0-2",
+          "qty": 1,
+          "price": 1200000
+        }
+      ],
+      "payment": "Pending",
+      "status": "Pending",
+      "date": "2026-12-12"
+    },
+    {
+      "id": "PLTS-1082",
+      "customer": "Customer 04",
+      "channel": "Online",
+      "lines": [
+        {
+          "vid": "ruched-0-1",
+          "qty": 1,
+          "price": 980000
+        }
+      ],
+      "payment": "Paid",
+      "status": "Shipped",
+      "date": "2026-12-12"
+    },
+    {
+      "id": "PLTS-1081",
+      "customer": "Customer 05",
+      "channel": "Online",
+      "lines": [
+        {
+          "vid": "sapphire-0-0",
+          "qty": 2,
+          "price": 350000
+        }
+      ],
+      "payment": "Paid",
+      "status": "Processing",
+      "date": "2026-12-12"
+    },
+    {
+      "id": "PLTS-1080",
+      "customer": "Walk-in customer",
+      "channel": "Offline",
+      "lines": [
+        {
+          "vid": "drape-0-1",
+          "qty": 1,
+          "price": 850000
+        }
+      ],
+      "payment": "Paid",
+      "status": "Completed",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "PLTS-1079",
+      "customer": "Customer 06",
+      "channel": "Online",
+      "lines": [
+        {
+          "vid": "airport-0-0",
+          "qty": 1,
+          "price": 950000
+        }
+      ],
+      "payment": "Paid",
+      "status": "Shipped",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "PLTS-1078",
+      "customer": "Customer 07",
+      "channel": "Online",
+      "lines": [
+        {
+          "vid": "props-0-0",
+          "qty": 2,
+          "price": 560000
+        }
+      ],
+      "payment": "Paid",
+      "status": "Completed",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "PLTS-1077",
+      "customer": "Walk-in customer",
+      "channel": "Offline",
+      "lines": [
+        {
+          "vid": "ocean-0-0",
+          "qty": 3,
+          "price": 350000
+        }
+      ],
+      "payment": "Paid",
+      "status": "Completed",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "PLTS-1076",
+      "customer": "Customer 08",
+      "channel": "Online",
+      "lines": [
+        {
+          "vid": "equipment-0-0",
+          "qty": 1,
+          "price": 1150000
+        }
+      ],
+      "payment": "Paid",
+      "status": "Completed",
+      "date": "2026-12-08"
+    },
+    {
+      "id": "PLTS-1075",
+      "customer": "Customer 09",
+      "channel": "Online",
+      "lines": [
+        {
+          "vid": "flow-1-2",
+          "qty": 2,
+          "price": 890000
+        }
+      ],
+      "payment": "Paid",
+      "status": "Completed",
+      "date": "2026-12-07"
+    }
+  ],
+  "vouchers": [
+    {
+      "code": "PLTS10",
+      "discount": 10,
+      "min": 0,
+      "active": true
+    },
+    {
+      "code": "CALUNA100",
+      "discount": 100000,
+      "min": 1000000,
+      "active": true
+    }
+  ],
+  "navGroups": [
+    [
+      "WORKSPACE",
+      [
+        [
+          "Overview",
+          "dashboard"
+        ],
+        [
+          "Orders",
+          "bag"
+        ],
+        [
+          "Payments",
+          "wallet"
+        ],
+        [
+          "Fulfilment",
+          "truck"
+        ],
+        [
+          "Returns & Exchanges",
+          "bag"
+        ],
+        [
+          "Point of Sale",
+          "pos"
+        ]
+      ]
+    ],
+    [
+      "CATALOG",
+      [
+        [
+          "Products",
+          "box"
+        ],
+        [
+          "Brands",
+          "tag"
+        ],
+        [
+          "Categories",
+          "layers"
+        ],
+        [
+          "Collections",
+          "tag"
+        ],
+        [
+          "Size Charts",
+          "layers"
+        ],
+        [
+          "Inventory",
+          "layers"
+        ],
+        [
+          "Stock Movements",
+          "box"
+        ],
+        [
+          "Locations",
+          "box"
+        ]
+      ]
+    ],
+    [
+      "CUSTOMERS & MARKETING",
+      [
+        [
+          "Customers",
+          "users"
+        ],
+        [
+          "Studio Partners",
+          "users"
+        ],
+        [
+          "Vouchers",
+          "tag"
+        ],
+        [
+          "Campaigns",
+          "tag"
+        ]
+      ]
+    ],
+    [
+      "ONLINE STORE",
+      [
+        [
+          "Homepage",
+          "image"
+        ],
+        [
+          "Pages & Policies",
+          "image"
+        ],
+        [
+          "Navigation",
+          "layers"
+        ],
+        [
+          "Media Library",
+          "image"
+        ],
+        [
+          "Contact & Social",
+          "users"
+        ]
+      ]
+    ],
+    [
+      "BUSINESS",
+      [
+        [
+          "Reports",
+          "chart"
+        ],
+        [
+          "Shipping",
+          "truck"
+        ],
+        [
+          "Payment Settings",
+          "wallet"
+        ],
+        [
+          "Staff & Roles",
+          "users"
+        ],
+        [
+          "Store Settings",
+          "dashboard"
+        ],
+        [
+          "Activity Log",
+          "clock"
+        ]
+      ]
+    ]
+  ],
+  "records": {
+    "Returns & Exchanges": {
+      "desc": "Review requests. No actual refund is issued.",
+      "cols": [
+        "Request",
+        "Order",
+        "Reason",
+        "Status"
+      ],
+      "rows": [
+        [
+          "RT-001",
+          "PLTS-1082",
+          "Size exchange",
+          "Requested"
+        ]
+      ]
+    },
+    "Brands": {
+      "desc": "Manage brand identity and storefront visibility.",
+      "cols": [
+        "Brand",
+        "Page address",
+        "Visibility"
+      ],
+      "rows": [
+        [
+          "PLTS Essential",
+          "plts",
+          "Published"
+        ],
+        [
+          "Thumb Toe Indonesia",
+          "thumb-toe",
+          "Published"
+        ]
+      ]
+    },
+    "Categories": {
+      "desc": "Organise storefront product categories.",
+      "cols": [
+        "Category",
+        "Page address",
+        "Visibility"
+      ],
+      "rows": [
+        [
+          "Sportswear",
+          "sportswear",
+          "Published"
+        ],
+        [
+          "Props",
+          "props",
+          "Published"
+        ],
+        [
+          "Socks",
+          "socks",
+          "Published"
+        ],
+        [
+          "Equipment",
+          "equipment",
+          "Published"
+        ]
+      ]
+    },
+    "Collections": {
+      "desc": "Curate products for seasonal and brand collections.",
+      "cols": [
+        "Collection",
+        "Brand",
+        "Visibility"
+      ],
+      "rows": [
+        [
+          "New In",
+          "PLTS Essential",
+          "Published"
+        ],
+        [
+          "Best Sellers",
+          "PLTS Essential",
+          "Published"
+        ],
+        [
+          "The Movement Set",
+          "PLTS Essential",
+          "Published"
+        ],
+        [
+          "Thumb Toe",
+          "Thumb Toe",
+          "Published"
+        ]
+      ]
+    },
+    "Size Charts": {
+      "desc": "Manage size guides. Add size measurements to help customers choose the right fit.",
+      "cols": [
+        "Guide",
+        "Category",
+        "Measurements (cm)",
+        "Status"
+      ],
+      "rows": [
+        [
+          "Leggings",
+          "Sportswear",
+          "Not yet added",
+          "Draft"
+        ],
+        [
+          "Grip socks",
+          "Socks",
+          "Not yet added",
+          "Draft"
+        ]
+      ]
+    },
+    "Locations": {
+      "desc": "Manage warehouses, stores and studio stock locations.",
+      "cols": [
+        "Location",
+        "Type",
+        "Status"
+      ],
+      "rows": [
+        [
+          "Main warehouse",
+          "Warehouse",
+          "Active"
+        ],
+        [
+          "Studio stock",
+          "Consignment",
+          "Active"
+        ]
+      ]
+    },
+    "Studio Partners": {
+      "desc": "Manage studio partners and consignment arrangements.",
+      "cols": [
+        "Studio",
+        "Arrangement",
+        "Settlement",
+        "Status"
+      ],
+      "rows": [
+        [
+          "Pilates Studio A",
+          "Consignment",
+          "Monthly",
+          "Active"
+        ],
+        [
+          "Wellness Studio B",
+          "Reseller",
+          "On purchase",
+          "Pending"
+        ]
+      ]
+    },
+    "Campaigns": {
+      "desc": "Plan storefront promotions and marketing campaigns.",
+      "cols": [
+        "Campaign",
+        "Placement",
+        "Schedule",
+        "Status"
+      ],
+      "rows": [
+        [
+          "New arrivals",
+          "Homepage",
+          "Always on",
+          "Active"
+        ],
+        [
+          "Year-end sale",
+          "Best Deals",
+          "December",
+          "Draft"
+        ]
+      ]
+    },
+    "Homepage": {
+      "desc": "Configure the storefront sections and their visibility. Changes are preview-only.",
+      "cols": [
+        "Section",
+        "Headline",
+        "Placement",
+        "Visibility"
+      ],
+      "rows": [
+        [
+          "Hero",
+          "MOVE FREELY. FEEL STRONGER.",
+          "01",
+          "Published"
+        ],
+        [
+          "Best Deals",
+          "BEST DEALS",
+          "02",
+          "Published"
+        ],
+        [
+          "New In",
+          "NEW IN",
+          "03",
+          "Published"
+        ],
+        [
+          "Best Sellers",
+          "BEST SELLERS",
+          "04",
+          "Draft"
+        ],
+        [
+          "Collections",
+          "COLLECTIONS",
+          "05",
+          "Published"
+        ],
+        [
+          "Shop the Set",
+          "SHOP THE SET",
+          "06",
+          "Published"
+        ],
+        [
+          "Thumb Toe",
+          "Thumb Toe",
+          "07",
+          "Published"
+        ],
+        [
+          "Instagram",
+          "Instagram PLTS",
+          "08",
+          "Published"
+        ]
+      ]
+    },
+    "Pages & Policies": {
+      "desc": "Manage informational pages and store policies.",
+      "cols": [
+        "Page",
+        "Page address",
+        "Status"
+      ],
+      "rows": [
+        [
+          "Brand Profile",
+          "about",
+          "Draft"
+        ],
+        [
+          "Contact Us",
+          "contact",
+          "Draft"
+        ],
+        [
+          "FAQ",
+          "faq",
+          "Draft"
+        ],
+        [
+          "Shipping & Delivery",
+          "shipping",
+          "Draft"
+        ],
+        [
+          "Returns & Exchanges",
+          "returns",
+          "Draft"
+        ],
+        [
+          "Privacy Policy",
+          "privacy",
+          "Draft"
+        ],
+        [
+          "Terms & Conditions",
+          "terms",
+          "Draft"
+        ]
+      ]
+    },
+    "Navigation": {
+      "desc": "Manage storefront menu labels and destinations.",
+      "cols": [
+        "Label",
+        "Destination",
+        "Position"
+      ],
+      "rows": [
+        [
+          "Shop",
+          "#shop",
+          "1"
+        ],
+        [
+          "New In",
+          "#new-in",
+          "2"
+        ],
+        [
+          "Collections",
+          "#collections",
+          "3"
+        ],
+        [
+          "Thumb Toe",
+          "#thumb-toe",
+          "4"
+        ],
+        [
+          "About",
+          "#about",
+          "5"
+        ]
+      ]
+    },
+    "Media Library": {
+      "desc": "Manage product photos, banners and brand assets.",
+      "cols": [
+        "Asset",
+        "Type",
+        "Reference",
+        "Status"
+      ],
+      "rows": [
+        [
+          "PLTS emblem",
+          "Logo",
+          "/plts-logo.svg",
+          "Ready"
+        ],
+        [
+          "Hero campaign",
+          "Banner",
+          "No image selected",
+          "Draft"
+        ]
+      ]
+    },
+    "Contact & Social": {
+      "desc": "Manage customer contact details and social profiles.",
+      "cols": [
+        "Channel",
+        "Contact / URL",
+        "Status"
+      ],
+      "rows": [
+        [
+          "WhatsApp",
+          "Pending",
+          "Draft"
+        ],
+        [
+          "Email",
+          "Pending",
+          "Draft"
+        ],
+        [
+          "Instagram",
+          "Pending",
+          "Draft"
+        ]
+      ]
+    },
+    "Shipping": {
+      "desc": "Manage delivery services and shipping rates.",
+      "cols": [
+        "Service",
+        "Rate (IDR)",
+        "Status"
+      ],
+      "rows": [
+        [
+          "Standard",
+          "18000",
+          "Active"
+        ],
+        [
+          "Express",
+          "35000",
+          "Active"
+        ]
+      ]
+    },
+    "Payment Settings": {
+      "desc": "Manage the payment methods available at checkout.",
+      "cols": [
+        "Channel",
+        "Provider",
+        "Status"
+      ],
+      "rows": [
+        [
+          "QRIS",
+          "Midtrans",
+          "Not connected"
+        ],
+        [
+          "Virtual Account",
+          "Midtrans",
+          "Not connected"
+        ],
+        [
+          "E-wallet",
+          "Midtrans",
+          "Not connected"
+        ],
+        [
+          "Bank transfer",
+          "Midtrans",
+          "Not connected"
+        ]
+      ]
+    },
+    "Staff & Roles": {
+      "desc": "Manage team roles and responsibilities.",
+      "cols": [
+        "Role",
+        "Access",
+        "Status"
+      ],
+      "rows": [
+        [
+          "Administrator",
+          "Full access",
+          "Preview role"
+        ],
+        [
+          "Store operator",
+          "Orders, catalogue, inventory",
+          "Not assigned"
+        ],
+        [
+          "Cashier",
+          "Point of Sale",
+          "Not assigned"
+        ]
+      ]
+    },
+    "Store Settings": {
+      "desc": "Manage your store information and preferences.",
+      "cols": [
+        "Setting",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Store name",
+          "PLTS Essential"
+        ],
+        [
+          "Currency",
+          "IDR"
+        ],
+        [
+          "Time zone",
+          "Asia/Jakarta"
+        ],
+        [
+          "Support email",
+          "Pending"
+        ],
+        [
+          "Order notifications",
+          "Not set up"
+        ]
+      ]
+    }
+  },
+  "siteContent": {
+    "sections": {},
+    "pages": {},
+    "media": [],
+    "contacts": {},
+    "menu": []
+  }
+}
