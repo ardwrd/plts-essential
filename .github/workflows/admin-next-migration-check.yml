@@ -13,6 +13,7 @@ on:
       - 'scripts/audit-admin-business.py'
       - 'scripts/audit-admin-operational-cms.py'
       - 'scripts/audit-admin-shared.py'
+      - 'scripts/audit-pos-integrated.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -45,6 +46,11 @@ jobs:
           python3 scripts/audit-admin-business.py
           python3 scripts/audit-admin-operational-cms.py
           python3 scripts/audit-admin-shared.py
+          python3 -m http.server 4179 --directory out >/tmp/pos-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          sleep 1
+          PLTS_POS_BASE=http://127.0.0.1:4179/admin-next/#point-of-sale python3 scripts/audit-pos-integrated.py
       - name: Upload workspace screenshots
         if: always()
         uses: actions/upload-artifact@v4

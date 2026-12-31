@@ -4,7 +4,7 @@ import glyphs from './glyphs.json';
 export type IconName = keyof typeof glyphs;
 export type Product = {id:string;name:string;category:string;price:number;colors:string[];sizes:string[];brand?:string;description?:string;active?:boolean;code?:string;visibility?:string;compareAt?:number|null;collection?:string;sizeGuide?:string};
 export type Variant = {id:string;pid:string;color:string;size:string;stock:number;sku?:string};
-export type SaleLine = {vid:string;qty:number;price?:number;itemDiscount?:{type:string;value:number}};
+export type SaleLine = {vid:string;qty:number;price?:number;refundedQty?:number;itemDiscount?:{type:string;value:number}};
 export type Order = {id:string;customer:string;channel:string;lines:SaleLine[];payment:string;status:string;date:string;method?:string;shipping?:number;discount?:number;posRefundTotal?:number;tracking?:string;[key:string]:unknown};
 export type Voucher = {code:string;discount:number;min:number;active:boolean};
 export type RecordTable = {desc:string;cols:string[];rows:string[][]};
@@ -16,7 +16,7 @@ export const pageFor=(hash:string)=>pages.find(p=>slug(p)===hash.replace(/^#\/?/
 export const money=(n:number)=>'Rp '+Number(n).toLocaleString('id-ID');
 export const dateLabel=(d:string)=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short'});
 export function orderTotal(o:Order,state:DemoState){return o.lines.reduce((n,l)=>n+(l.price??state.products.find(p=>p.id===state.variants.find(v=>v.id===l.vid)?.pid)?.price??0)*l.qty,0)+Number(o.shipping||0)-Number(o.discount||0)-Number(o.posRefundTotal||0)}
-export const newDemo=():DemoState=>({...structuredClone(fixture),audit:[],stockHistory:[],cart:[]});
+export const newDemo=():DemoState=>({...structuredClone(fixture),audit:[],stockHistory:[],cart:[],posState:{shift:null,closedShifts:[],holds:[],customer:"Walk-in customer",customers:[],discount:null,voucher:""}});
 export const STORAGE_KEY='plts.admin.demo.v3';
 export const ONLINE_QUEUE='plts.demo.onlineOrders.v1';
 export function loadDemo():DemoState {

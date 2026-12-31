@@ -15,3 +15,6 @@
 .admin-next .migration-note{padding:12px 16px;background:#fff7e6;border:1px solid #d6c4a4;margin-bottom:16px}
 
 html:has(.admin-next){scroll-behavior:auto}
+/* Tailwind preflight removes the native dialog's auto margins. Explicitly
+   restore centered top-layer placement to keep approved modal geometry. */
+.admin-next dialog:modal{position:fixed;inset:0;margin:auto}
