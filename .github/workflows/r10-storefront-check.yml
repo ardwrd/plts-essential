@@ -7,6 +7,8 @@ on:
       - 'src/app/plts-live.css'
       - 'scripts/audit-r10-interactions.py'
       - 'scripts/audit-r10-checkout-states.py'
+      - 'scripts/audit-r10-selectors.py'
+      - 'scripts/audit-r10-feedback.py'
       - 'scripts/audit-demo.mjs'
       - '.github/workflows/r10-storefront-check.yml'
   workflow_dispatch:
@@ -88,3 +90,5 @@ jobs:
           export CHROMIUM="$(node -e 'console.log(require("playwright").chromium.executablePath())')"
           python3 scripts/audit-r10-interactions.py
           python3 scripts/audit-r10-checkout-states.py
+          python3 scripts/audit-r10-selectors.py
+          python3 scripts/audit-r10-feedback.py
