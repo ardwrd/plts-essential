@@ -47,7 +47,7 @@ async def main():
    assert 'Rp 1.351.800' in await page.locator('.pos-summary .totals').inner_text()
    await click('pos-hold');await field('reference','Hold QA');await submit()
    h=(await state())['posState']['holds'][0];assert stock(await state(),'flow-0-0')==stock(before,'flow-0-0')
-   await page.reload();await page.locator('#pos-native-header').wait_for();await click('pos-view:held');await click('pos-resume:'+h['id'])
+   await page.reload();await page.locator('#pos-native-header').wait_for();await click('pos-view:sale');await add('woody','woody-0-0');await click('pos-view:held');await click('pos-resume:'+h['id']);await geom('#dialog',((width-(358 if width==390 else 490))/2,(height-413)/2,358 if width==390 else 490,413),2);assert len((await state())['posState']['holds'])==1;assert len((await state())['cart'])==1;await page.locator('#dialog [data-action=close]').first.click();assert len((await state())['posState']['holds'])==1;await click('pos-resume:'+h['id']);assert 'Hold & resume' in await page.locator('#dialog').inner_text();await submit();retained=(await state())['posState']['holds'];assert len(retained)==1 and retained[0]['cart'][0]['vid']=='woody-0-0';await click('pos-view:held');await click('pos-held-void:'+retained[0]['id']);await submit();await click('pos-view:sale');await mobile_cart()
    assert (await state())['posState']['customer']=='Fictional POS Customer';assert len((await state())['cart'])==1
    # Split payment, reject mismatched allocation; only confirmed payment decrements inventory.
    await click('checkout');await click('pos-pay:Split','#dialog')
@@ -82,7 +82,7 @@ async def main():
    assert stock(await state(),'woody-0-0')==stock(before_void,'woody-0-0') and not (await state())['cart']
    await click('pos-view:shift');await click('pos-cash-in');await field('amount',100000);await field('reason','Change float');await submit()
    await click('pos-cash-out');await field('amount',25000);await field('reason','Demo expense');await submit()
-   await click('pos-close-shift');await submit();st=await state()
+   await click('pos-reconciliation');await geom('#dialog',((width-(358 if width==390 else 490))/2,(height-479)/2,358 if width==390 else 490,479),2);assert 'Cash balanced' in await page.locator('#pos-reconciliation-count').inner_text();assert (await state())['posState']['shift'] is not None;await submit();await submit();st=await state()
    assert st['posState']['shift'] is None and st['posState']['closedShifts'][0]['variance']==0
    assert not errors,errors
    assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')

@@ -155,3 +155,66 @@
 .pos-modal[data-pos-dialog="Cash payment"] .pos-quick-tools{margin:10px 0 0}
 .pos-modal[data-pos-dialog="Cash payment"] .pos-change-card{margin:18px 0 0}
 .pos-modal[data-pos-dialog="Cash payment"] .modalfoot{margin-top:auto;padding-top:0}
+
+/* R28 POS 92/94: explicit, connected UI-only catalogue availability previews. */
+.pos-workspace[data-pos-preview="loading"] .posgrid{gap:10px;align-content:start}
+.pos-skeleton-card{height:142px;border:1px solid #dedbd7;border-radius:4px;padding:11px;background:white;min-width:0}
+.pos-skeleton-card div{height:72px;background:#eeece9;margin-bottom:11px}
+.pos-skeleton-card span{display:block;border-radius:3px;background:#eeece9;height:9px;width:66%;margin:0 0 8px}
+.pos-skeleton-card span+span{height:8px;width:35%}
+.pos-workspace[data-pos-preview="error"] .posgrid{display:flex;align-items:center;justify-content:center}
+.pos-catalog-error{width:100%;text-align:center;color:#202020}
+.pos-catalog-error-icon{color:#ad625d;font:bold 30px/1 Arial,sans-serif;margin-bottom:9px}
+.pos-catalog-error h3{font-size:17px;margin:0 0 5px}
+.pos-catalog-error p{color:#777;font-size:13px;line-height:18px;margin:0 0 15px}
+.pos-catalog-error .btn{width:113px;height:39px;font-weight:700}
+.pos-catalog-error>small{display:block;margin-top:10px;color:#888;font-size:10px}
+.pos-workspace[data-pos-preview="loading"] [data-action=checkout]:disabled,.pos-workspace[data-pos-preview="error"] [data-action=checkout]:disabled{background:#ddd9d6;border-color:#ddd9d6;color:#777;opacity:1}
+@media(max-width:760px){
+ .pos-workspace[data-pos-preview]:not([data-pos-preview=""]) .pos-catalog{height:calc(100dvh - 168px)}
+ .pos-workspace[data-pos-preview]:not([data-pos-preview=""]) .pos-catalog .panelhead{padding-inline:11px}
+ .pos-workspace[data-pos-preview]:not([data-pos-preview=""]) .pos-product-toolbar,.pos-workspace[data-pos-preview]:not([data-pos-preview=""]) .pos-category-tabs{padding-inline:11px}
+ .pos-workspace[data-pos-preview]:not([data-pos-preview=""]) .posgrid{padding-inline:11px}
+ .pos-skeleton-card{height:142px}
+}
+.pos-workspace[data-pos-preview]:not([data-pos-preview=""]) .pos-category-tabs .btn:disabled{opacity:1}
+.pos-catalog-error-icon{display:flex;justify-content:center;align-items:center;height:30px}
+
+/* POS 62 — approved left navigation drawer, same 238px width on all devices. */
+.pos-nav-scrim{position:fixed;inset:0;background:#1f1f1f70;z-index:70;border:0;padding:0;cursor:pointer}
+.pos-mode .pos-tabs.pos-menu-open{position:fixed;inset:0 auto 0 0;width:238px;height:100dvh;margin:0;padding:0 16px;display:flex;flex-direction:column;gap:0;border:1px solid #dedbd7;border-radius:0;box-shadow:none;z-index:71;overflow:auto}
+.pos-drawer-brand{height:98px;display:flex;align-items:center;gap:13px;padding:0 12px;position:relative;flex:none}
+.pos-drawer-brand img{width:38px;height:38px}
+.pos-drawer-brand>span{font:25px/1 Georgia,serif;letter-spacing:.12em;color:#202020}
+.pos-drawer-brand small{display:block;font:700 8px/1.3 'Plus Jakarta Sans',Arial,sans-serif;letter-spacing:.35em;padding-top:5px}
+.pos-drawer-close{border:0;background:none;position:absolute;right:0;top:14px;font-size:24px;line-height:25px}
+.pos-drawer-workspace{display:flex;align-items:center;gap:10px;border:1px solid #dedbd7;border-radius:4px;padding:11px;min-height:56px;margin-bottom:27px}
+.pos-drawer-workspace>span{width:29px;height:29px;display:grid;place-items:center;background:#f5f2ef;color:#665748;font-size:11px;font-weight:700}
+.pos-drawer-workspace strong,.pos-drawer-user strong{font-size:12px;display:block}
+.pos-drawer-workspace small,.pos-drawer-user small{font-size:10px;color:#777;display:block;margin-top:3px}
+.pos-drawer-group{font-size:9px;font-weight:700;color:#777;letter-spacing:.08em;padding:0 9px;margin-bottom:7px}
+.pos-drawer-links{display:grid;gap:3px}
+.pos-mode .pos-tabs .pos-drawer-links .btn{height:40px;min-height:40px;justify-content:flex-start;width:100%;font-size:12px;font-weight:500;background:white;color:#54514f;border:0;padding:0 11px;gap:10px}
+.pos-mode .pos-tabs .pos-drawer-links .btn.primary{background:#f5f2ef;color:#4a4745;box-shadow:inset 2px 0 #a18b74;font-weight:700}
+.pos-drawer-links .ico{width:17px;height:17px}
+.pos-drawer-preview{margin-top:auto;padding:16px 0 10px}
+.pos-drawer-preview>span{display:block;padding:0 9px;color:#888;font-size:9px;font-weight:700;margin-bottom:7px}
+.pos-drawer-preview .btn{display:block;width:100%;height:auto;min-height:29px;border:0;padding:5px 8px;white-space:normal;text-align:left;color:#777;font-size:10px}
+.pos-drawer-user{border-top:1px solid #dedbd7;display:flex;gap:10px;align-items:center;padding:18px 8px;min-height:72px}
+.pos-drawer-user>span{width:33px;height:33px;border-radius:50%;background:#eae5df;display:grid;place-items:center;font-size:11px;font-weight:700}
+
+/* R28 83/91 native review frames. Content can scroll for longer real demo lists. */
+#dialog:has(.pos-modal[data-pos-dialog="Resume transaction"]){height:413px;max-height:calc(100dvh - 32px)}
+#dialog:has(.pos-modal[data-pos-dialog="Reconciliation"]){height:479px;max-height:calc(100dvh - 32px)}
+.pos-modal[data-pos-dialog="Resume transaction"],.pos-modal[data-pos-dialog="Reconciliation"]{height:100%;overflow:auto}
+.pos-resume-options{display:grid;gap:8px;max-height:160px;overflow:auto;margin:10px 0}
+.pos-resume-option{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid #dedbd7;border-radius:4px;cursor:pointer}
+.pos-resume-option[hidden]{display:none}
+.pos-resume-option>div{flex:1;min-width:0}
+.pos-resume-option strong,.pos-resume-option small{display:block;overflow-wrap:anywhere}
+.pos-resume-option small,.pos-reconcile-note small{font-size:11px;color:#777;margin-top:3px;display:block}
+.pos-reconcile-note{padding:10px 12px;border:1px solid #e3dfda;background:#f7f4f0;border-radius:4px;margin:8px 0}
+.pos-modal[data-pos-dialog="Reconciliation"] .detailrow{padding-block:4px}
+.pos-modal[data-pos-dialog="Reconciliation"]>.formrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0}
+.pos-modal[data-pos-dialog="Reconciliation"]>.formrow input{width:45%;height:33px}
+.pos-held-search{width:100%}

@@ -14,3 +14,8 @@ Run against a local server serving `public/` (or Next.js `out/`) on port 4179:
 
 ## Visual alignment
 The POS workspace now uses its dedicated full-screen header (no Admin sidebar), with a POS navigation menu and Exit. The workspace panel coordinates are measured against approved 60 desktop/tablet and 60b mobile (1440×900, 1024×768, 390×844), and Cash Payment's dialog boundary is checked against approved 74 at all three sizes. These geometry regressions do not claim pixel-perfect icons, licensed fonts, or all modal states yet.
+
+### Native catalogue availability states 92/94
+In the POS header Menu, select Loading products (UI preview) or Product error (UI preview), or direct #point-of-sale?state=loading/error. Actual live demo cart, totals, customer and shift are retained. The loading skeleton and centered retry error match master panel geometry at 1440/1024/390; checkout and scan are disabled in the preview. Retry simulates loading then returns to available catalogue. No actual network request, stock sale or payment occurs; the regular operational demo remains unchanged.
+
+The native POS drawer (62) provides sale, held sales, history, cash management, and explicitly labeled availability UI previews. Resume transaction (83) now lists/searches actual held sales and requires confirmation; with a current sale, Hold & resume safely retains it before switching. Reconciliation (91) compares actual simulated shift figures with physical count and carries the count into close-shift review (no close until confirmed). These remain browser-only simulations.
