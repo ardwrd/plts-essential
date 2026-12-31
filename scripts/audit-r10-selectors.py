@@ -26,7 +26,7 @@ try:
    assert guide.locator("tbody tr").count()==5
    guide.get_by_role("button",name="DONE").click();modal.wait_for();modal.get_by_role("button",name="ADD TO BAG",exact=True).click()
    page.locator(".pd-filter.pls-r10-filter-trigger").click();filt=page.get_by_role("dialog",name="Filter Products");geometry(filt,w,h,{"x":1030,"y":0,"width":410,"height":900},{"x":0,"y":24,"width":390,"height":820});shot(page,47,w)
-   filt.get_by_label("Sportswear",exact=True).check();filt.get_by_role("button",name="Select size S",exact=True).click();filt.get_by_role("button",name="Filter color Black",exact=True).click()
+   filt.get_by_label("Sportswear",exact=True).check();filt.get_by_role("button",name="Filter size S",exact=True).click();filt.get_by_role("button",name="Filter color Black",exact=True).click()
    filt.get_by_label("In stock only",exact=True).check();filt.get_by_role("button",name="SHOW PRODUCTS",exact=True).click()
    assert page.locator(".pd-products .pls-product-card").count()>0
    assert page.locator(".pd-products .pls-product-card").count()<6
