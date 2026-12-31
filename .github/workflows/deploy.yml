@@ -80,6 +80,7 @@ jobs:
             sleep 1
           done
           node scripts/audit-demo.mjs
+          node scripts/audit-existing-storefront.mjs
       - name: Upload presentation QA screenshots and results
         if: always()
         uses: actions/upload-artifact@v4

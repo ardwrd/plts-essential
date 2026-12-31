@@ -84,6 +84,7 @@ jobs:
             sleep 1
           done
           node scripts/audit-demo.mjs
+          node scripts/audit-existing-storefront.mjs
       - name: R10 interaction review audit
         run: |
           python3 -m pip install --quiet playwright

@@ -798,3 +798,18 @@
 .pls-r10-empty-icon{color:#4a4a4a;margin-bottom:16px}
 @media(max-width:767px){.pls-r10-bag-toast{top:84px;right:20px;width:calc(100vw - 40px)}}
 @media(max-width:767px){.pls-contact-grid label:nth-child(n+3){grid-column:1/-1}}
+
+/* Existing approved master PDP quantity and mobile catalogue toolbar. */
+.pls-product-quantity{margin:19px 0 14px}
+.pls-product-quantity-row{display:flex;align-items:center;gap:14px;margin-top:12px}
+.pls-product-quantity .pls-quantity{margin:0;flex:0 0 auto;min-height:40px}
+.pls-product-quantity .pls-quantity button{height:38px;width:40px;font-size:12px}
+.pls-product-quantity .pls-quantity button:disabled{opacity:.35;cursor:not-allowed}
+.pls-product-quantity .pls-quantity output{min-width:24px;font-size:12px}
+.pls-product-availability{font-size:11px;color:#777;line-height:1.5}
+@media(max-width:600px){
+ .pls-toolbar{align-items:stretch;flex-direction:column;gap:10px}
+ .pls-toolbar>span{line-height:1.5}
+ .pls-toolbar>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+ .pls-toolbar .pls-r10-filter-trigger,.pls-toolbar select{width:100%;min-width:0;max-width:none;justify-content:center}
+}

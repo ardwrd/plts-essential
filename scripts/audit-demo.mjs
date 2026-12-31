@@ -134,6 +134,36 @@ try {
    await p.locator(".pls-product-open").first().click();
    await p.locator(".pls-detail-info").waitFor();
  });
+ await test("Product-detail quantity respects variant stock and mobile toolbar",async()=>{
+   for(const width of [1440,1024,390]){
+     const qctx=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1});
+     try{
+       const q=await qctx.newPage();await q.goto(base+"/#product?id=flow",{waitUntil:"domcontentloaded"});
+       const info=q.locator(".pls-detail-info");await info.waitFor();
+       await info.getByRole("button",{name:"Black",exact:true}).click();
+       await info.getByRole("button",{name:"S",exact:true}).click();
+       const counter=info.getByRole("group",{name:"Product quantity"});const plus=counter.getByRole("button",{name:"Increase product quantity"});const minus=counter.getByRole("button",{name:"Decrease product quantity"});
+       await q.waitForFunction(()=>!document.querySelector('[aria-label="Increase product quantity"]')?.disabled);
+       assert.equal((await counter.locator("output").innerText()).trim(),"1");assert(await minus.isDisabled());
+       await plus.click();assert.equal((await counter.locator("output").innerText()).trim(),"2");
+       await info.getByRole("button",{name:/ADD TO BAG/}).click();
+       await q.waitForFunction(()=>JSON.parse(localStorage.getItem("plts.v3.cart")||"[]").some(l=>l.id==="flow"&&l.color==="Black"&&l.size==="S"&&l.quantity===2));
+       assert.equal((await counter.locator("output").innerText()).trim(),"1");
+       assert(await info.getByRole("button",{name:/ADD TO BAG/}).isDisabled(),"Stock already in bag must block further addition");
+       await info.getByRole("button",{name:"M",exact:true}).click();
+       await q.waitForFunction(()=>!document.querySelector(".pls-detail-info>.pls-button")?.disabled);
+       assert.equal((await counter.locator("output").innerText()).trim(),"1");
+       if(width===390){
+         await q.goto(base+"/#shop",{waitUntil:"domcontentloaded"});
+         await q.locator(".pls-catalog-grid").waitFor();
+         const b=await q.locator(".pls-toolbar>div").boundingBox(), label=await q.locator(".pls-toolbar>span").boundingBox(), sort=await q.locator(".pls-toolbar select").boundingBox(), filter=await q.locator(".pls-toolbar .pls-r10-filter-trigger").boundingBox();
+         assert(b&&label&&sort&&filter);assert(b.y>=label.y+label.height,"Mobile controls must not squeeze product count");
+         assert(Math.abs(sort.width-filter.width)<2,"Mobile toolbar controls should have equal widths");
+       }
+     }finally{await qctx.close();}
+   }
+   return "1440/1024/390; quantity limits actual demo stock; variant reset; mobile toolbar";
+ });
  await test("Product detail / cart summary right / quantity controls",async()=>{
    await p.locator(".pls-detail-info .pls-choices").first().locator("button").first().click();
    await p.locator(".pls-detail-info .pls-choices").nth(1).locator("button").first().click();
