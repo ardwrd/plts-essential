@@ -98,7 +98,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('input',e=>{const f=e.target.closest('.admin-detail');if(f)detailValidate(f)});
 document.addEventListener('submit',e=>{
-  const f=e.target.closest('.admin-detail');if(!f||f.classList.contains('workspace-operational'))return;e.preventDefault();detailValidate(f);
+  const f=e.target.closest('.admin-detail');if(!f||f.classList.contains('workspace-operational')||f.classList.contains('catalog-operational'))return;e.preventDefault();detailValidate(f);
   if(!f.reportValidity()||f.querySelector('button[type=submit]')?.disabled)return;
   f.querySelector('.detail-preview').textContent='UI preview complete. No real record changes or notifications were applied.';
 });
