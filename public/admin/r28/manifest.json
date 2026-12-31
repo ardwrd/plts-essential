@@ -1,0 +1,1320 @@
+{
+  "revision": "R28",
+  "source": "PLTS_Admin_POS_Master.zip",
+  "baseCommit": "6047a4e1ec623577209eac812214a757c852b117",
+  "states": [
+    {
+      "id": "57",
+      "slug": "product-editor",
+      "title": "Product Editor",
+      "route": "products",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "existing",
+      "evidence": "product-full: full editor modal"
+    },
+    {
+      "id": "58",
+      "slug": "stock-adjustment",
+      "title": "Stock Adjustment",
+      "route": "inventory",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "existing",
+      "evidence": "stock: quantity adjustment"
+    },
+    {
+      "id": "59",
+      "slug": "return-review",
+      "title": "Return Review",
+      "route": "returns-and-exchanges",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "existing",
+      "evidence": "return-edit: review request"
+    },
+    {
+      "id": "60",
+      "slug": "pos-workspace",
+      "title": "Pos Workspace",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "existing",
+      "evidence": "posPage: workspace"
+    },
+    {
+      "id": "61",
+      "slug": "pos-empty-cart",
+      "title": "Pos Empty Cart",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "existing",
+      "evidence": "posPage: empty cart"
+    },
+    {
+      "id": "62",
+      "slug": "pos-navigation",
+      "title": "Pos Navigation",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-00.json",
+      "actions": {
+        "Current sale": "60b",
+        "Held sales": "83",
+        "Transaction history": "80",
+        "Shift & cash management": "91",
+        "Back to admin": "@point-of-sale"
+      }
+    },
+    {
+      "id": "60b",
+      "slug": "pos-current-sale",
+      "title": "Pos Current Sale",
+      "route": "point-of-sale",
+      "devices": [
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-00.json",
+      "actions": {
+        "Proceed to payment": "73",
+        "Hold sale": "82",
+        "Clear sale": "84",
+        "Discount": "71",
+        "Voucher": "72",
+        "Walk-in customer": "66"
+      }
+    },
+    {
+      "id": "63",
+      "slug": "barcode-lookup",
+      "title": "Barcode Lookup",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-00.json",
+      "actions": {
+        "Find product": "64"
+      }
+    },
+    {
+      "id": "64",
+      "slug": "variant-selection",
+      "title": "Variant Selection",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "existing",
+      "evidence": "pick: variant selection"
+    },
+    {
+      "id": "65",
+      "slug": "stock-unavailable",
+      "title": "Stock Unavailable",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-00.json",
+      "actions": {
+        "Choose another size to continue.": "64"
+      }
+    },
+    {
+      "id": "66",
+      "slug": "select-customer",
+      "title": "Select Customer",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-00.json",
+      "actions": {
+        "Add customer": "67",
+        "Select customer": "68",
+        "Customer 01": "68",
+        "Customer 02": "68"
+      }
+    },
+    {
+      "id": "67",
+      "slug": "add-customer",
+      "title": "Add Customer",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-01.json",
+      "actions": {
+        "Save customer": "68"
+      }
+    },
+    {
+      "id": "68",
+      "slug": "customer-detail",
+      "title": "Customer Detail",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-01.json",
+      "actions": {
+        "Edit customer": "67",
+        "Use customer": "60b"
+      }
+    },
+    {
+      "id": "69",
+      "slug": "edit-cart-item",
+      "title": "Edit Cart Item",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-01.json",
+      "actions": {
+        "Remove item": "60b",
+        "Save changes": "60b"
+      }
+    },
+    {
+      "id": "70",
+      "slug": "item-discount",
+      "title": "Item Discount",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-01.json",
+      "actions": {
+        "Apply discount": "60b"
+      }
+    },
+    {
+      "id": "71",
+      "slug": "transaction-discount",
+      "title": "Transaction Discount",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-01.json",
+      "actions": {
+        "Apply discount": "60b"
+      }
+    },
+    {
+      "id": "72",
+      "slug": "voucher-selection",
+      "title": "Voucher Selection",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-02.json",
+      "actions": {
+        "Apply": "!Voucher eligibility preview only",
+        "Apply voucher": "60b"
+      }
+    },
+    {
+      "id": "73",
+      "slug": "payment-selector",
+      "title": "Payment Selector",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-02.json",
+      "actions": {
+        "Cash": "?74",
+        "QRIS": "?75",
+        "Split payment": "?76",
+        "Continue": "$payment"
+      }
+    },
+    {
+      "id": "74",
+      "slug": "cash-payment",
+      "title": "Cash Payment",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-02.json",
+      "actions": {
+        "Confirm payment": "77",
+        "Exact": "$cash:1240000",
+        "1.300.000": "$cash:1300000",
+        "1.500.000": "$cash:1500000"
+      }
+    },
+    {
+      "id": "75",
+      "slug": "qris-payment",
+      "title": "Qris Payment",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-02.json",
+      "actions": {
+        "Confirm payment": "77"
+      }
+    },
+    {
+      "id": "76",
+      "slug": "split-payment",
+      "title": "Split Payment",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-02.json",
+      "actions": {
+        "Verify QRIS": "75"
+      }
+    },
+    {
+      "id": "77",
+      "slug": "payment-success",
+      "title": "Payment Success",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-03.json",
+      "actions": {
+        "View receipt": "78",
+        "Print receipt": "79",
+        "New sale": "@point-of-sale"
+      }
+    },
+    {
+      "id": "78",
+      "slug": "receipt",
+      "title": "Receipt",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-03.json",
+      "actions": {
+        "Print receipt": "79",
+        "New sale": "@point-of-sale"
+      }
+    },
+    {
+      "id": "79",
+      "slug": "print-preview",
+      "title": "Print Preview",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-03.json",
+      "actions": {
+        "Print receipt": "!Print preview only — no physical printer command",
+        "Back": "78"
+      }
+    },
+    {
+      "id": "80",
+      "slug": "transaction-history",
+      "title": "Transaction History",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-03.json",
+      "actions": {
+        "PLTS-1087": "81",
+        "PLTS-1084": "81",
+        "PLTS-1080": "81",
+        "PLTS-1077": "81"
+      }
+    },
+    {
+      "id": "81",
+      "slug": "transaction-detail",
+      "title": "Transaction Detail",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-03.json",
+      "actions": {
+        "Refund": "85",
+        "Exchange": "86",
+        "View receipt": "78",
+        "Print receipt": "79"
+      }
+    },
+    {
+      "id": "82",
+      "slug": "hold-transaction",
+      "title": "Hold Transaction",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-04.json",
+      "actions": {
+        "Hold sale": "83"
+      }
+    },
+    {
+      "id": "83",
+      "slug": "resume-transaction",
+      "title": "Resume Transaction",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-04.json",
+      "actions": {
+        "Hold & resume": "60b",
+        "Resume sale": "60b",
+        "Resume": "60b",
+        "HOLD-004": "?60b",
+        "HOLD-003": "?60b"
+      }
+    },
+    {
+      "id": "84",
+      "slug": "void-transaction",
+      "title": "Void Transaction",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-04.json",
+      "actions": {
+        "Void sale": "@point-of-sale"
+      }
+    },
+    {
+      "id": "85",
+      "slug": "refund",
+      "title": "Refund",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-04.json",
+      "actions": {
+        "Request refund": "!Refund request simulated — no money or stock changed"
+      }
+    },
+    {
+      "id": "86",
+      "slug": "exchange",
+      "title": "Exchange",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-04.json",
+      "actions": {
+        "Confirm exchange": "!Exchange preview — no stock changed"
+      }
+    },
+    {
+      "id": "87",
+      "slug": "open-shift",
+      "title": "Open Shift",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-05.json",
+      "actions": {
+        "Open shift": "60b"
+      }
+    },
+    {
+      "id": "88",
+      "slug": "close-shift",
+      "title": "Close Shift",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-05.json",
+      "actions": {
+        "Request approval": "91"
+      }
+    },
+    {
+      "id": "89",
+      "slug": "cash-in",
+      "title": "Cash In",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-05.json",
+      "actions": {
+        "Record cash in": "91"
+      }
+    },
+    {
+      "id": "90",
+      "slug": "cash-out",
+      "title": "Cash Out",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-05.json",
+      "actions": {
+        "Record cash out": "91"
+      }
+    },
+    {
+      "id": "91",
+      "slug": "reconciliation",
+      "title": "Reconciliation",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-05.json",
+      "actions": {
+        "Review close shift": "88",
+        "Cash in": "89",
+        "Cash out": "90"
+      }
+    },
+    {
+      "id": "92",
+      "slug": "loading-state",
+      "title": "Loading State",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-06.json",
+      "actions": {
+        "View sale  ·  2 items  ·  Rp 1.240.000": "60b"
+      }
+    },
+    {
+      "id": "93",
+      "slug": "empty-state",
+      "title": "Empty State",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-06.json",
+      "actions": {
+        "Clear search": "@point-of-sale"
+      }
+    },
+    {
+      "id": "94",
+      "slug": "error-state",
+      "title": "Error State",
+      "route": "point-of-sale",
+      "devices": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-06.json",
+      "actions": {
+        "Retry": "92"
+      }
+    },
+    {
+      "id": "100",
+      "slug": "payment-verification",
+      "title": "Payment Verification",
+      "route": "payments",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-06.json",
+      "actions": {
+        "Check payment status": "!Sandbox only — provider not contacted",
+        "Save note": "!Note preview only",
+        "Confirm payment": "!Payment verification preview — no funds processed"
+      }
+    },
+    {
+      "id": "101",
+      "slug": "packing-dispatch",
+      "title": "Packing Dispatch",
+      "route": "fulfilment",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-06.json",
+      "actions": {
+        "Confirm dispatch": "!Dispatch preview — no shipment or customer notification sent",
+        "Save for later": "@fulfilment"
+      }
+    },
+    {
+      "id": "102",
+      "slug": "shipment-tracking",
+      "title": "Shipment Tracking",
+      "route": "fulfilment",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "existing",
+      "evidence": "tracking: tracking editor"
+    },
+    {
+      "id": "103",
+      "slug": "create-return-request",
+      "title": "Create Return Request",
+      "route": "returns-and-exchanges",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "existing",
+      "evidence": "return-new: create return"
+    },
+    {
+      "id": "104",
+      "slug": "return-resolution",
+      "title": "Return Resolution",
+      "route": "returns-and-exchanges",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-07.json",
+      "actions": {
+        "Complete exchange": "!Exchange preview — no inventory changed",
+        "Back to return review": "@returns-and-exchanges"
+      }
+    },
+    {
+      "id": "95",
+      "slug": "reporting-period-selector",
+      "title": "Reporting Period Selector",
+      "route": "overview",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-07.json",
+      "actions": {
+        "Apply period": "129"
+      }
+    },
+    {
+      "id": "96",
+      "slug": "order-detail",
+      "title": "Order Detail",
+      "route": "orders",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "existing",
+      "evidence": "order: order summary/detail"
+    },
+    {
+      "id": "97",
+      "slug": "create-order",
+      "title": "Create Order",
+      "route": "orders",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "existing",
+      "evidence": "online-order: create demo order"
+    },
+    {
+      "id": "98",
+      "slug": "cancel-order",
+      "title": "Cancel Order",
+      "route": "orders",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-07.json",
+      "actions": {
+        "Cancel order": "!Cancellation simulated — no order changed",
+        "Keep order": "@orders"
+      }
+    },
+    {
+      "id": "99",
+      "slug": "payment-detail",
+      "title": "Payment Detail",
+      "route": "payments",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "existing",
+      "evidence": "payment-demo: payment detail"
+    },
+    {
+      "id": "105",
+      "slug": "create-product",
+      "title": "Create Product",
+      "route": "products",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "existing",
+      "evidence": "add-product: product creation"
+    },
+    {
+      "id": "106",
+      "slug": "variant-manager",
+      "title": "Variant Manager",
+      "route": "products",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-07.json",
+      "actions": {
+        "Save variant": "!Variant form preview — no inventory changed",
+        "Add variant": "!Variant form ready"
+      }
+    },
+    {
+      "id": "107",
+      "slug": "product-media-manager",
+      "title": "Product Media Manager",
+      "route": "products",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-07.json",
+      "actions": {
+        "Add images": "@media-library",
+        "Set as primary image": "!Primary image selection preview",
+        "Remove selected image": "!Removal preview only",
+        "Save images": "!Image changes preview only"
+      }
+    },
+    {
+      "id": "108",
+      "slug": "brand-editor",
+      "title": "Brand Editor",
+      "route": "brands",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-08.json",
+      "actions": {
+        "Choose image": "@media-library",
+        "Save brand": "!Brand form preview only"
+      }
+    },
+    {
+      "id": "109",
+      "slug": "category-editor",
+      "title": "Category Editor",
+      "route": "categories",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-08.json",
+      "actions": {
+        "Save category": "!Category form preview only"
+      }
+    },
+    {
+      "id": "110",
+      "slug": "collection-editor-product-assignment",
+      "title": "Collection Editor Product Assignment",
+      "route": "collections",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-08.json",
+      "actions": {
+        "Save collection": "!Collection form preview only"
+      }
+    },
+    {
+      "id": "111",
+      "slug": "size-chart-editor",
+      "title": "Size Chart Editor",
+      "route": "size-charts",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-08.json",
+      "actions": {
+        "Add size row": "!Size row preview",
+        "Save size chart": "!Size chart form preview only"
+      }
+    },
+    {
+      "id": "112",
+      "slug": "stock-transfer",
+      "title": "Stock Transfer",
+      "route": "inventory",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-08.json",
+      "actions": {
+        "Confirm transfer": "113"
+      }
+    },
+    {
+      "id": "113",
+      "slug": "movement-detail",
+      "title": "Movement Detail",
+      "route": "stock-movements",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-09.json",
+      "actions": {
+        "Done": "@stock-movements"
+      }
+    },
+    {
+      "id": "114",
+      "slug": "location-editor",
+      "title": "Location Editor",
+      "route": "locations",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-09.json",
+      "actions": {
+        "Save location": "!Location form preview only"
+      }
+    },
+    {
+      "id": "115",
+      "slug": "customer-profile",
+      "title": "Customer Profile",
+      "route": "customers",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-09.json",
+      "actions": {
+        "Edit customer": "116"
+      }
+    },
+    {
+      "id": "116",
+      "slug": "customer-editor",
+      "title": "Customer Editor",
+      "route": "customers",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-09.json",
+      "actions": {
+        "Save customer": "115"
+      }
+    },
+    {
+      "id": "117",
+      "slug": "studio-partner-editor",
+      "title": "Studio Partner Editor",
+      "route": "studio-partners",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-09.json",
+      "actions": {
+        "Save partner": "!Partner form preview only"
+      }
+    },
+    {
+      "id": "118",
+      "slug": "consignment-settlement-detail",
+      "title": "Consignment Settlement Detail",
+      "route": "studio-partners",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-10.json",
+      "actions": {
+        "Record settlement": "!Settlement preview — no funds or ledger changed"
+      }
+    },
+    {
+      "id": "119",
+      "slug": "voucher-editor",
+      "title": "Voucher Editor",
+      "route": "vouchers",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-10.json",
+      "actions": {
+        "Save voucher": "120"
+      }
+    },
+    {
+      "id": "120",
+      "slug": "voucher-usage-detail",
+      "title": "Voucher Usage Detail",
+      "route": "vouchers",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-10.json",
+      "actions": {
+        "Edit voucher": "119"
+      }
+    },
+    {
+      "id": "121",
+      "slug": "campaign-editor",
+      "title": "Campaign Editor",
+      "route": "campaigns",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-10.json",
+      "actions": {
+        "Choose from Media Library": "@media-library",
+        "Save campaign": "!Campaign form preview only"
+      }
+    },
+    {
+      "id": "122",
+      "slug": "homepage-section-editor",
+      "title": "Homepage Section Editor",
+      "route": "homepage",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "existing",
+      "evidence": "siteHomepage: homepage editor"
+    },
+    {
+      "id": "123",
+      "slug": "media-selection",
+      "title": "Media Selection",
+      "route": "homepage",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "existing",
+      "evidence": "site-pick: media picker"
+    },
+    {
+      "id": "124",
+      "slug": "page-editor",
+      "title": "Page Editor",
+      "route": "pages-and-policies",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "existing",
+      "evidence": "sitePages: page editor"
+    },
+    {
+      "id": "125",
+      "slug": "menu-item-editor",
+      "title": "Menu Item Editor",
+      "route": "navigation",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "existing",
+      "evidence": "site-add-link/site-edit-link: menu editor"
+    },
+    {
+      "id": "126",
+      "slug": "media-upload",
+      "title": "Media Upload",
+      "route": "media-library",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "existing",
+      "evidence": "media-upload: actual upload/optimization"
+    },
+    {
+      "id": "127",
+      "slug": "media-detail",
+      "title": "Media Detail",
+      "route": "media-library",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "existing",
+      "evidence": "site-media-detail: media details"
+    },
+    {
+      "id": "128",
+      "slug": "report-filter",
+      "title": "Report Filter",
+      "route": "reports",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-10.json",
+      "actions": {
+        "Apply filters": "129"
+      }
+    },
+    {
+      "id": "129",
+      "slug": "sales-report-detail",
+      "title": "Sales Report Detail",
+      "route": "reports",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-11.json",
+      "actions": {
+        "Export report": "!Report preview — no source data exported"
+      }
+    },
+    {
+      "id": "130",
+      "slug": "shipping-configuration",
+      "title": "Shipping Configuration",
+      "route": "shipping",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-11.json",
+      "actions": {
+        "Save shipping": "!Shipping form preview only"
+      }
+    },
+    {
+      "id": "131",
+      "slug": "payment-method-configuration",
+      "title": "Payment Method Configuration",
+      "route": "payment-settings",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-11.json",
+      "actions": {
+        "Test connection": "!Connection preview — no API contacted",
+        "Save settings": "!Gateway configuration preview only"
+      }
+    },
+    {
+      "id": "132",
+      "slug": "staff-editor",
+      "title": "Staff Editor",
+      "route": "staff-and-roles",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-11.json",
+      "actions": {
+        "Send invitation": "!Invitation preview — no email sent",
+        "Save staff": "!Staff form preview only"
+      }
+    },
+    {
+      "id": "133",
+      "slug": "role-permission-editor",
+      "title": "Role Permission Editor",
+      "route": "staff-and-roles",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-11.json",
+      "actions": {
+        "Save role": "!Permission form preview — no roles changed"
+      }
+    },
+    {
+      "id": "134",
+      "slug": "store-configuration",
+      "title": "Store Configuration",
+      "route": "store-settings",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-12.json",
+      "actions": {
+        "Save settings": "!Store configuration preview only"
+      }
+    },
+    {
+      "id": "135",
+      "slug": "activity-detail",
+      "title": "Activity Detail",
+      "route": "activity-log",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-12.json",
+      "actions": {
+        "Close": "@activity-log"
+      }
+    },
+    {
+      "id": "136",
+      "slug": "admin-login",
+      "title": "Admin Login",
+      "route": "overview",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-12.json",
+      "actions": {
+        "Forgot password?": "137",
+        "Sign in": "!Sign-in UI only — use fictional data; authentication is not connected",
+        "Show": "$show"
+      }
+    },
+    {
+      "id": "137",
+      "slug": "forgot-password",
+      "title": "Forgot Password",
+      "route": "overview",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-12.json",
+      "actions": {
+        "Send reset link": "!If eligible, recovery instructions would be sent. No email sent in this preview.",
+        "Back to sign in": "136"
+      }
+    },
+    {
+      "id": "138",
+      "slug": "reset-password",
+      "title": "Reset Password",
+      "route": "overview",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-12.json",
+      "actions": {
+        "Reset password": "!Password reset preview — no account changed",
+        "Back to sign in": "136",
+        "Show": "$show"
+      }
+    },
+    {
+      "id": "139",
+      "slug": "access-denied",
+      "title": "Access Denied",
+      "route": "staff-and-roles",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-13.json",
+      "actions": {
+        "Return to dashboard": "@overview",
+        "Back to previous page": "@staff-and-roles"
+      }
+    },
+    {
+      "id": "140",
+      "slug": "unsaved-changes-confirmation",
+      "title": "Unsaved Changes Confirmation",
+      "route": "pages-and-policies",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "status": "supplement",
+      "bundle": "artwork-13.json",
+      "actions": {
+        "Discard changes": "@pages-and-policies",
+        "Keep editing": "@pages-and-policies"
+      }
+    }
+  ]
+}

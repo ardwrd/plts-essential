@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLTS Essential | Additional Admin & POS UI</title>
+<link rel="stylesheet" href="r28.css">
+</head>
+<body>
+<header class="reviewbar">
+ <a class="brand" href="../" aria-label="Return to existing Admin"><img src="../../plts-logo.svg" alt=""><span>PLTS Essential<small>Admin &amp; POS · R28</small></span></a>
+ <div class="selectors"><label>Module <select id="module"></select></label><label>Interface <select id="screen"></select></label>
+ <label>Preview <select id="device"><option value="auto">Auto</option><option value="desktop">Desktop</option><option value="tablet">Tablet</option><option value="mobile">Mobile</option></select></label>
+ </div><a class="back" href="../">Existing admin</a>
+</header>
+<main>
+ <div class="info"><span>Interactive design preview · fictional data only · no live transactions or authentication.</span><strong id="screen-status"></strong></div>
+ <section id="existing" hidden><h1 id="existing-title"></h1><p>This workflow already has a native demo interface. Its existing code has not been duplicated or replaced.</p><a id="existing-link" class="primary">Open existing workflow</a></section>
+ <div id="frame" hidden><section class="artboard" id="artboard" aria-label="Approved R28 interface"><img id="artwork" alt=""><div id="controls"></div></section></div>
+ <section class="review-actions" id="fallback" hidden><h2>Preview interactions</h2><p>Use the controls on the artwork, or these accessible actions. The preview does not save or send real data.</p><div id="actions"></div></section>
+ <p id="notice" role="status" aria-live="polite"></p>
+ <div id="error" role="alert" hidden></div>
+</main>
+<script type="module" src="r28.js"></script>
+</body></html>
