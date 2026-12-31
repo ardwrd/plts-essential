@@ -308,3 +308,9 @@
  .toolbar:has(>.search:first-child+.select:last-child)>.search input{min-width:0;width:100%}
  .toolbar:has(>.search:first-child+.select:last-child)>.select{min-width:0;width:100%;max-width:100%}
 }
+/* Fine optical sizing after mobile review: chevrons are supporting marks, not
+   visual competitors to the 11–12px table label. Keep their button hit area. */
+.tablewrap .link .ico{width:10px;height:10px}
+.panelhead .link .ico,.kicker .link .ico{width:10px;height:10px}
+.queue-row>button .ico{width:12px;height:12px}
+.tablewrap .link[data-action^="order:"]{min-width:28px;min-height:24px;justify-content:center}

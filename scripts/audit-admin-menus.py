@@ -34,6 +34,9 @@ try:
     tables=page.locator('[data-parent-table]').evaluate_all("""(tables)=>tables.map(t=>{const overflowing=t.scrollWidth>t.clientWidth+1;const hint=t.previousElementSibling;let scrollable=true;if(overflowing){t.scrollLeft=t.scrollWidth;scrollable=t.scrollLeft>0;t.scrollLeft=0;}return {overflowing,shown:!hint.hidden,focus:t.tabIndex===0,scrollable}})""")
     assert all(t['shown']==t['overflowing'] and t['focus']==t['overflowing'] and t['scrollable'] for t in tables),(w,name,tables)
     data['scrollableTables']=sum(t['overflowing'] for t in tables)
+    glyphs=page.locator('.tablewrap .link .ico').evaluate_all("""(nodes)=>nodes.map(e=>[parseFloat(getComputedStyle(e).width),parseFloat(getComputedStyle(e).height)])""")
+    assert all(abs(a-10)<.5 and abs(b-10)<.5 for a,b in glyphs),(w,name,'table glyph scale',glyphs)
+
     if w==390:
      toolbars=page.locator('.toolbar:has(>.search:first-child+.select:last-child)').evaluate_all("""(nodes)=>nodes.map(t=>{const a=t.querySelector('.search').getBoundingClientRect(),b=t.querySelector('.select').getBoundingClientRect(),r=t.getBoundingClientRect();return {aligned:Math.abs(a.top-b.top)<2,within:b.right<=r.right+1&&a.right<=b.left,usable:a.width>=100&&b.width>=80}})""")
      assert all(t['aligned'] and t['within'] and t['usable'] for t in toolbars),(name,'mobile search/filter alignment',toolbars)
