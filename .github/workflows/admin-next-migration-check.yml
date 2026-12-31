@@ -10,6 +10,7 @@ on:
       - 'scripts/audit-admin-operational-catalog.py'
       - 'scripts/audit-admin-catalog.py'
       - 'scripts/audit-admin-customers.py'
+      - 'scripts/audit-admin-business.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,6 +40,7 @@ jobs:
           python3 scripts/audit-admin-operational-catalog.py
           python3 scripts/audit-admin-catalog.py
           python3 scripts/audit-admin-customers.py
+          python3 scripts/audit-admin-business.py
       - name: Upload workspace screenshots
         if: always()
         uses: actions/upload-artifact@v4

@@ -11,7 +11,17 @@ try:
    ctx=browser.new_context(viewport={"width":w,"height":h});page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
    for slug,id in [("products","106"),("products","107"),("brands","108"),("categories","109"),("collections","110"),("size-charts","111"),("inventory","112"),("stock-movements","113"),("locations","114")]:
     page.goto(f"http://127.0.0.1:{port}/"+("admin-next/" if os.environ.get("ADMIN_REACT_MIGRATION") else "admin/")+"#"+slug)
-    entry=page.locator(f'[data-detail-open="{id}"]').first;entry.wait_for()
+    if os.environ.get('ADMIN_REACT_MIGRATION'):
+     expected={'brands':'Brands','categories':'Categories','collections':'Collections','size-charts':'Size Charts','products':'Products','inventory':'Inventory','stock-movements':'Stock Movements','locations':'Locations'}[slug]
+     page.wait_for_selector('[data-react-ready=true]')
+     try:
+      page.wait_for_function('(n)=>document.querySelector("#crumb")?.textContent===n',arg=expected,timeout=5000)
+     except Exception:
+      print("ROUTE DEBUG",page.url,page.locator('#crumb').inner_text(),page.locator('#content').inner_text()[:500],flush=True);raise
+    entry=page.locator(f'[data-detail-open="{id}"]').first
+    try:entry.wait_for(timeout=7000)
+    except Exception:
+     print("ENTRY DEBUG",page.url,page.locator('#crumb').inner_text(),page.locator('#content').inner_text()[:600],page.locator('[data-detail-open]').evaluate_all('(a)=>a.map(x=>[x.getAttribute("data-detail-open"),x.textContent])'),flush=True);raise
     if os.environ.get('ADMIN_REACT_MIGRATION'):
      page.wait_for_selector('[data-react-ready=true]')
      page.wait_for_function("localStorage.getItem('plts.admin.demo.v3') !== null")

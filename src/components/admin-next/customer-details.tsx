@@ -15,10 +15,10 @@ export const customerRoutes:Record<string,[string,string,string]>={
  '120':['Vouchers','Voucher usage detail','Track redemptions and discount performance.'],
  '121':['Campaigns','Campaign editor','Manage campaign content and publishing schedule.'],
 };
-function DatePair(){
- const [start,setStart]=useState(''),[end,setEnd]=useState(''),endRef=useRef<HTMLInputElement>(null);
+export function DatePair({initialStart='',initialEnd='',required=false}:{initialStart?:string;initialEnd?:string;required?:boolean}){
+ const [start,setStart]=useState(initialStart),[end,setEnd]=useState(initialEnd),endRef=useRef<HTMLInputElement>(null);
  useEffect(()=>{endRef.current?.setCustomValidity(start&&end&&start>end?'End date must follow start date.':'')},[start,end]);
- return <><DetailField label="Start date" name="start" type="date" value={start} change={setStart}/><label className="detail-field">End date<input ref={endRef} name="end" type="date" value={end} onChange={e=>setEnd(e.target.value)}/></label></>;
+ return <><DetailField label="Start date" name="start" type="date" value={start} change={setStart} required={required}/><label className="detail-field">End date<input ref={endRef} name="end" type="date" required={required} value={end} onChange={e=>setEnd(e.target.value)}/></label></>;
 }
 export default function CustomerDetail({id,refId,state,go,open}:CatalogProps){
  const [module,title,description]=customerRoutes[id],back=()=>go(module);
