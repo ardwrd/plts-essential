@@ -226,7 +226,7 @@ try {
    assert(stock>=pending.lines[0].qty,"Pending seed order lacks stock");
    await admin.locator('[data-page="Payments"]').click();
    await admin.locator('[data-action="payment-demo:PLTS-1083"]').click();
-   await admin.locator('#dialog button[type="submit"]').click();
+   await admin.locator('.workspace-operational[data-detail="99"] button[type="submit"]').click();
    const after=await admin.evaluate(()=>JSON.parse(localStorage.getItem("plts.admin.demo.v3")));
    const updated=after.orders.find(o=>o.id==="PLTS-1083");
    assert.equal(updated.payment,"Paid");

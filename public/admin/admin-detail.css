@@ -86,3 +86,38 @@
  .detail-head p{margin-top:4px}
  .detail-back{margin-top:auto}
 }
+/* R28 native workspace operational detail layouts 96/97/99/102/103. */
+.workspace-operational .detail-card .btn.full,.workspace-operational .detail-card>[data-ws-action]{width:100%;margin-top:12px}
+.workspace-operational .detail-card .detail-kv strong .status{white-space:nowrap}
+.workspace-operational .detail-card .detail-kv{padding-block:6px;min-height:29px}
+.workspace-operational .detail-item{min-height:60px}
+.workspace-operational .ws-line-tools{text-align:right;padding:4px 0}
+.workspace-operational .ws-line-tools .btn{height:29px;padding:0 8px;font-size:10px}
+.ws-timeline{display:grid;gap:16px;padding:6px 0}
+.ws-timeline>div{display:flex;gap:12px;align-items:flex-start;position:relative}
+.ws-timeline>div:not(:last-child):before{content:'';height:calc(100% + 15px);width:1px;background:#e2ded9;position:absolute;left:4px;top:9px}
+.ws-timeline i{display:block;width:9px;height:9px;border-radius:50%;background:#8c9f91;flex:none;margin-top:5px;z-index:1}
+.ws-timeline strong,.ws-timeline small{display:block;font-size:12px}
+.ws-timeline small{font-size:11px;color:#76716c;margin-top:5px;line-height:16px}
+.ws-add-product{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:8px;margin-top:10px}
+.ws-add-product .detail-field{margin:0}
+.ws-add-product [data-ws-action]{grid-column:1/-1}
+[data-detail="96"] .detail-col:first-child .detail-card:first-child{min-height:241px}
+[data-detail="96"] .detail-col:first-child .detail-card:nth-child(2){min-height:324px}
+[data-detail="96"] .detail-col:first-child .detail-card:nth-child(3){min-height:181px}
+[data-detail="96"] .detail-col:last-child .detail-card:first-child{min-height:241px}
+[data-detail="96"] .detail-col:last-child .detail-card:nth-child(2){min-height:203px}
+[data-detail="97"] .detail-col:first-child .detail-card:first-child{min-height:283px}
+[data-detail="97"] .detail-col:first-child .detail-card:nth-child(2){min-height:293px}
+[data-detail="97"] .detail-col:last-child .detail-card{min-height:460px}
+[data-detail="99"] .detail-col:first-child .detail-card:first-child{min-height:295px}
+[data-detail="99"] .detail-col:first-child .detail-card:nth-child(2){min-height:181px}
+[data-detail="99"] .detail-col:last-child .detail-card:first-child{min-height:373px}
+[data-detail="99"] .detail-col:last-child .detail-card:nth-child(2){min-height:154px}
+[data-detail="102"] .detail-col:first-child .detail-card:first-child{min-height:154px}
+[data-detail="102"] .detail-col:first-child .detail-card:nth-child(2){min-height:238px}
+[data-detail="102"] .detail-col:last-child .detail-card{min-height:445px}
+[data-detail="103"] .detail-col:first-child .detail-card:first-child{min-height:197px}
+[data-detail="103"] .detail-col:first-child .detail-card:nth-child(2){min-height:429px}
+[data-detail="103"] .detail-col:last-child .detail-card{min-height:403px}
+@media(max-width:760px){.workspace-operational .detail-card{min-height:0!important}.ws-add-product{grid-template-columns:minmax(0,1fr) 66px}}
