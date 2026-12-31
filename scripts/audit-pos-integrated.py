@@ -8,11 +8,14 @@ async def main():
  async with async_playwright() as p:
   browser=await p.chromium.launch(executable_path=os.environ.get('CHROMIUM'),args=['--no-sandbox'])
   for width in (1440,1024,390):
-   page=await browser.new_page(viewport={'width':width,'height':900})
+   height={1440:900,1024:768,390:844}[width];page=await browser.new_page(viewport={'width':width,'height':height})
    errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
    async def state():return await page.evaluate("(key)=>JSON.parse(localStorage.getItem(key))",KEY)
    def stock(st,id):return next(v['stock'] for v in st['variants'] if v['id']==id)
-   async def click(a,scope=''):await page.locator(scope+' [data-action="'+a+'"]').click() if scope else await page.locator('[data-action="'+a+'"]').first.click()
+   async def click(a,scope=''):
+    target=page.locator((scope+' ' if scope else '')+'[data-action="'+a+'"]').first
+    if a.startswith('pos-view:') and not await target.is_visible():await page.locator('#pos-native-header [data-action=pos-menu]:visible').click()
+    await target.click()
    async def submit():await page.locator('#dialog button[type=submit]').click()
    async def field(name,value):await page.locator('#dialog [name="'+name+'"]').fill(str(value))
    async def select(name,value):await page.locator('#dialog select[name="'+name+'"]').select_option(value)
@@ -24,8 +27,17 @@ async def main():
     await click('pick:'+pid);await select('vid',vid);await field('qty',qty);await submit();await mobile_cart()
    await page.goto(BASE);await page.locator('.pos-shift-alert').wait_for();before=await state()
    await open_shift();assert (await state())['posState']['shift']['opening']==500000
+   async def geom(selector,expected,tolerance=2):
+    box=await page.locator(selector).bounding_box();assert box,selector
+    for key,value in zip(('x','y','width','height'),expected):assert abs(box[key]-value)<=tolerance,(selector,box,expected)
+   await geom('#pos-native-header',(0,0,width,60 if width==390 else 72))
+   if width==1440:
+    await geom('.pos-catalog',(30,104,912,776));await geom('.pos-current',(960,104,450,776))
+   if width==1024:
+    await geom('.pos-catalog',(20,97,596,651));await geom('.pos-current',(634,97,370,651))
    # Barcode, customer detail, price/discount, hold/resume.
    await click('pos-barcode');await field('sku','FLOW-0-0');await submit();await select('vid','flow-0-0');await field('qty',2);await submit();await mobile_cart()
+   if width==390:await geom('.pos-current',(13,82,364,749))
    await click('pos-customer');await click('pos-customer-new','#dialog');await field('name','Fictional POS Customer');await field('email','demo@example.com');await submit()
    assert (await state())['posState']['customer']=='Fictional POS Customer'
    await click('pos-edit:flow-0-0');await click('pos-item-discount:flow-0-0','#dialog')
@@ -35,7 +47,7 @@ async def main():
    assert 'Rp 1.351.800' in await page.locator('.pos-summary .totals').inner_text()
    await click('pos-hold');await field('reference','Hold QA');await submit()
    h=(await state())['posState']['holds'][0];assert stock(await state(),'flow-0-0')==stock(before,'flow-0-0')
-   await page.reload();await page.locator('.pos-tabs').wait_for();await click('pos-view:held');await click('pos-resume:'+h['id'])
+   await page.reload();await page.locator('#pos-native-header').wait_for();await click('pos-view:held');await click('pos-resume:'+h['id'])
    assert (await state())['posState']['customer']=='Fictional POS Customer';assert len((await state())['cart'])==1
    # Split payment, reject mismatched allocation; only confirmed payment decrements inventory.
    await click('checkout');await click('pos-pay:Split','#dialog')
@@ -52,7 +64,7 @@ async def main():
    await click('pos-receipt:'+id,'#dialog');assert 'Rp 1.351.800' in await page.locator('.pos-receipt').inner_text()
    await click('pos-print:'+id,'#dialog');assert await page.locator('#dialog select[name=width]').count()==1
    await click('pos-fresh','#dialog')
-   await page.reload();await page.locator('.pos-tabs').wait_for()
+   await page.reload();await page.locator('#pos-native-header').wait_for()
    assert stock(await state(),'flow-0-0')==0;assert sum(x['id']==id for x in (await state())['orders'])==1
    # Partial refund + one-item exchange and same shared inventory log.
    await click('pos-view:history');await click('pos-detail:'+id);await click('pos-refund:'+id,'#dialog');await submit()
@@ -61,7 +73,7 @@ async def main():
    st=await state();assert stock(st,'flow-0-0')==2 and stock(st,'flow-0-1')==stock(before,'flow-0-1')-1
    await page.locator('#dialog .pos-dialog-heading [data-action=close]').click();await click('pos-view:sale')
    # Cash and QRIS, void without stock mutation.
-   await add('woody','woody-0-0');await click('checkout');await click('pos-pay:Cash','#dialog');await field('cash',400000)
+   await add('woody','woody-0-0');await click('checkout');await click('pos-pay:Cash','#dialog');await geom('#dialog',((width-(358 if width==390 else 490))/2,(height-435)/2,358 if width==390 else 490,435),2);assert await page.locator('#dialog .pos-modal').evaluate('(e)=>e.scrollHeight<=e.clientHeight+1');await field('cash',400000)
    assert '50.000' in await page.locator('#pos-change').inner_text();await submit()
    st=await state();assert st['orders'][0]['posChange']==50000
    await click('pos-fresh','#dialog');await add('woody','woody-0-0');await click('checkout');await click('pos-pay:QRIS','#dialog');await page.locator('#dialog input[name=verified]').check();await submit()

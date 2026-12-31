@@ -11,3 +11,6 @@ Use `/admin/#point-of-sale`, not the separate SVG review. R28 approved art remai
 
 Run against a local server serving `public/` (or Next.js `out/`) on port 4179:
 `python3 scripts/audit-pos-integrated.py` with Python Playwright installed. It exercises the full demo workflow at 1440/1024/390 px, with regression assertions for stock, order IDs, payment amounts, refresh and reconciliation. The full storefront/Admin audit also traverses open shift and payment selection.
+
+## Visual alignment
+The POS workspace now uses its dedicated full-screen header (no Admin sidebar), with a POS navigation menu and Exit. The workspace panel coordinates are measured against approved 60 desktop/tablet and 60b mobile (1440×900, 1024×768, 390×844), and Cash Payment's dialog boundary is checked against approved 74 at all three sizes. These geometry regressions do not claim pixel-perfect icons, licensed fonts, or all modal states yet.
