@@ -73,7 +73,7 @@ async def main():
    st=await state();assert stock(st,'flow-0-0')==2 and stock(st,'flow-0-1')==stock(before,'flow-0-1')-1
    await page.locator('#dialog .pos-dialog-heading [data-action=close]').click();await click('pos-view:sale')
    # Cash and QRIS, void without stock mutation.
-   await add('woody','woody-0-0');await click('checkout');await click('pos-pay:Cash','#dialog');await geom('#dialog',((width-(358 if width==390 else 490))/2,(height-435)/2,358 if width==390 else 490,435),5);await field('cash',400000)
+   await add('woody','woody-0-0');await click('checkout');await click('pos-pay:Cash','#dialog');await geom('#dialog',((width-(358 if width==390 else 490))/2,(height-435)/2,358 if width==390 else 490,435),2);assert await page.locator('#dialog .pos-modal').evaluate('(e)=>e.scrollHeight<=e.clientHeight+1');await field('cash',400000)
    assert '50.000' in await page.locator('#pos-change').inner_text();await submit()
    st=await state();assert st['orders'][0]['posChange']==50000
    await click('pos-fresh','#dialog');await add('woody','woody-0-0');await click('checkout');await click('pos-pay:QRIS','#dialog');await page.locator('#dialog input[name=verified]').check();await submit()

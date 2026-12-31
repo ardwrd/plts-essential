@@ -143,3 +143,15 @@
 .modalbody[data-pos-dialog="Cash payment"]{padding:14px 22px 22px}
 .modalbody[data-pos-dialog="Cash payment"] .pos-amount-card{margin-top:8px}
 @media(max-width:760px){.pos-current-head{padding-top:12px;padding-bottom:7px}.pos-workspace .cartrow{gap:12px}}
+/* Approved 74 frame height is 435px independent of webfont load timing. In a
+   shorter viewport cap at available height and keep dialog content scrollable. */
+#dialog:has(.pos-modal[data-pos-dialog="Cash payment"]){height:435px;max-height:calc(100dvh - 36px)}
+.pos-modal[data-pos-dialog="Cash payment"]{height:100%;display:flex;flex-direction:column;box-sizing:border-box}
+.pos-modal[data-pos-dialog="Cash payment"]>*{flex-shrink:0}
+.pos-modal[data-pos-dialog="Cash payment"] .modalfoot{margin-top:auto;padding-top:12px}
+.pos-modal[data-pos-dialog="Cash payment"] .pos-amount-card{margin:10px 0 0}
+.pos-modal[data-pos-dialog="Cash payment"] .formrow{margin:10px 0}
+.pos-modal[data-pos-dialog="Cash payment"] .pos-quick-label{margin:4px 0 0}
+.pos-modal[data-pos-dialog="Cash payment"] .pos-quick-tools{margin:10px 0 0}
+.pos-modal[data-pos-dialog="Cash payment"] .pos-change-card{margin:18px 0 0}
+.pos-modal[data-pos-dialog="Cash payment"] .modalfoot{margin-top:auto;padding-top:0}
