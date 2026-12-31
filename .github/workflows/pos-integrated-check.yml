@@ -5,6 +5,7 @@ on:
       - 'public/admin/index.html'
       - 'public/admin/pos-flow.*'
       - 'scripts/audit-pos-integrated.py'
+      - 'scripts/audit-pos-availability.py'
       - 'scripts/audit-demo.mjs'
       - '.github/workflows/pos-integrated-check.yml'
   workflow_dispatch:
@@ -30,3 +31,4 @@ jobs:
             sleep 1
           done
           python3 scripts/audit-pos-integrated.py
+          python3 scripts/audit-pos-availability.py
