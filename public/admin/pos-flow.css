@@ -322,3 +322,55 @@
 .pos-bounded-dialog[data-pos-dialog="Customer details"] [data-action=pos-customer-edit]{width:100%;margin-top:8px}
 .pos-bounded-dialog[data-pos-dialog="Select customer"] .pos-customer-options{max-height:180px}
 .pos-bounded-dialog[data-pos-dialog="Apply voucher"] .pos-voucher-options{max-height:132px}
+
+/* 75–79 and 81 — payment / receipt native layouts in measured source frames. */
+#dialog:has(.pos-modal[data-pos-dialog="QRIS payment"]){height:523px;max-height:calc(100dvh - 36px)}
+#dialog:has(.pos-modal[data-pos-dialog="Split payment"]){height:503px;max-height:calc(100dvh - 36px)}
+#dialog:has(.pos-modal[data-pos-dialog="Payment successful"]){height:470px;max-height:calc(100dvh - 36px)}
+#dialog:has(.pos-modal[data-pos-dialog="Receipt"]){height:487px;max-height:calc(100dvh - 36px)}
+#dialog:has(.pos-modal[data-pos-dialog="Print preview"]){height:650px;max-height:calc(100dvh - 36px)}
+#dialog:has(.pos-modal[data-pos-dialog="Transaction detail"]){height:561px;max-height:calc(100dvh - 36px)}
+.pos-bounded-dialog:is([data-pos-dialog="QRIS payment"],[data-pos-dialog="Split payment"],[data-pos-dialog="Payment successful"],[data-pos-dialog="Receipt"],[data-pos-dialog="Print preview"],[data-pos-dialog="Transaction detail"]){height:100%;display:flex;flex-direction:column;box-sizing:border-box}
+.pos-bounded-dialog .pos-qris{padding:10px;margin:9px 0;gap:5px}
+.pos-qris-symbol{width:75px;height:75px;border:1px solid #e1ded9;background:#fff;display:grid;place-items:center}
+.pos-qris-symbol svg{width:40px;height:40px}
+.pos-qris-wait{border-radius:4px;background:#f2ece1;color:#926b37;padding:5px 8px;font-size:10px}
+.pos-bounded-dialog .pos-success{padding:12px;margin:12px 0 8px;gap:4px}
+.pos-bounded-dialog .pos-success h2{font-size:23px;margin:0}
+.pos-bounded-dialog .pos-amount-card{margin:7px 0 10px}
+.pos-receipt-meta,.pos-receipt-items{border-top:1px dashed #c8c2bc;padding-block:5px;margin-top:5px}
+.pos-receipt-line,.pos-line-detail{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;font-size:11px;padding:6px 0}
+.pos-receipt-line>div,.pos-line-detail>div:nth-child(2){flex:1;min-width:0}
+.pos-receipt-line small,.pos-line-detail small{display:block;font-size:10px;color:#777;margin-top:3px}
+.pos-receipt-line>b,.pos-line-detail>b{font-size:11px;white-space:nowrap}
+.pos-bounded-dialog .pos-receipt{margin:8px auto;padding:10px 12px;max-width:320px}
+.pos-bounded-dialog .pos-receipt .detailrow{padding:3px 0;font-size:11px}
+.pos-bounded-dialog .pos-receipt-narrow{max-width:247px}
+.pos-line-detail{border-bottom:1px solid #eeeae7;padding:8px 0}
+.pos-bounded-dialog #pos-split-total{background:#f6f4f1;border:1px solid #e0dcd7;border-radius:4px;padding:8px 11px;margin:9px 0}
+.pos-bounded-dialog .modalfoot{display:flex;flex-wrap:nowrap;gap:7px}
+.pos-bounded-dialog .modalfoot .btn{min-width:0;flex:1;white-space:normal;text-align:center;font-size:11px}
+.pos-barcode-zone svg{width:29px;height:29px;color:#766f67}
+/* 80 transaction history — actual responsive local records and filters. */
+.pos-history-head{min-height:111px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.pos-history-head>.btn{padding:0;border:0;background:none;min-height:24px;height:24px;color:#625d56}
+.pos-history-head>div{display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px}
+.pos-history-head h1{font-size:27px;margin:0}.pos-history-head p{font-size:12px;color:#777;margin:5px 0}
+.pos-history-panel{min-height:380px}
+.pos-history-filter{display:flex;align-items:center;gap:10px;padding:18px 18px 14px;border-bottom:1px solid #dedbd7}
+.pos-history-filter .search{flex:1;max-width:440px}.pos-history-filter .select{min-width:126px}.pos-history-filter>span{margin-left:auto;color:#777;font-size:11px}
+.pos-history-labels,.pos-history-row{display:grid;grid-template-columns:1.05fr 1.2fr 1.5fr .9fr 1fr .8fr 24px;gap:9px;align-items:center;padding:14px 18px;text-align:left}
+.pos-history-labels{background:#f7f6f4;font-size:11px;color:#777;font-weight:700}
+.pos-history-row{border:0;border-bottom:1px solid #e7e4e1;background:white;width:100%;min-height:55px;color:#252525;font:inherit;font-size:12px;cursor:pointer}
+.pos-history-row:hover{background:#f8f6f3}.pos-history-row>*{min-width:0;overflow-wrap:anywhere}.pos-history-amount{text-align:right}.pos-history-arrow{justify-self:end}
+.pos-history-panel .tablefoot{padding:14px 18px}
+@media(max-width:760px){
+.pos-history-head h1{font-size:23px}.pos-history-head>div>.btn{display:none}
+.pos-history-filter{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+.pos-history-filter .search{grid-column:1/-1;width:100%;max-width:none}
+.pos-history-filter .select{width:100%;min-width:0}
+.pos-history-filter>span,.pos-history-labels{display:none}
+.pos-history-panel{min-height:571px}
+.pos-history-row{display:grid;gap:5px 10px;grid-template-columns:1fr 1fr;min-height:97px;padding:12px;grid-template-areas:"id amount" "date status" "customer method"}
+.pos-history-row>strong{grid-area:id}.pos-history-date{grid-area:date;color:#777;font-size:11px}.pos-history-customer{grid-area:customer;color:#777;font-size:11px}.pos-history-method{grid-area:method;text-align:right;color:#777;font-size:11px}.pos-history-amount{grid-area:amount}.pos-history-status{grid-area:status;justify-self:end}.pos-history-arrow{display:none}
+}
