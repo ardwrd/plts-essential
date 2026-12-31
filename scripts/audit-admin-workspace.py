@@ -3,7 +3,7 @@ import os, pathlib, subprocess, time
 from playwright.sync_api import sync_playwright
 root = pathlib.Path(__file__).resolve().parents[1]
 port = int(os.environ.get("ADMIN_TEST_PORT", 4181))
-server = subprocess.Popen(["python", "-m", "http.server", str(port), "--bind", "127.0.0.1", "--directory", str(root/"public")],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+server = subprocess.Popen(["python", "-m", "http.server", str(port), "--bind", "127.0.0.1", "--directory", str(root/("out" if os.environ.get("ADMIN_REACT_MIGRATION") else "public"))],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 try:
     time.sleep(.6)
     with sync_playwright() as p:
@@ -11,7 +11,7 @@ try:
         for w,h in [(1440,900),(1024,768),(390,844)]:
             ctx=browser.new_context(viewport={'width':w,'height':h})
             page=ctx.new_page(); errors=[];page.on("pageerror",lambda error:errors.append(str(error)))
-            base=f"http://127.0.0.1:{port}/admin/"
+            base=f"http://127.0.0.1:{port}/"+("admin-next/" if os.environ.get("ADMIN_REACT_MIGRATION") else "admin/")
             checks=[("overview","95","Reporting period"),("orders","98","Cancel order"),("payments","100","Verify payment"),("fulfilment","101","Packing & dispatch"),("returns-and-exchanges","104","Return resolution")]
             for slug,state,label in checks:
                 page.goto(base+"#"+slug);page.wait_for_selector(f'[data-detail-open="{state}"]')

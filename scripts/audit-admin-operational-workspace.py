@@ -2,13 +2,13 @@
 import os,pathlib,subprocess,time
 from playwright.sync_api import sync_playwright
 root=pathlib.Path(__file__).resolve().parents[1];port=4187
-server=subprocess.Popen(['python','-m','http.server',str(port),'--bind','127.0.0.1','--directory',str(root/'public')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+server=subprocess.Popen(['python','-m','http.server',str(port),'--bind','127.0.0.1','--directory',str(root/("out" if os.environ.get("ADMIN_REACT_MIGRATION") else "public"))],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 try:
  time.sleep(.6)
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None,args=['--no-sandbox'])
   for w,h in [(1440,900),(1024,768),(390,844)]:
-   ctx=browser.new_context(viewport={'width':w,'height':h});page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));base=f'http://127.0.0.1:{port}/admin/'
+   ctx=browser.new_context(viewport={'width':w,'height':h});page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));base=f'http://127.0.0.1:{port}/'+("admin-next/" if os.environ.get("ADMIN_REACT_MIGRATION") else "admin/")
    def state():return page.evaluate("JSON.parse(localStorage.getItem('plts.admin.demo.v3'))")
    def screen(id):
     f=page.locator('.workspace-operational[data-detail="'+id+'"]');f.wait_for();b=f.locator('.detail-card').first.bounding_box()
