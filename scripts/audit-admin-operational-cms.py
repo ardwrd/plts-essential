@@ -2,7 +2,7 @@
 import os,pathlib,subprocess,time,base64
 from playwright.sync_api import sync_playwright
 root=pathlib.Path(__file__).resolve().parents[1];port=4189
-server=subprocess.Popen(['python','-m','http.server',str(port),'--bind','127.0.0.1','--directory',str(root/'public')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+server=subprocess.Popen(['python','-m','http.server',str(port),'--bind','127.0.0.1','--directory',str(root/("out" if os.environ.get("ADMIN_REACT_MIGRATION") else "public"))],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 # tiny valid PNG fixture from code, not a customer image
 png=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aL1sAAAAASUVORK5CYII=')
 try:
@@ -10,8 +10,12 @@ try:
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None,args=['--no-sandbox'])
   for w,h in [(1440,900),(1024,768),(390,844)]:
-   ctx=browser.new_context(viewport={'width':w,'height':h});page=ctx.new_page();page.set_default_timeout(10000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)));base=f'http://127.0.0.1:{port}/admin/'
-   def state():return page.evaluate("JSON.parse(localStorage.getItem('plts.admin.demo.v3'))")
+   ctx=browser.new_context(viewport={'width':w,'height':h});page=ctx.new_page();page.set_default_timeout(10000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)));base=f'http://127.0.0.1:{port}/'+(os.environ.get('ADMIN_TEST_ROUTE','admin/') if os.environ.get('ADMIN_REACT_MIGRATION') else 'admin/')
+   def state():
+    if os.environ.get('ADMIN_REACT_MIGRATION'):
+     page.wait_for_selector('[data-react-ready=true]')
+     page.wait_for_function("localStorage.getItem('plts.admin.demo.v3') !== null")
+    return page.evaluate("JSON.parse(localStorage.getItem('plts.admin.demo.v3'))")
    def view(id):
     f=page.locator('.cms-operational[data-detail="'+id+'"]');f.wait_for();page.evaluate('window.scrollTo(0,0)');b=f.locator('.catalog-card').first.bounding_box()
     if w==1440:

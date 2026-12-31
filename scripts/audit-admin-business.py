@@ -2,7 +2,7 @@
 import os,pathlib,subprocess,time
 from playwright.sync_api import sync_playwright
 root=pathlib.Path(__file__).resolve().parents[1];port=4184
-server=subprocess.Popen(["python","-m","http.server",str(port),"--bind","127.0.0.1","--directory",str(root/"public")],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+server=subprocess.Popen(["python","-m","http.server",str(port),"--bind","127.0.0.1","--directory",str(root/("out" if os.environ.get("ADMIN_REACT_MIGRATION") else "public"))],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 try:
  time.sleep(.6)
  with sync_playwright() as p:
@@ -10,8 +10,12 @@ try:
   for w,h in [(1440,900),(1024,768),(390,844)]:
    ctx=browser.new_context(viewport={"width":w,"height":h});page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
    for slug,id in [("reports","128"),("reports","129"),("shipping","130"),("payment-settings","131"),("staff-and-roles","132"),("staff-and-roles","133"),("store-settings","134"),("activity-log","135")]:
-    page.goto(f"http://127.0.0.1:{port}/admin/#{slug}")
-    entries=page.locator(f'[data-detail-open="{id}"]');entry=entries.nth(1) if id=="133" else entries.first;entry.wait_for();before=page.evaluate("localStorage.getItem('plts.admin.demo.v3')");entry.click()
+    page.goto(f"http://127.0.0.1:{port}/"+(os.environ.get("ADMIN_TEST_ROUTE","admin/") if os.environ.get("ADMIN_REACT_MIGRATION") else "admin/")+"#"+slug)
+    entries=page.locator(f'[data-detail-open="{id}"]');entry=entries.nth(1) if id=="133" else entries.first;entry.wait_for()
+    if os.environ.get('ADMIN_REACT_MIGRATION'):
+     page.wait_for_selector('[data-react-ready=true]')
+     page.wait_for_function("localStorage.getItem('plts.admin.demo.v3') !== null")
+    before=page.evaluate("localStorage.getItem('plts.admin.demo.v3')");entry.click()
     form=page.locator(f'.business-detail[data-detail="{id}"]');form.wait_for();box=form.locator('.catalog-card').first.bounding_box()
     if w==1440:
      expected={'x':268,'y':268 if id=="129" else 176,'width':1142 if id in ("129","133") else 565}

@@ -199,9 +199,11 @@ try {
  await test("Admin order import, inventory deduction, no double import",async()=>{
    assert(order,"Checkout failed before admin test");
    const a=await ctx.newPage();
-   const r=await a.goto(base+"/admin/",{waitUntil:"domcontentloaded"});
+   const r=await a.goto(base+(process.env.PLTS_ADMIN_PATH||"/admin/"),{waitUntil:"domcontentloaded"});
    assert.equal(r.status(),200);
+   if(process.env.PLTS_ADMIN_PATH)await a.locator("[data-react-ready=true]").waitFor();
    await a.waitForFunction(()=>localStorage.getItem("plts.admin.demo.v3")!==null);
+   await a.waitForFunction(id=>JSON.parse(localStorage.getItem("plts.admin.demo.v3")||"null")?.orders?.some(o=>o.id===id),order.id);
    const state=await a.evaluate(()=>JSON.parse(localStorage.getItem("plts.admin.demo.v3")));
    assert(state.orders.some(x=>x.id===order.id),"Admin order missing");
    const item=order.items[0];
@@ -213,6 +215,7 @@ try {
    const start=(pi*11+ci*7+si*5+2)%26;
    assert.equal(variant.stock,start-item.qty,"Stock mismatch");
    await a.reload({waitUntil:"domcontentloaded"});
+   if(process.env.PLTS_ADMIN_PATH)await a.locator("[data-react-ready=true]").waitFor();
    const later=await a.evaluate(()=>JSON.parse(localStorage.getItem("plts.admin.demo.v3")));
    assert.equal(later.orders.filter(x=>x.id===order.id).length,1,"Duplicate order");
    assert.equal(later.variants.find(x=>x.id===variant.id).stock,variant.stock,"Double stock decrement");
@@ -221,7 +224,8 @@ try {
  });
  await test("Admin POS sale deducts shared inventory",async()=>{
    const admin=await ctx.newPage();
-   await admin.goto(base+"/admin/",{waitUntil:"domcontentloaded"});
+   await admin.goto(base+(process.env.PLTS_ADMIN_PATH||"/admin/"),{waitUntil:"domcontentloaded"});
+   if(process.env.PLTS_ADMIN_PATH)await admin.locator("[data-react-ready=true]").waitFor();
    const before=await admin.evaluate(()=>JSON.parse(localStorage.getItem("plts.admin.demo.v3")));
    const v=before.variants.find(x=>x.pid==="flow"&&x.color==="Black"&&x.size==="S");
    assert(v&&v.stock>=1,"POS test variant out of stock");
@@ -247,7 +251,8 @@ try {
  });
  await test("Admin Payments settles pending order and deducts stock",async()=>{
    const admin=await ctx.newPage();
-   await admin.goto(base+"/admin/",{waitUntil:"domcontentloaded"});
+   await admin.goto(base+(process.env.PLTS_ADMIN_PATH||"/admin/"),{waitUntil:"domcontentloaded"});
+   if(process.env.PLTS_ADMIN_PATH)await admin.locator("[data-react-ready=true]").waitFor();
    const before=await admin.evaluate(()=>JSON.parse(localStorage.getItem("plts.admin.demo.v3")));
    const pending=before.orders.find(o=>o.id==="PLTS-1083");
    assert(pending&&pending.payment==="Pending","No pending seed order for payment test");

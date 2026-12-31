@@ -2,6 +2,8 @@ name: Integrated Workspace detail audit
 on:
   pull_request:
     paths:
+      - 'src/app/admin/**'
+      - 'src/components/admin/**'
       - 'public/admin/index.html'
       - 'public/admin/admin-detail.*'
       - 'public/admin/workspace-existing.js'
@@ -14,12 +16,21 @@ permissions:
 jobs:
   workspace:
     runs-on: ubuntu-24.04
+    env:
+      ADMIN_REACT_MIGRATION: '1'
+      ADMIN_TEST_ROUTE: 'admin/'
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python3 -m pip install playwright
+      - run: python3 -m pip install playwright Pillow
+      - run: python3 scripts/build_mobile_hero.py
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
       - run: python3 -m playwright install --with-deps chromium
       - run: python3 scripts/audit-admin-workspace.py
       - run: python3 scripts/audit-admin-operational-workspace.py

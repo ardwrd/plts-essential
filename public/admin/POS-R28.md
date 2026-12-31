@@ -1,6 +1,6 @@
 # Integrated Point of Sale — R28 demo
 
-Use `/admin/#point-of-sale`, not the separate SVG review. R28 approved art remains available under `/admin/r28/`. This implements native HTML controls within the existing standalone Admin page exported by Next.js, not a React rewrite or Laravel backend.
+Use `/admin/#point-of-sale`, not the separate SVG review. R28 approved art remains available under `/admin/r28/`. The integrated POS uses native React/TypeScript components in the Next.js static export. Laravel and real operational backend logic are not implemented.
 
 - Open shift with starting float; select products by category, search or SKU, choose available size/color/quantity. On mobile, the fixed View sale button opens the native cart.
 - Select/add demo customer; edit quantity and line discount; apply transaction discount and existing eligible vouchers. A hold stores the unpaid cart without reserving/deducting stock. Resume checks available quantity and restores customer/discount/voucher. Void an unpaid sale without changing stock.

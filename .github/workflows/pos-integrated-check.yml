@@ -2,6 +2,8 @@ name: Integrated POS demo audit
 on:
   pull_request:
     paths:
+      - 'src/app/admin/**'
+      - 'src/components/admin/**'
       - 'public/admin/index.html'
       - 'public/admin/pos-flow.*'
       - 'scripts/audit-pos-integrated.py'
@@ -14,16 +16,25 @@ permissions:
 jobs:
   pos:
     runs-on: ubuntu-24.04
+    env:
+      ADMIN_REACT_MIGRATION: '1'
+      ADMIN_TEST_ROUTE: 'admin/'
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python3 -m pip install playwright
+      - run: python3 -m pip install playwright Pillow
+      - run: python3 scripts/build_mobile_hero.py
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
       - run: python3 -m playwright install --with-deps chromium
       - name: Test integrated POS across desktop, tablet and mobile
         run: |
-          python3 -m http.server 4179 --bind 127.0.0.1 --directory public >/tmp/plts-pos-http.log 2>&1 &
+          python3 -m http.server 4179 --bind 127.0.0.1 --directory out >/tmp/plts-pos-http.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do

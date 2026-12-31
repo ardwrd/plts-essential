@@ -2,7 +2,7 @@
 import os,pathlib,subprocess,time
 from playwright.sync_api import sync_playwright
 root=pathlib.Path(__file__).resolve().parents[1];port=4183
-server=subprocess.Popen(["python","-m","http.server",str(port),"--bind","127.0.0.1","--directory",str(root/"public")],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+server=subprocess.Popen(["python","-m","http.server",str(port),"--bind","127.0.0.1","--directory",str(root/("out" if os.environ.get("ADMIN_REACT_MIGRATION") else "public"))],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 try:
  time.sleep(.6)
  with sync_playwright() as p:
@@ -10,8 +10,12 @@ try:
   for w,h in [(1440,900),(1024,768),(390,844)]:
    ctx=browser.new_context(viewport={"width":w,"height":h});page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
    for slug,id in [("customers","115"),("customers","116"),("studio-partners","117"),("studio-partners","118"),("vouchers","119"),("vouchers","120"),("campaigns","121")]:
-    page.goto(f"http://127.0.0.1:{port}/admin/#{slug}")
-    entry=page.locator(f'[data-detail-open="{id}"]').first;entry.wait_for();before=page.evaluate("localStorage.getItem('plts.admin.demo.v3')");entry.click()
+    page.goto(f"http://127.0.0.1:{port}/"+(os.environ.get("ADMIN_TEST_ROUTE","admin/") if os.environ.get("ADMIN_REACT_MIGRATION") else "admin/")+"#"+slug)
+    entry=page.locator(f'[data-detail-open="{id}"]').first;entry.wait_for()
+    if os.environ.get('ADMIN_REACT_MIGRATION'):
+     page.wait_for_selector('[data-react-ready=true]')
+     page.wait_for_function("localStorage.getItem('plts.admin.demo.v3') !== null")
+    before=page.evaluate("localStorage.getItem('plts.admin.demo.v3')");entry.click()
     form=page.locator(f'.customer-detail[data-detail="{id}"]');form.wait_for();box=form.locator('.catalog-card').first.bounding_box()
     if w==1440:
      assert all(abs(box[k]-v)<=1 for k,v in {'x':268,'y':175,'width':562}.items()),box

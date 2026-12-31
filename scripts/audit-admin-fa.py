@@ -2,15 +2,17 @@
 import os,pathlib,subprocess,time
 from playwright.sync_api import sync_playwright
 root=pathlib.Path(__file__).resolve().parents[1];port=4190
-server=subprocess.Popen(['python','-m','http.server',str(port),'--bind','127.0.0.1','--directory',str(root/'public')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+server=subprocess.Popen(['python','-m','http.server',str(port),'--bind','127.0.0.1','--directory',str(root/('out' if os.environ.get('ADMIN_REACT_MIGRATION') else 'public'))],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 expected=['table-cells-large','bag-shopping','wallet','truck','bag-shopping','cash-register','box','tag','layer-group','tag','layer-group','layer-group','box','box','users','users','tag','tag','image','image','layer-group','image','users','chart-line','truck','wallet','users','table-cells-large','clock']
 try:
  time.sleep(.6)
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None,args=['--no-sandbox'])
   for w,h in [(1440,900),(1024,768),(390,844)]:
-   ctx=browser.new_context(viewport={'width':w,'height':h});page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));base=f'http://127.0.0.1:{port}/admin/'
-   page.goto(base+'#overview');page.evaluate('document.fonts.ready');assert page.evaluate("[...document.fonts].some(f=>f.family.includes('Plus Jakarta Sans')&&f.status==='loaded')")
+   ctx=browser.new_context(viewport={'width':w,'height':h});page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));base=f'http://127.0.0.1:{port}/'+(os.environ.get('ADMIN_TEST_ROUTE','admin/') if os.environ.get('ADMIN_REACT_MIGRATION') else 'admin/')
+   page.goto(base+'#overview');
+   if os.environ.get('ADMIN_REACT_MIGRATION'):page.wait_for_selector('[data-react-ready=true]')
+   page.evaluate('document.fonts.ready');assert page.evaluate("[...document.fonts].some(f=>f.family.includes('Plus Jakarta Sans')&&f.status==='loaded')")
    if w==390:page.locator('#mobile-menu-toggle').click()
    def icon_size(selector,size):
     el=page.locator(selector).first;assert el.count(),(w,selector)

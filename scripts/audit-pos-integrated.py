@@ -10,7 +10,11 @@ async def main():
   for width in (1440,1024,390):
    height={1440:900,1024:768,390:844}[width];page=await browser.new_page(viewport={'width':width,'height':height})
    errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-   async def state():return await page.evaluate("(key)=>JSON.parse(localStorage.getItem(key))",KEY)
+   async def state():
+    if os.environ.get('ADMIN_REACT_MIGRATION'):
+     await page.wait_for_selector('[data-react-ready=true]')
+     await page.wait_for_function("localStorage.getItem('plts.admin.demo.v3') !== null")
+    return await page.evaluate("(key)=>JSON.parse(localStorage.getItem(key))",KEY)
    def stock(st,id):return next(v['stock'] for v in st['variants'] if v['id']==id)
    async def click(a,scope=''):
     target=page.locator((scope+' ' if scope else '')+'[data-action="'+a+'"]').first

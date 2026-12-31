@@ -1,0 +1,35 @@
+/* React admin: glyphs are individual vectors, not page artwork. */
+.admin-icon--inline{width:1em;height:1em;flex:none;vertical-align:-.125em}
+.admin-icon--nav{width:17px;height:17px;flex:none}
+.admin-icon--control{width:14px;height:14px;flex:none}
+.admin-icon--display{width:24px;height:24px;flex:none}
+.admin-next .brand-name{text-align:center}
+.admin-next .link{display:inline-flex;align-items:center;gap:5px}
+.admin-next .link .admin-icon--inline{width:12px;height:12px}
+.admin-next .tablewrap .link .admin-icon--inline,.admin-next .panelhead .link .admin-icon--inline,.admin-next .kicker .link .admin-icon--inline{width:10px;height:10px}
+.admin-next .queue-row>button .admin-icon--inline{width:12px;height:12px}
+.admin-next .mobile-menu-close .admin-icon--control{width:18px;height:18px}
+.admin-next .menu-toggle .admin-icon--control{width:17px;height:17px}
+.admin-next .metric .admin-icon--display{width:15px;height:15px}
+.admin-next .qicon .admin-icon--display{width:18px;height:18px}
+.admin-next .migration-note{padding:12px 16px;background:#fff7e6;border:1px solid #d6c4a4;margin-bottom:16px}
+
+html:has(.admin-next){scroll-behavior:auto}
+/* Tailwind preflight removes the native dialog's auto margins. Explicitly
+   restore centered top-layer placement to keep approved modal geometry. */
+.admin-next dialog:modal{position:fixed;inset:0;margin:auto}
+.admin-next .account-trigger{background:none;border:0;border-top:1px solid var(--border);width:100%;text-align:left;cursor:pointer;color:inherit;position:relative;gap:10px}
+.admin-next .account-trigger>div:nth-child(2){min-width:0;flex:1}
+.admin-next .account-trigger>div:nth-child(2) strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-next .account-trigger>.ico{width:10px;height:10px;color:#767676}
+.admin-next .account-trigger:hover,.admin-next .account-trigger[aria-current="page"]{background:#f5f2ef}
+.admin-next .account-settings-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:760px){.admin-next .account-settings-grid{grid-template-columns:minmax(0,1fr)}}
+
+.admin-next .pos-history-arrow .ico{width:10px;height:10px}
+
+.admin-next .tablewrap .link[data-action^="order:"]{min-width:28px;min-height:24px;justify-content:center}
+@media(max-width:760px){
+ .admin-next .toolbar:has(>.search:first-child+.select:last-child){display:grid;grid-template-columns:minmax(0,1fr) minmax(94px,34%);gap:9px;align-items:center}
+ .admin-next .toolbar:has(>.search:first-child+.select:last-child)>.search,.admin-next .toolbar:has(>.search:first-child+.select:last-child)>.search input,.admin-next .toolbar:has(>.search:first-child+.select:last-child)>.select{min-width:0;width:100%}
+}
