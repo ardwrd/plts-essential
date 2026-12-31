@@ -18,3 +18,10 @@ html:has(.admin-next){scroll-behavior:auto}
 /* Tailwind preflight removes the native dialog's auto margins. Explicitly
    restore centered top-layer placement to keep approved modal geometry. */
 .admin-next dialog:modal{position:fixed;inset:0;margin:auto}
+.admin-next .account-trigger{background:none;border:0;border-top:1px solid var(--border);width:100%;text-align:left;cursor:pointer;color:inherit;position:relative;gap:10px}
+.admin-next .account-trigger>div:nth-child(2){min-width:0;flex:1}
+.admin-next .account-trigger>div:nth-child(2) strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-next .account-trigger>.ico{width:10px;height:10px;color:#767676}
+.admin-next .account-trigger:hover,.admin-next .account-trigger[aria-current="page"]{background:#f5f2ef}
+.admin-next .account-settings-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:760px){.admin-next .account-settings-grid{grid-template-columns:minmax(0,1fr)}}

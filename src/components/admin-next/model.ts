@@ -12,7 +12,7 @@ export type DemoState = {products:Product[];variants:Variant[];orders:Order[];vo
 export const groups = fixture.navGroups as unknown as readonly (readonly [string,readonly (readonly [string,IconName])[]])[];
 export const pages=groups.flatMap(([,items])=>items.map(([p])=>p));
 export const slug=(name:string)=>name.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-export const pageFor=(hash:string)=>pages.find(p=>slug(p)===hash.replace(/^#\/?/,'').split('?')[0])||'Overview';
+export const pageFor=(hash:string)=>hash.replace(/^#\/?/,'').split('?')[0]==='account-settings'?'Account settings':pages.find(p=>slug(p)===hash.replace(/^#\/?/,'').split('?')[0])||'Overview';
 export const money=(n:number)=>'Rp '+Number(n).toLocaleString('id-ID');
 export const dateLabel=(d:string)=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short'});
 export function orderTotal(o:Order,state:DemoState){return o.lines.reduce((n,l)=>n+(l.price??state.products.find(p=>p.id===state.variants.find(v=>v.id===l.vid)?.pid)?.price??0)*l.qty,0)+Number(o.shipping||0)-Number(o.discount||0)-Number(o.posRefundTotal||0)}
