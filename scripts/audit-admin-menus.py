@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 PORT=int(os.environ.get('ADMIN_TEST_PORT','4191'))
 REACT=bool(os.environ.get('ADMIN_REACT_MIGRATION'))
-BASE=f'http://127.0.0.1:{PORT}/'+(os.environ.get('ADMIN_TEST_ROUTE','admin-next/') if REACT else 'admin/')
+BASE=f'http://127.0.0.1:{PORT}/'+(os.environ.get('ADMIN_TEST_ROUTE','admin/') if REACT else 'admin/')
 OUT=ROOT/'audit-screenshots/admin-menus'
 OUT.mkdir(parents=True,exist_ok=True)
 server=subprocess.Popen(['python','-m','http.server',str(PORT),'--bind','127.0.0.1','--directory',str(ROOT/('out' if REACT else 'public'))],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)

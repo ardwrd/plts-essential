@@ -9,7 +9,7 @@ try:
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None,args=['--no-sandbox'])
   for w,h in [(1440,900),(1024,768),(390,844)]:
-   context=browser.new_context(viewport={'width':w,'height':h});page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));base=f'http://127.0.0.1:{port}/'+('admin-next/' if react else 'admin/')
+   context=browser.new_context(viewport={'width':w,'height':h});page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));base=f'http://127.0.0.1:{port}/'+(os.environ.get('ADMIN_TEST_ROUTE','admin/') if react else 'admin/')
    page.goto(base+'#overview');page.wait_for_selector('#navigation [data-page]',state='attached')
    if react:page.wait_for_selector('[data-react-ready=true]')
    if w==390:page.locator('#mobile-menu-toggle').click()

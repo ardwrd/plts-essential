@@ -11,7 +11,7 @@ try:
         for w,h in [(1440,900),(1024,768),(390,844)]:
             ctx=browser.new_context(viewport={'width':w,'height':h})
             page=ctx.new_page(); errors=[];page.on("pageerror",lambda error:errors.append(str(error)))
-            base=f"http://127.0.0.1:{port}/"+("admin-next/" if os.environ.get("ADMIN_REACT_MIGRATION") else "admin/")
+            base=f"http://127.0.0.1:{port}/"+(os.environ.get("ADMIN_TEST_ROUTE","admin/") if os.environ.get("ADMIN_REACT_MIGRATION") else "admin/")
             checks=[("overview","95","Reporting period"),("orders","98","Cancel order"),("payments","100","Verify payment"),("fulfilment","101","Packing & dispatch"),("returns-and-exchanges","104","Return resolution")]
             for slug,state,label in checks:
                 page.goto(base+"#"+slug);page.wait_for_selector(f'[data-detail-open="{state}"]')

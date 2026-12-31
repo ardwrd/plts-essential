@@ -1,31 +1,17 @@
-# PLTS Essential — Next.js SVG Fidelity Demo
+# PLTS Essential — native Next.js demo
 
-**Next.js App Router + TypeScript + Tailwind CSS v4 + shadcn/ui Button**. Built for 8-screen responsive e-commerce prototype and GitHub Pages. The 16 exact **V13 SVG files** (8 Desktop + 8 Mobile) are stored under `public/screens/`.
+The Storefront, Administration and Point of Sale are now implemented as native Next.js App Router / React / TypeScript components. CSS and individual approved icon and heading artwork retain visual design consistency. The full-page SVG files remain design references, not the operational UI.
 
-## Visual fidelity
+- Storefront: `src/components/plts-real-storefront.tsx` and associated React feature components.
+- Admin and POS: `src/app/admin/` and `src/components/admin/`, with typed demo data, reusable components and local state.
+- Review demo: https://plts.astakula.com/
+- Admin: https://plts.astakula.com/admin/
+- POS: https://plts.astakula.com/admin/#point-of-sale
 
-The website uses the authored V13 SVG masters as its render surfaces, instead of trying to imitate the 1440px and 390px geometry with newly written CSS. A transparent, keyboard-accessible interaction layer provides browsing, wishlist/cart actions, simulated checkout and screen transitions. **This is a fidelity-first interactive demo, not a full native Next.js storefront implementation.** Once all master screens have user approval, the layers can be progressively replaced by native HTML/shadcn components while retaining the same visual specs.
+Run `npm install`, `npm run check`, `npm run dev` or `npm run build`. GitHub Pages uses a static export (`out/`); the approved UI is not a production backend implementation.
 
-## Getting started
+## Review scope
 
-```bash
-npm install
-npm run dev
-npm run build
-```
+The shared browser-local demo data is deliberately simulated: no actual inventory, funds, printing, carrier calls, authentication, MFA, or permission changes. The planned application API is Laravel; real transactional integrity, access enforcement, payments and production deployment remain separate.
 
-Deployment: GitHub Settings → Pages → Source **GitHub Actions**; workflow `.github/workflows/deploy.yml` publishes the static `out/` export at `https://plts.astakula.com/` when DNS and Pages are configured. The existing `CNAME` points to `plts.astakula.com`; `NEXT_PUBLIC_SITE_BASE_PATH` is empty for the custom-domain root. If removing the domain, set it to `/plts-essential` for project pages.
-
-## Controls
-
-Click **DEMO** (bottom right) to navigate 8 screens or force Mobile/Desktop preview. Click the artwork's product cards, wishlist/cart icons and checkout buttons. Demo data are browser-local only; no order is processed.
-
-## Audit and design safety
-
-- Complete product card panels with padding on catalogue and wishlist (V13).
-- Shopping Cart Desktop **Order Summary on the right**; mobile summary stacked.
-- No CSS reinterpretation of section positions, sizing or typography.
-- Icons remain vector from master; SVG font uses After Regular and Plus Jakarta Sans when installed on the viewing device.
-- No font binaries included or redistributed.
-- No real prices, stocks, voucher redemption, shipping quotes or payment gateway transactions.
-- Focus-visible, reduced-motion and responsive controls supported.
+See `docs/UI-AUDIT-2026-12-31.md` for prior baseline coverage and the latest migration audit notes. The previous Admin/POS HTML implementation remains recoverable from Git history, not as a competing live page.

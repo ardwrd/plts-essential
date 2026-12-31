@@ -66,6 +66,8 @@ jobs:
           test -d out/_next/static
           echo "Next.js static HTML and JS assets ready for GitHub Pages"
       - name: Browser smoke audit (frontend + Admin)
+        env:
+          PLTS_ADMIN_PATH: '/admin/'
         run: |
           npm install --no-save --no-audit --no-fund playwright@1.56.1
           npx playwright install chromium

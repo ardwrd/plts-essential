@@ -10,7 +10,7 @@ try:
   for w,h in [(1440,900),(1024,768),(390,844)]:
    ctx=browser.new_context(viewport={"width":w,"height":h});page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
    for slug,id in [("products","106"),("products","107"),("brands","108"),("categories","109"),("collections","110"),("size-charts","111"),("inventory","112"),("stock-movements","113"),("locations","114")]:
-    page.goto(f"http://127.0.0.1:{port}/"+("admin-next/" if os.environ.get("ADMIN_REACT_MIGRATION") else "admin/")+"#"+slug)
+    page.goto(f"http://127.0.0.1:{port}/"+(os.environ.get("ADMIN_TEST_ROUTE","admin/") if os.environ.get("ADMIN_REACT_MIGRATION") else "admin/")+"#"+slug)
     if os.environ.get('ADMIN_REACT_MIGRATION'):
      expected={'brands':'Brands','categories':'Categories','collections':'Collections','size-charts':'Size Charts','products':'Products','inventory':'Inventory','stock-movements':'Stock Movements','locations':'Locations'}[slug]
      page.wait_for_selector('[data-react-ready=true]')
