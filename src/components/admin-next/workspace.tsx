@@ -1,5 +1,5 @@
 'use client';
-import {useCallback,useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
+import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState,type ReactNode} from 'react';
 import {groups,pageFor,slug,newDemo,loadDemo,saveDemo,importOnline,orderTotal,addAudit,adjustStock,money,dateLabel,ONLINE_QUEUE,STORAGE_KEY,type DemoState,type Order,type Product,type Variant,type IconName} from './model';
 import {Icon,Button,TextButton,Heading,PanelHead,Status,DataTable,Toolbar,Dialog,Field,FieldSelect} from './primitives';
 import brand from './brand.json';
@@ -51,10 +51,11 @@ export default function AdminWorkspace(){
  const readRoute=useCallback(()=>{const hash=location.hash,query=new URLSearchParams(hash.split('?')[1]||'');setPage(pageFor(hash));const id=query.get('detail');setDetail(id?{id,ref:query.get('ref')||''}:null);setSearch('');setFilter('All')},[]);
  useEffect(()=>{setState(importOnline(loadDemo()));setReady(true);readRoute();const onSync=()=>setState(prev=>importOnline(prev));const storage=(e:StorageEvent)=>{if(e.key===ONLINE_QUEUE)onSync()};window.addEventListener('hashchange',readRoute);window.addEventListener('popstate',readRoute);window.addEventListener('focus',onSync);window.addEventListener('storage',storage);return()=>{window.removeEventListener('hashchange',readRoute);window.removeEventListener('popstate',readRoute);window.removeEventListener('focus',onSync);window.removeEventListener('storage',storage);if(timer.current)clearTimeout(timer.current)}},[readRoute]);
  useEffect(()=>{if(ready)saveDemo(state)},[state,ready]);
+ useLayoutEffect(()=>{window.scrollTo({top:0,left:0,behavior:'instant'})},[page,detail?.id,detail?.ref]);
  useEffect(()=>{document.body.classList.toggle('mobile-menu-open',menu);if(menu)close.current?.focus();return()=>document.body.classList.remove('mobile-menu-open')},[menu]);
  useEffect(()=>{if(!menu)return;const handle=(e:KeyboardEvent)=>{if(e.key==='Escape'){setMenu(false);toggle.current?.focus()}};window.addEventListener('keydown',handle);return()=>window.removeEventListener('keydown',handle)},[menu]);
- const go:Go=(name,f='All')=>{setPage(name);setFilter(f);setSearch('');setDetail(null);setMenu(false);history.pushState(null,'','#'+slug(name));window.scrollTo(0,0)};
- const open:Open=(id,ref='')=>{const target=workspaceRoutes[id]?.[0]||page;setPage(target);setDetail({id,ref});history.pushState(null,'','#'+slug(target)+'?detail='+id+(ref?'&ref='+encodeURIComponent(ref):''));window.scrollTo(0,0)};
+ const go:Go=(name,f='All')=>{setPage(name);setFilter(f);setSearch('');setDetail(null);setMenu(false);history.pushState(null,'','#'+slug(name));window.scrollTo({top:0,left:0,behavior:"instant"})};
+ const open:Open=(id,ref='')=>{const target=workspaceRoutes[id]?.[0]||page;setPage(target);setDetail({id,ref});history.pushState(null,'','#'+slug(target)+'?detail='+id+(ref?'&ref='+encodeURIComponent(ref):''));window.scrollTo({top:0,left:0,behavior:"instant"})};
  const mutate=(fn:(draft:DemoState)=>void,message?:string)=>{setState(prev=>{const draft=structuredClone(prev);fn(draft);if(message)addAudit(draft,message);return draft});if(message)notify(message)};
  const exportCsv=()=>{const rows=page==='Inventory'?[['SKU','Product','Color','Size','Stock'],...state.variants.map(v=>[v.id,state.products.find(p=>p.id===v.pid)?.name||'',v.color,v.size,v.stock])]:[['Order','Date','Channel','Payment','Fulfilment','Total'],...state.orders.map(o=>[o.id,o.date,o.channel,o.payment,o.status,orderTotal(o,state)])];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download='plts-demo-'+slug(page)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);notify('Report downloaded')};
  const action:Action=(name,ref='')=>{
