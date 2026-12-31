@@ -27,3 +27,10 @@
 @media(min-width:761px){.shared-denied{margin-top:95px}}
 .shared-dialog-context{margin-top:18px}
 .shared-dialog-actions{padding-top:18px}
+/* Explicit line heights and flexible footer preserve the 240px dialog even when hosted webfonts load. */
+.shared-dialog-inner{height:100%;display:flex;flex-direction:column;padding:18px 22px 16px;min-height:0}
+.shared-dialog-inner header{margin-bottom:12px;flex:none}
+.shared-dialog-inner h2{line-height:26px}
+.shared-dialog-inner p{line-height:18px;flex:none}
+.shared-dialog-context{line-height:16px;margin:12px 0 10px;padding:10px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.shared-dialog-actions{margin-top:auto;padding-top:12px;flex:none}
