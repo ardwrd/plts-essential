@@ -23,6 +23,7 @@ async def main():
      v=next(v for v in (await state())['variants'] if v['id']==value)
      await page.locator('#dialog input[name=color][value="'+v['color']+'"]').check()
      await page.locator('#dialog input[name=size][value="'+v['size']+'"]').check()
+    elif name in ('type','code'):await page.locator('#dialog input[name="'+name+'"][value="'+value+'"]').check()
     else:await page.locator('#dialog select[name="'+name+'"]').select_option(value)
    async def open_shift():await click('pos-open','.pos-shift-alert');await field('opening',500000);await submit()
    async def mobile_cart():
@@ -35,20 +36,26 @@ async def main():
    async def geom(selector,expected,tolerance=2):
     box=await page.locator(selector).bounding_box();assert box,selector
     for key,value in zip(('x','y','width','height'),expected):assert abs(box[key]-value)<=tolerance,(selector,box,expected)
+   async def dialog_geom(h,id):
+    dw=358 if width==390 else 490
+    await geom('#dialog',((width-dw)/2,(height-h)/2,dw,h),2)
+    assert await page.locator('#dialog .modalfoot').evaluate('(e)=>e.getBoundingClientRect().bottom<=e.closest("dialog").getBoundingClientRect().bottom+1')
+    if __import__('os').environ.get('QA_SCREENSHOTS'):await page.screenshot(path=f'/tmp/plts-pos-{id}-{width}.png')
    await geom('#pos-native-header',(0,0,width,60 if width==390 else 72))
    if width==1440:
     await geom('.pos-catalog',(30,104,912,776));await geom('.pos-current',(960,104,450,776))
    if width==1024:
     await geom('.pos-catalog',(20,97,596,651));await geom('.pos-current',(634,97,370,651))
    # Barcode, customer detail, price/discount, hold/resume.
-   await click('pos-barcode');await field('sku','FLOW-0-0');await submit();await select('vid','flow-0-0');await field('qty',2);await submit();await mobile_cart()
+   await click('pos-barcode');await dialog_geom(360,63);await field('sku','NO-MATCH');await submit();assert 'No matching SKU' in await page.locator('#pos-error').inner_text();await field('sku','FLOW-0-0');await submit();await select('vid','flow-0-0');await field('qty',2);await submit();await mobile_cart()
    if width==390:await geom('.pos-current',(13,82,364,749))
-   await click('pos-customer');await click('pos-customer-new','#dialog');await field('name','Fictional POS Customer');await field('email','demo@example.com');await submit()
+   await click('pos-customer');await dialog_geom(450,66);await page.locator('#pos-customer-search').fill('Walk-in');assert await page.locator('.pos-customer-choice:visible').count()==1;await click('pos-customer-new','#dialog');await dialog_geom(459,67);await field('name','Fictional POS Customer');await field('email','demo@example.com');await submit()
    assert (await state())['posState']['customer']=='Fictional POS Customer'
-   await click('pos-edit:flow-0-0');await click('pos-item-discount:flow-0-0','#dialog')
-   await select('type','Percentage');await field('value',10);await submit()
-   await click('pos-discount');await select('type','Fixed amount');await field('value',100000);await submit()
-   await click('pos-voucher');await select('code','PLTS10');await submit()
+   await click('pos-customer');await page.locator('#pos-customer-search').fill('demo@example.com');assert await page.locator('.pos-customer-choice:visible').count()==1;await click('pos-customer-detail','#dialog');await dialog_geom(445,68);assert 'demo@example.com' in await page.locator('#dialog').inner_text();await submit()
+   await click('pos-edit:flow-0-0');await dialog_geom(447,69);await click('pos-item-discount:flow-0-0','#dialog');await dialog_geom(466,70)
+   await select('type','Percentage');await field('value',10);await field('reason','Demo item discount');await submit()
+   await click('pos-discount');await dialog_geom(466,71);await select('type','Fixed amount');await field('value',100000);await field('reason','Demo transaction discount');await submit()
+   await click('pos-voucher');await dialog_geom(477,72);await page.locator('#pos-voucher-code').fill('PLTS10');await page.locator('#pos-voucher-apply').click();assert await page.locator('#dialog input[name=code][value=PLTS10]').is_checked();assert 'Voucher savings' in await page.locator('#pos-voucher-preview').inner_text();await submit()
    assert 'Rp 1.351.800' in await page.locator('.pos-summary .totals').inner_text()
    await click('pos-hold');await field('reference','Hold QA');await submit()
    h=(await state())['posState']['holds'][0];assert stock(await state(),'flow-0-0')==stock(before,'flow-0-0')

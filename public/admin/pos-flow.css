@@ -263,3 +263,62 @@
 .pos-payment-icon .ico{width:20px;height:20px}
 .pos-payment-demo-note{font-size:10px;color:#777;margin:6px 0}
 .pos-modal[data-pos-dialog="Payment method"] .modalfoot{margin-top:auto;padding-top:5px}
+/* R28 POS 63, 66–72: native searchable choices, current data previews and source frames. */
+#dialog:has(.pos-modal[data-pos-dialog="Scan barcode"]){height:360px;max-height:calc(100dvh - 36px)}
+#dialog:has(.pos-modal[data-pos-dialog="Select customer"]){height:450px;max-height:calc(100dvh - 36px)}
+#dialog:has(.pos-modal[data-pos-dialog="Add customer"],.pos-modal[data-pos-dialog="Edit customer"]){height:459px;max-height:calc(100dvh - 36px)}
+#dialog:has(.pos-modal[data-pos-dialog="Customer details"]){height:445px;max-height:calc(100dvh - 36px)}
+#dialog:has(.pos-modal[data-pos-dialog="Edit cart item"]){height:447px;max-height:calc(100dvh - 36px)}
+#dialog:has(.pos-modal[data-pos-dialog="Item discount"],.pos-modal[data-pos-dialog="Transaction discount"]){height:466px;max-height:calc(100dvh - 36px)}
+#dialog:has(.pos-modal[data-pos-dialog="Apply voucher"]){height:477px;max-height:calc(100dvh - 36px)}
+.pos-modal:is([data-pos-dialog="Scan barcode"],[data-pos-dialog="Select customer"],[data-pos-dialog="Add customer"],[data-pos-dialog="Edit customer"],[data-pos-dialog="Customer details"],[data-pos-dialog="Edit cart item"],[data-pos-dialog="Item discount"],[data-pos-dialog="Transaction discount"],[data-pos-dialog="Apply voucher"]){height:100%;display:flex;flex-direction:column;box-sizing:border-box;overflow:auto}
+.pos-modal:is([data-pos-dialog="Scan barcode"],[data-pos-dialog="Select customer"],[data-pos-dialog="Add customer"],[data-pos-dialog="Edit customer"],[data-pos-dialog="Customer details"],[data-pos-dialog="Edit cart item"],[data-pos-dialog="Item discount"],[data-pos-dialog="Transaction discount"],[data-pos-dialog="Apply voucher"])>*{flex-shrink:0}
+.pos-modal:is([data-pos-dialog="Scan barcode"],[data-pos-dialog="Select customer"],[data-pos-dialog="Add customer"],[data-pos-dialog="Edit customer"],[data-pos-dialog="Customer details"],[data-pos-dialog="Edit cart item"],[data-pos-dialog="Item discount"],[data-pos-dialog="Transaction discount"],[data-pos-dialog="Apply voucher"])>.modalfoot{margin-top:auto;padding-top:5px}
+.pos-barcode-zone{display:grid;justify-items:center;gap:7px;background:#f6f5f3;border:1px dashed #d5d0ca;border-radius:4px;padding:15px 10px;margin:14px 0 7px;font-size:12px}
+.pos-barcode-zone .ico{width:29px;height:29px}
+.pos-customer-search{display:flex;gap:8px;align-items:center;margin:9px 0}
+.pos-customer-search .field{flex:1;min-width:0}.pos-customer-search .btn{flex:none}
+.pos-customer-options,.pos-voucher-options{display:grid;gap:6px;max-height:192px;overflow:auto;margin:5px 0}
+.pos-customer-choice,.pos-voucher-choice{display:flex;gap:9px;align-items:center;padding:8px;border:1px solid #dedbd7;border-radius:4px;cursor:pointer}
+.pos-customer-choice[hidden]{display:none}
+.pos-customer-choice:has(input:checked),.pos-voucher-choice:has(input:checked){background:#f6f4f2;border-color:#444}
+.pos-customer-choice input,.pos-voucher-choice input{accent-color:#202020;flex:none}
+.pos-customer-choice>div:last-child,.pos-voucher-choice>div{min-width:0;flex:1}
+.pos-customer-choice strong,.pos-customer-choice small,.pos-voucher-choice strong,.pos-voucher-choice small,.pos-customer-profile small,.pos-discount-context small{display:block;font-size:11px;overflow-wrap:anywhere}
+.pos-customer-choice small,.pos-voucher-choice small,.pos-customer-profile small,.pos-discount-context small{font-size:10px;color:#777;margin-top:4px}
+.pos-customer-avatar{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:#e9e4df;color:#68605a;font-size:12px;font-weight:700}
+.pos-customer-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#777;font-size:11px;margin:5px 0}
+.pos-customer-meta .btn{height:29px;font-size:10px}
+.pos-customer-profile,.pos-discount-context{display:flex;align-items:center;gap:12px;background:#f7f5f3;border-radius:4px;border:1px solid #e0dcd8;padding:12px;margin:12px 0;font-size:12px}
+.pos-customer-profile .pos-customer-avatar{width:48px;height:48px}
+.pos-profile-values .detailrow{padding:8px 0}
+.pos-modal[data-pos-dialog="Customer details"]>[data-action=pos-customer-edit]{margin:10px 0}
+.pos-stock-note{color:#66816b;font-size:11px;margin:5px 0}
+.pos-discount-context{justify-content:space-between}
+.pos-discount-options{border:0;padding:0;display:flex;gap:8px;margin:5px 0}
+.pos-discount-options legend{font-size:11px;font-weight:700;margin-bottom:6px}
+.pos-discount-options label{flex:1;position:relative;cursor:pointer}
+.pos-discount-options input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0}
+.pos-discount-options span{display:block;text-align:center;border:1px solid #dedbd7;border-radius:4px;padding:10px;font-size:11px;font-weight:700}
+.pos-discount-options label:has(input:checked) span{background:#202020;color:#fff;border-color:#202020}
+.pos-discount-options label:has(input:focus-visible) span{outline:2px solid #a18b74}
+.pos-voucher-choice:has(input:disabled){opacity:.55;cursor:not-allowed}
+.pos-modal[data-pos-dialog="Apply voucher"] .pos-voucher-options{max-height:146px}
+#pos-discount-preview,#pos-voucher-preview,#pos-edit-total{background:#f7f5f3;border:1px solid #dedbd7;border-radius:4px;padding:7px 11px;margin:5px 0}
+#pos-discount-preview .detailrow,#pos-voucher-preview .detailrow,#pos-edit-total .detailrow{padding:5px 0}
+.pos-modal[data-pos-dialog="Item discount"] .formrow,.pos-modal[data-pos-dialog="Transaction discount"] .formrow,.pos-modal[data-pos-dialog="Add customer"] .formrow,.pos-modal[data-pos-dialog="Edit customer"] .formrow{margin-block:7px}
+/* Keep source CTA rows reliably visible. Longer real demo content scrolls inside, not the footer. */
+.pos-bounded-dialog{overflow:hidden!important}
+.pos-bounded-dialog>.pos-dialog-body{min-height:0;flex:1 1 auto!important;overflow:auto;padding-right:2px;overscroll-behavior:contain}
+.pos-bounded-dialog>.modalfoot{flex:none;margin-top:0!important;padding-top:8px!important}
+.pos-bounded-dialog>.pos-dialog-body .formrow{margin:5px 0}
+.pos-bounded-dialog>.pos-dialog-body .formrow>input,.pos-bounded-dialog>.pos-dialog-body .formrow>select{min-height:36px;height:36px}
+.pos-bounded-dialog .pos-discount-context{padding:9px 10px;margin:7px 0 10px}
+.pos-bounded-dialog .pos-reconcile-note{margin:5px 0;padding:7px 10px}
+.pos-bounded-dialog .pos-variant-product{margin:6px 0 9px}
+.pos-bounded-dialog .pos-stock-note{margin:3px 0}
+.pos-bounded-dialog .pos-tools{margin-block:6px}
+.pos-bounded-dialog #pos-discount-preview,.pos-bounded-dialog #pos-voucher-preview,.pos-bounded-dialog #pos-edit-total{padding:5px 10px;margin:4px 0}
+.pos-bounded-dialog[data-pos-dialog="Customer details"] [data-action=pos-customer-edit]{width:100%;margin-top:8px}
+.pos-bounded-dialog[data-pos-dialog="Select customer"] .pos-customer-options{max-height:180px}
+.pos-bounded-dialog[data-pos-dialog="Apply voucher"] .pos-voucher-options{max-height:132px}
