@@ -514,6 +514,47 @@ try {
      assert.equal(await page.getByLabel("City / district").inputValue(),"Semarang");
    }finally{await c.close()}
  });
+ await test("Storefront header switches guest CTAs to My Account across desktop and mobile",async()=>{
+   for(const width of [1440,1024,921,900,390]){
+     const c=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce"});
+     try{
+       const page=await c.newPage();await page.goto(base+"/",{waitUntil:"domcontentloaded"});
+       const desktop=width>920;
+       const auth=page.locator(desktop?".pls-header-auth":".pls-mobile-auth");
+       const open=async()=>{if(!desktop)await page.getByRole("button",{name:"Open menu",exact:true}).click();};
+       await open();
+       await auth.getByRole("button",{name:"Sign Up",exact:true}).waitFor();
+       assert(await auth.getByRole("button",{name:"Sign In",exact:true}).isVisible());
+       assert.equal(await auth.getByRole("button",{name:"My Account",exact:true}).count(),0);
+       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Header overflow at "+width);
+       if(desktop){
+         const nav=await page.locator(".pls-nav").boundingBox(),tools=await page.locator(".pls-header-tools").boundingBox();
+         assert(nav&&tools&&nav.x+nav.width<=tools.x+1,"Navigation overlaps actions at "+width);
+       }
+       await auth.getByRole("button",{name:"Sign Up",exact:true}).click();
+       await page.waitForURL("**/#register");
+       await page.locator(".r07-auth-register").getByRole("button",{name:/Already have an account/}).click();
+       await page.waitForURL("**/#login");
+       await page.getByLabel("Email address",{exact:true}).fill("header-test@example.invalid");
+       await page.locator('input[name="password"]').fill("Fictional-demo-123");
+       await page.locator(".r07-auth-login").getByRole("button",{name:"SIGN IN",exact:true}).click();
+       await page.waitForURL("**/#my-account");await open();
+       await auth.getByRole("button",{name:"My Account",exact:true}).waitFor();
+       assert.equal(await auth.getByRole("button",{name:"Sign Up",exact:true}).count(),0);
+       assert.equal(await auth.getByRole("button",{name:"Sign In",exact:true}).count(),0);
+       await auth.getByRole("button",{name:"My Account",exact:true}).click();
+       await page.reload({waitUntil:"domcontentloaded"});await open();
+       await auth.getByRole("button",{name:"My Account",exact:true}).waitFor();
+       if(!desktop)await page.getByRole("button",{name:"Close menu",exact:true}).click();
+       if(width<768)await page.getByLabel("My account navigation").selectOption("login");
+       else await page.locator(".r07-nav").getByRole("button",{name:"Sign Out",exact:true}).click();
+       await page.waitForURL("**/#login");await open();
+       await auth.getByRole("button",{name:"Sign Up",exact:true}).waitFor();
+       assert.equal(await auth.getByRole("button",{name:"My Account",exact:true}).count(),0);
+       await auth.getByRole("button",{name:"Sign In",exact:true}).click();await page.waitForURL("**/#login");
+     }finally{await c.close()}
+   }
+ });
  await test("R08 auth session, reset flow and approved order history fixtures",async()=>{
    const c=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:"reduce"});
    try{
