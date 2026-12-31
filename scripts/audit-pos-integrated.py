@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Integrated POS demo QA; run against local static export or public/ only."""
+import os,asyncio
+from playwright.async_api import async_playwright
+BASE=os.environ.get('PLTS_POS_BASE','http://127.0.0.1:4179/admin/#point-of-sale')
+KEY='plts.admin.demo.v3'
+async def main():
+ async with async_playwright() as p:
+  browser=await p.chromium.launch(executable_path=os.environ.get('CHROMIUM'),args=['--no-sandbox'])
+  for width in (1440,1024,390):
+   page=await browser.new_page(viewport={'width':width,'height':900})
+   errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+   async def state():return await page.evaluate("(key)=>JSON.parse(localStorage.getItem(key))",KEY)
+   def stock(st,id):return next(v['stock'] for v in st['variants'] if v['id']==id)
+   async def click(a,scope=''):await page.locator(scope+' [data-action="'+a+'"]').click() if scope else await page.locator('[data-action="'+a+'"]').first.click()
+   async def submit():await page.locator('#dialog button[type=submit]').click()
+   async def field(name,value):await page.locator('#dialog [name="'+name+'"]').fill(str(value))
+   async def select(name,value):await page.locator('#dialog select[name="'+name+'"]').select_option(value)
+   async def open_shift():await click('pos-open','.pos-shift-alert');await field('opening',500000);await submit()
+   async def mobile_cart():
+    if width==390 and await page.locator('[data-action="pos-mobile:cart"]').is_visible():await click('pos-mobile:cart')
+   async def add(pid,vid,qty=1):
+    if width==390 and await page.locator('[data-action="pos-mobile:catalog"]').is_visible():await click('pos-mobile:catalog')
+    await click('pick:'+pid);await select('vid',vid);await field('qty',qty);await submit();await mobile_cart()
+   await page.goto(BASE);await page.locator('.pos-shift-alert').wait_for();before=await state()
+   await open_shift();assert (await state())['posState']['shift']['opening']==500000
+   # Barcode, customer detail, price/discount, hold/resume.
+   await click('pos-barcode');await field('sku','FLOW-0-0');await submit();await select('vid','flow-0-0');await field('qty',2);await submit();await mobile_cart()
+   await click('pos-customer');await click('pos-customer-new','#dialog');await field('name','Fictional POS Customer');await field('email','demo@example.com');await submit()
+   assert (await state())['posState']['customer']=='Fictional POS Customer'
+   await click('pos-edit:flow-0-0');await click('pos-item-discount:flow-0-0','#dialog')
+   await select('type','Percentage');await field('value',10);await submit()
+   await click('pos-discount');await select('type','Fixed amount');await field('value',100000);await submit()
+   await click('pos-voucher');await select('code','PLTS10');await submit()
+   assert 'Rp 1.351.800' in await page.locator('.pos-summary .totals').inner_text()
+   await click('pos-hold');await field('reference','Hold QA');await submit()
+   h=(await state())['posState']['holds'][0];assert stock(await state(),'flow-0-0')==stock(before,'flow-0-0')
+   await page.reload();await page.locator('.pos-tabs').wait_for();await click('pos-view:held');await click('pos-resume:'+h['id'])
+   assert (await state())['posState']['customer']=='Fictional POS Customer';assert len((await state())['cart'])==1
+   # Split payment, reject mismatched allocation; only confirmed payment decrements inventory.
+   await click('checkout');await click('pos-pay:Split','#dialog')
+   await field('cash',500000);await field('qris',500000);await submit()
+   assert 'equal the total' in await page.locator('#pos-error').inner_text()
+   await field('qris',851800);await submit()
+   assert 'Rp 851.800' in await page.locator('#dialog').inner_text()
+   assert stock(await state(),'flow-0-0')==stock(before,'flow-0-0')
+   await page.locator('#dialog input[name=verified]').check();await submit()
+   st=await state();o=st['orders'][0];id=o['id'];assert o['method']=='Split payment' and o['discount']==428200 and o['posQrisAmount']==851800
+   assert stock(st,'flow-0-0')==stock(before,'flow-0-0')-2
+   assert len(st['cart'])==0
+   if width==390:await page.screenshot(path='/tmp/plts-pos-success-mobile.png',full_page=True)
+   await click('pos-receipt:'+id,'#dialog');assert 'Rp 1.351.800' in await page.locator('.pos-receipt').inner_text()
+   await click('pos-print:'+id,'#dialog');assert await page.locator('#dialog select[name=width]').count()==1
+   await click('pos-fresh','#dialog')
+   await page.reload();await page.locator('.pos-tabs').wait_for()
+   assert stock(await state(),'flow-0-0')==0;assert sum(x['id']==id for x in (await state())['orders'])==1
+   # Partial refund + one-item exchange and same shared inventory log.
+   await click('pos-view:history');await click('pos-detail:'+id);await click('pos-refund:'+id,'#dialog');await submit()
+   st=await state();o=next(x for x in st['orders'] if x['id']==id);assert o['posRefundTotal']==675900 and stock(st,'flow-0-0')==1
+   await click('pos-exchange:'+id,'#dialog');await select('target','0|flow-0-1');await submit()
+   st=await state();assert stock(st,'flow-0-0')==2 and stock(st,'flow-0-1')==stock(before,'flow-0-1')-1
+   await page.locator('#dialog .pos-dialog-heading [data-action=close]').click();await click('pos-view:sale')
+   # Cash and QRIS, void without stock mutation.
+   await add('woody','woody-0-0');await click('checkout');await click('pos-pay:Cash','#dialog');await field('cash',400000)
+   assert '50.000' in await page.locator('#pos-change').inner_text();await submit()
+   st=await state();assert st['orders'][0]['posChange']==50000
+   await click('pos-fresh','#dialog');await add('woody','woody-0-0');await click('checkout');await click('pos-pay:QRIS','#dialog');await page.locator('#dialog input[name=verified]').check();await submit()
+   assert (await state())['orders'][0]['method']=='QRIS';await click('pos-fresh','#dialog')
+   await add('woody','woody-0-0');before_void=await state();await click('pos-void');await submit()
+   assert stock(await state(),'woody-0-0')==stock(before_void,'woody-0-0') and not (await state())['cart']
+   await click('pos-view:shift');await click('pos-cash-in');await field('amount',100000);await field('reason','Change float');await submit()
+   await click('pos-cash-out');await field('amount',25000);await field('reason','Demo expense');await submit()
+   await click('pos-close-shift');await submit();st=await state()
+   assert st['posState']['shift'] is None and st['posState']['closedShifts'][0]['variance']==0
+   assert not errors,errors
+   assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+   if width==390:await page.screenshot(path='/tmp/plts-pos-closed-mobile.png',full_page=True)
+   print(f'PASS {width}px: shift, barcode, customer, discounts, voucher, hold/resume, split, cash, QRIS, receipt, refund, exchange, void, cash movements, reconciliation, reload, stock and no duplicate sale',flush=True)
+   await page.close()
+  await browser.close()
+asyncio.run(main())

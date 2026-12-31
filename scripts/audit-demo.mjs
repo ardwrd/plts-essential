@@ -196,10 +196,13 @@ try {
    assert(v&&v.stock>=1,"POS test variant out of stock");
    const previousIds=new Set(before.orders.map(o=>o.id));
    await admin.locator('[data-page="Point of Sale"]').click();
+   await admin.locator('.pos-shift-alert [data-action="pos-open"]').click();
+   await admin.locator('#dialog button[type="submit"]').click();
    await admin.locator('[data-action="pick:flow"]').click();
    await admin.locator('#dialog select[name="vid"]').selectOption(v.id);
    await admin.locator('#dialog button[type="submit"]').click();
    await admin.locator('[data-action="checkout"]').click();
+   await admin.locator('#dialog [data-action="pos-pay:Cash"]').click();
    await admin.locator('#dialog button[type="submit"]').click();
    const after=await admin.evaluate(()=>JSON.parse(localStorage.getItem("plts.admin.demo.v3")));
    const newOffline=after.orders.find(o=>o.channel==="Offline"&&!previousIds.has(o.id));
