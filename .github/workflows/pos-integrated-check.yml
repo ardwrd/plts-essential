@@ -1,0 +1,32 @@
+name: Integrated POS demo audit
+on:
+  pull_request:
+    paths:
+      - 'public/admin/index.html'
+      - 'public/admin/pos-flow.*'
+      - 'scripts/audit-pos-integrated.py'
+      - 'scripts/audit-demo.mjs'
+      - '.github/workflows/pos-integrated-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pos:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install playwright
+      - run: python3 -m playwright install --with-deps chromium
+      - name: Test integrated POS across desktop, tablet and mobile
+        run: |
+          python3 -m http.server 4179 --bind 127.0.0.1 --directory public >/tmp/plts-pos-http.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4179/admin/ >/dev/null; then break; fi
+            sleep 1
+          done
+          python3 scripts/audit-pos-integrated.py

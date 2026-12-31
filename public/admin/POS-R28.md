@@ -1,0 +1,13 @@
+# Integrated Point of Sale — R28 demo
+
+Use `/admin/#point-of-sale`, not the separate SVG review. R28 approved art remains available under `/admin/r28/`. This implements native HTML controls within the existing standalone Admin page exported by Next.js, not a React rewrite or Laravel backend.
+
+- Open shift with starting float; select products by category, search or SKU, choose available size/color/quantity. On mobile, the fixed View sale button opens the native cart.
+- Select/add demo customer; edit quantity and line discount; apply transaction discount and existing eligible vouchers. A hold stores the unpaid cart without reserving/deducting stock. Resume checks available quantity and restores customer/discount/voucher. Void an unpaid sale without changing stock.
+- Cash receives valid whole IDR and calculates change; QRIS needs simulated verification; split requires positive exact allocation and verification. A completed payment writes one offline order and changes the original shared stock and stock movement log once. Success, receipt, paper-size preview and history use the actual simulated order. No settlement or physical printing.
+- Refund a quantity from a paid integrated POS transaction, prevent duplicate item refunds, optionally restock, and reflect the discount-adjusted net amount. Exchange one available same-price variant at a time, shift cash movements and cash refunds into the drawer reconciliation. Legacy seeded offline transactions are read-only for refund/exchange. Non-same-price exchanges and real approval/payment/accounting integrations are outside this static demo.
+- Open drawer, cash in/out, expected cash, counted cash and variance/required reason; close shift only after current/held unpaid sales are resolved.
+- State stays in the existing browser-local `plts.admin.demo.v3` record, so existing stock, orders, customers, and demo reset behavior remain. No shared cross-device data, real PII, actual funds, or role enforcement. This is not safe for operational sales.
+
+Run against a local server serving `public/` (or Next.js `out/`) on port 4179:
+`python3 scripts/audit-pos-integrated.py` with Python Playwright installed. It exercises the full demo workflow at 1440/1024/390 px, with regression assertions for stock, order IDs, payment amounts, refresh and reconciliation. The full storefront/Admin audit also traverses open shift and payment selection.
