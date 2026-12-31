@@ -12,12 +12,21 @@ try:
    ctx=browser.new_context(viewport={'width':w,'height':h});page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));base=f'http://127.0.0.1:{port}/admin/'
    page.goto(base+'#overview');page.evaluate('document.fonts.ready');assert page.evaluate("[...document.fonts].some(f=>f.family.includes('Plus Jakarta Sans')&&f.status==='loaded')")
    if w==390:page.locator('#mobile-menu-toggle').click()
+   def icon_size(selector,size):
+    el=page.locator(selector).first;assert el.count(),(w,selector)
+    actual=el.evaluate("(e)=>[parseFloat(getComputedStyle(e).width),parseFloat(getComputedStyle(e).height)]")
+    assert all(abs(v-size)<0.5 for v in actual),(w,selector,actual,size)
+   icon_size('#navigation button svg',17)
+   icon_size('.link .ico',12)
+   icon_size('.metric .label .ico',15)
    icons=page.locator('#navigation button svg').evaluate_all("(nodes)=>nodes.map(n=>n.dataset.faIcon)")
    assert icons==expected,(w,icons)
    assert page.locator('#navigation button svg[data-fa-style=regular]').count()==4
    assert page.locator('#navigation svg path').first.evaluate("(p)=>getComputedStyle(p).fill!=='none'&&getComputedStyle(p).stroke==='none'")
    if os.getenv('QA_SCREENSHOTS'):page.screenshot(path=f'/tmp/plts-fa-admin-{w}.png')
    if w==390:page.locator('#mobile-menu-close').click()
+   page.goto(base+'#orders')
+   icon_size('.search .ico',14)
    page.goto(base+'#point-of-sale')
    page.get_by_role('button',name='Open shift',exact=True).click();page.locator('#dialog').get_by_role('button',name='Open shift',exact=True).click()
    assert page.locator('[data-action=pos-barcode] svg[data-fa-icon=barcode]').count()==1
@@ -26,14 +35,17 @@ try:
    page.keyboard.press('Escape')
    page.locator('.positem[data-action="pick:flow"]').click()
    assert page.locator('#dialog svg[data-fa-icon=xmark]').count()==1
+   icon_size('#dialog .pos-modal-x .ico',17)
    page.locator('#dialog').get_by_role('button',name='Add to sale').click()
    if w==390:page.locator('.pos-mobile-sale-bar button').click()
    assert page.locator('.cartqty svg[data-fa-icon=minus]').count()==1
+   icon_size('.cartqty svg[data-fa-icon=minus]',14)
    page.get_by_role('button',name='Proceed to payment').click()
    assert page.locator('#dialog .pos-payment-icon svg').evaluate_all("(nodes)=>nodes.map(n=>n.dataset.faIcon)")==['money-bill-wave','qrcode','wallet']
+   icon_size('#dialog .pos-payment-icon svg',17)
    if os.getenv('QA_SCREENSHOTS'):page.screenshot(path=f'/tmp/plts-fa-pos-{w}.png')
    assert not errors,errors
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
-   print(w,'PASS shared FA glyphs, exact navigation and POS selectors',flush=True);ctx.close()
+   print(w,'PASS shared FA glyphs, exact navigation and POS selectors, icon proportions',flush=True);ctx.close()
   browser.close()
 finally:server.terminate();server.wait()

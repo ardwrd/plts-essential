@@ -286,3 +286,17 @@
 /* Keep original data-table navigation visible when columns extend beyond viewport. */
 .table-scroll-hint:not([hidden]){display:block;padding:8px 15px;margin:0;border-top:1px solid #ebe9e7;color:#6a6663;background:#f8f7f6;font-size:11px;line-height:1.4}
 .tablewrap[data-parent-table]:focus-visible{outline:2px solid #9c8976;outline-offset:-2px}
+
+/* Icon scale follows the approved R13/R28 control roles, rather than applying one
+   size to text links, buttons, navigation, and standalone illustrations. */
+.link .ico{width:12px;height:12px;flex:none}
+.search .ico{width:14px;height:14px}
+.metric .label .ico{width:15px;height:15px}
+.btn.sm .ico{width:12px;height:12px}
+.nav button .ico{width:17px;height:17px}
+.pos-workspace .pos-item-add .ico,.pos-workspace .cartqty .ico,.pos-workspace .pos-customer-select .ico,.pos-workspace .pos-variant-quantity .ico,.pos-workspace .search .ico{width:14px;height:14px}
+.pos-modal-x .ico,.pos-drawer-close .ico{width:17px;height:17px}
+.pos-payment-options .ico,.pos-payment-icon .ico{width:17px;height:17px}
+.pos-empty-cart>svg{width:24px;height:24px}
+.pos-barcode-zone .ico,.pos-qris-symbol .ico{width:44px;height:44px}
+[data-detail="139"] .shared-icon .ico{width:32px;height:32px}

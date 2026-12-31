@@ -813,3 +813,8 @@
  .pls-toolbar>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
  .pls-toolbar .pls-r10-filter-trigger,.pls-toolbar select{width:100%;min-width:0;max-width:none;justify-content:center}
 }
+
+/* Account and checkout controls use a consistent glyph slot and label spacing;
+   standalone state illustrations retain their intentional visual hierarchy. */
+.pls-store .r07-btn{gap:8px}
+.pls-store .r07-nav button>i:first-child{width:1.25em;flex:none;text-align:center}
