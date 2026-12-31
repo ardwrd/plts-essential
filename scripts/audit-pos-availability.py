@@ -10,7 +10,13 @@ try:
   for w,h in [(1440,900),(1024,768),(390,844)]:
    ctx=browser.new_context(viewport={"width":w,"height":h});page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)));base=f"http://127.0.0.1:{port}/admin/#point-of-sale"
    page.goto(base);page.get_by_role("button",name="Open shift",exact=True).click();page.locator('#dialog').get_by_role("button",name="Open shift",exact=True).click()
-   page.locator('.positem[data-action="pick:flow"]').click();page.locator('#dialog').get_by_role("button",name="Add to sale").click()
+   page.locator('.positem[data-action="pick:flow"]').click();dialog=page.locator('#dialog');vb=dialog.bounding_box();expected={'x':(w-(358 if w==390 else 490))/2,'y':(h-468)/2,'width':358 if w==390 else 490,'height':468};assert all(abs(vb[k]-v)<=2 for k,v in expected.items()),vb
+   zero=next(v for v in page.evaluate("JSON.parse(localStorage.getItem('plts.admin.demo.v3')).variants") if v['pid']=='flow' and v['stock']==0)
+   dialog.locator('input[name=color][value="'+zero['color']+'"]').check();dialog.locator('input[name=size][value="'+zero['size']+'"]').check();assert 'out of stock' in dialog.locator('#pos-variant-availability').inner_text();assert dialog.get_by_role('button',name='Add to sale').is_disabled()
+   if os.getenv('QA_SCREENSHOTS'):page.screenshot(path=f'/tmp/plts-pos65-{w}.png')
+   dialog.locator('input[name=color][value="Black"]').check();dialog.locator('input[name=size][value="S"]').check();assert '2 available' in dialog.locator('#pos-variant-availability').inner_text();assert dialog.get_by_role('button',name='Add to sale').is_enabled()
+   if os.getenv('QA_SCREENSHOTS'):page.screenshot(path=f'/tmp/plts-pos64-{w}.png')
+   dialog.get_by_role("button",name="Add to sale").click()
    initial=page.evaluate("JSON.parse(localStorage.getItem('plts.admin.demo.v3'))")
    menu=page.get_by_role("button",name="Open POS navigation").filter(visible=True)
    menu.click();drawer=page.get_by_role('navigation',name='POS navigation');drawer.wait_for();db=drawer.bounding_box();assert all(abs(db[k]-v)<=1 for k,v in {'x':0,'y':0,'width':238,'height':h}.items()),db

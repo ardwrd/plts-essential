@@ -200,10 +200,12 @@ try {
    await admin.locator('.pos-shift-alert [data-action="pos-open"]').click();
    await admin.locator('#dialog button[type="submit"]').click();
    await admin.locator('[data-action="pick:flow"]').click();
-   await admin.locator('#dialog select[name="vid"]').selectOption(v.id);
+   await admin.locator('#dialog input[name=color][value="'+v.color+'"]').check();
+   await admin.locator('#dialog input[name=size][value="'+v.size+'"]').check();
    await admin.locator('#dialog button[type="submit"]').click();
    await admin.locator('[data-action="checkout"]').click();
-   await admin.locator('#dialog [data-action="pos-pay:Cash"]').click();
+   await admin.locator('#dialog input[name=method][value=Cash]').check();
+   await admin.locator('#dialog button[type=submit]').click();
    await admin.locator('#dialog button[type="submit"]').click();
    const after=await admin.evaluate(()=>JSON.parse(localStorage.getItem("plts.admin.demo.v3")));
    const newOffline=after.orders.find(o=>o.channel==="Offline"&&!previousIds.has(o.id));
