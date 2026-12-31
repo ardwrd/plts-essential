@@ -4,7 +4,9 @@ on:
     paths:
       - 'public/admin/index.html'
       - 'public/admin/admin-detail.*'
+      - 'public/admin/workspace-existing.js'
       - 'scripts/audit-admin-workspace.py'
+      - 'scripts/audit-admin-operational-workspace.py'
       - '.github/workflows/admin-workspace-check.yml'
   workflow_dispatch:
 permissions:
@@ -20,3 +22,4 @@ jobs:
       - run: python3 -m pip install playwright
       - run: python3 -m playwright install --with-deps chromium
       - run: python3 scripts/audit-admin-workspace.py
+      - run: python3 scripts/audit-admin-operational-workspace.py
