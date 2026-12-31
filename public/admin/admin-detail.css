@@ -1,0 +1,88 @@
+/* R28 Workspace detail pages; approved desktop 730 + 16 + 396, mobile 364. */
+.content:has(.admin-detail){padding-top:26px}
+.admin-detail{display:block;margin:0;min-width:0}
+.detail-head{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px;margin-bottom:26px}
+.detail-head h1{font-size:25px;line-height:1.28;letter-spacing:-.035em;font-weight:800}
+.detail-head p{margin-top:7px;font-size:12px;color:var(--muted);line-height:18px}
+.detail-back{width:116px}
+.detail-grid{display:grid;grid-template-columns:minmax(0,730fr) minmax(0,396fr);gap:16px;align-items:start}
+.detail-col{min-width:0;display:grid;gap:16px}
+.detail-card{background:#fff;border:1px solid var(--border);border-radius:4px;padding:18px 17px 20px;min-width:0}
+.detail-card h2{font-size:15px;line-height:20px;margin:0 0 20px;font-weight:700;letter-spacing:-.02em}
+.detail-kv{min-height:29px;display:flex;align-items:center;gap:12px;justify-content:space-between;border-bottom:1px solid #eeecea;font-size:12px;padding:5px 0;color:#67635f}
+.detail-kv strong{font-weight:600;color:var(--ink);text-align:right;overflow-wrap:anywhere}
+.detail-total{margin-top:14px;padding-top:12px;font-size:15px;font-weight:700;border-top:1px solid var(--border);border-bottom:0}
+.detail-field{display:block;font-size:12px;font-weight:600;margin:0 0 18px;line-height:16px}
+.detail-field input,.detail-field select,.detail-field textarea{display:block;width:100%;border:1px solid var(--border);border-radius:4px;background:white;font:inherit;font-weight:500;padding:9px 11px;color:var(--ink);height:38px;margin-top:8px;min-width:0}
+.detail-field textarea{height:64px;resize:vertical}
+.detail-field:last-child{margin-bottom:0}
+.detail-radios{display:grid;gap:8px;margin:0 0 18px;padding:0;border:0;min-width:0}
+.detail-radios label{display:flex;align-items:center;gap:12px;height:40px;border:1px solid var(--border);padding:0 11px;border-radius:4px;font-size:12px}
+.detail-radios label:has(input:checked){background:var(--tint)}
+.detail-radios input,.detail-check input{accent-color:var(--ink);width:16px;height:16px;margin:0;flex:none}
+.detail-check{display:flex;align-items:center;gap:9px;min-height:30px;margin:8px 0;font-size:12px;line-height:18px}
+.detail-copy{color:#686560;font-size:12px;line-height:17px;margin:16px 0}
+.detail-callout{display:flex;align-items:flex-start;gap:12px;background:#f5f2ef;color:#605b55;border-radius:4px;padding:12px;margin:12px 0;font-size:12px;line-height:17px}
+.detail-callout .ico{width:17px;height:17px}
+.detail-item{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:10px;border-bottom:1px solid #eeecea;min-height:58px;font-size:12px}
+.detail-item .photo{width:42px;height:46px;border-radius:4px}
+.detail-item small{display:block;margin-top:4px;color:#787471}
+.detail-item strong{font-size:12px;white-space:nowrap}
+.detail-actions{display:grid;gap:11px;margin-top:16px}
+.detail-actions .btn{width:100%;font-size:12px}
+.detail-actions .detail-danger{background:#ac6660;border-color:#ac6660;color:white}
+.detail-actions .btn:disabled{background:#eceae7;border-color:#dedbd7;color:#787471;opacity:1}
+.detail-preview{font-size:11px;line-height:17px;color:var(--muted);margin:16px 0 0}
+.detail-entry{margin-left:10px}
+.detail-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[data-detail="95"] .detail-card{min-height:278px}
+[data-detail="95"] .detail-col:first-child .detail-card{min-height:403px}
+[data-detail="98"] .detail-col:first-child .detail-card:first-child{min-height:324px}
+[data-detail="98"] .detail-col:first-child .detail-card:nth-child(2){min-height:275px}
+[data-detail="98"] .detail-col:last-child .detail-card{min-height:328px}
+[data-detail="100"] .detail-col:first-child .detail-card:first-child{min-height:266px}
+[data-detail="100"] .detail-col:first-child .detail-card:nth-child(2){min-height:227px}
+[data-detail="100"] .detail-col:last-child .detail-card{min-height:390px}
+[data-detail="101"] .detail-col:first-child .detail-card:first-child{min-height:183px}
+[data-detail="101"] .detail-col:first-child .detail-card:nth-child(2){min-height:297px}
+[data-detail="101"] .detail-col:last-child .detail-card{min-height:457px}
+[data-detail="104"] .detail-col:first-child .detail-card:first-child{min-height:241px}
+[data-detail="104"] .detail-col:first-child .detail-card:nth-child(2){min-height:299px}
+[data-detail="104"] .detail-col:last-child .detail-card{min-height:472px}
+@media(max-width:1100px){.detail-grid{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}}
+@media(max-width:900px){.detail-grid{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .content:has(.admin-detail){padding:19px 13px 26px}
+ .detail-head{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-bottom:16px;min-height:118px}
+ .detail-head h1{font-size:25px;line-height:32px}
+ .detail-head p{margin-top:4px;min-height:18px}
+ .detail-back{width:96px;margin-top:auto}
+ .detail-col,.detail-grid{gap:14px}
+ .detail-item{grid-template-columns:42px minmax(0,1fr) auto}
+ [data-detail="100"] .detail-col:first-child .detail-card:nth-child(2){min-height:244px}
+ [data-detail="101"] .detail-col:last-child .detail-card{min-height:474px}
+}
+/* Match master typography, heading rules and field rhythm. */
+.detail-head{align-items:flex-start}
+.detail-head h1{font-size:32px;line-height:36px}
+.detail-head p{margin-top:3px}
+.detail-back{margin-top:7px}
+.detail-card{padding-top:14px;padding-bottom:20px}
+.detail-card h2{font-size:16px;line-height:22px;padding-bottom:8px;border-bottom:1px solid #dedbd7;margin-bottom:15px}
+.detail-kv{border-bottom:0}
+.detail-radios{margin-bottom:10px}
+.detail-radios label:has(input:checked){font-weight:700}
+.detail-field input,.detail-field select,.detail-field textarea{margin-top:4px}
+.detail-field{margin-bottom:14px}
+.detail-total{margin-top:10px;padding-top:12px}
+.detail-copy{margin:10px 0 12px}
+.detail-actions{margin-top:12px}
+[data-detail="98"] .detail-callout{color:#ac6660;font-weight:700;border:1px solid var(--border)}
+[data-detail="95"] .detail-col:last-child .detail-card .detail-actions{margin-top:20px}
+@media(max-width:760px){
+ .main:has(.admin-detail) .crumb>span,.main:has(.admin-detail) .topright{display:none}
+ .main:has(.admin-detail) .crumb{gap:10px}
+ .detail-head h1{font-size:25px;line-height:32px}
+ .detail-head p{margin-top:4px}
+ .detail-back{margin-top:auto}
+}

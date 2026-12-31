@@ -1,0 +1,22 @@
+name: Integrated Workspace detail audit
+on:
+  pull_request:
+    paths:
+      - 'public/admin/index.html'
+      - 'public/admin/admin-detail.*'
+      - 'scripts/audit-admin-workspace.py'
+      - '.github/workflows/admin-workspace-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  workspace:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install playwright
+      - run: python3 -m playwright install --with-deps chromium
+      - run: python3 scripts/audit-admin-workspace.py
