@@ -527,6 +527,7 @@ try {
        assert(await auth.getByRole("button",{name:"Sign In",exact:true}).isVisible());
        assert.equal(await auth.getByRole("button",{name:"My Account",exact:true}).count(),0);
        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Header overflow at "+width);
+       if(width===1440)await page.locator(".pls-header").screenshot({path:output+"/account-header-guest.png"});
        if(desktop){
          const nav=await page.locator(".pls-nav").boundingBox(),tools=await page.locator(".pls-header-tools").boundingBox();
          assert(nav&&tools&&nav.x+nav.width<=tools.x+1,"Navigation overlaps actions at "+width);
@@ -542,12 +543,28 @@ try {
        await auth.getByRole("button",{name:"My Account",exact:true}).waitFor();
        assert.equal(await auth.getByRole("button",{name:"Sign Up",exact:true}).count(),0);
        assert.equal(await auth.getByRole("button",{name:"Sign In",exact:true}).count(),0);
-       await auth.getByRole("button",{name:"My Account",exact:true}).click();
+       if(desktop){
+         const trigger=auth.getByRole("button",{name:"My Account",exact:true});
+         await trigger.click();const menu=page.locator("#pls-account-dropdown");
+         await menu.waitFor();
+         assert.equal(await trigger.getAttribute("aria-expanded"),"true");
+         for(const label of ["Account Overview","My Profile","My Orders","Address Book","Sign Out"])assert(await menu.getByRole("button",{name:label,exact:true}).isVisible());
+         const r=await menu.boundingBox();assert(r&&r.x>=0&&r.x+r.width<=width+1,"Account menu overflow");
+         if(width===1440)await page.screenshot({path:output+"/account-header-dropdown.png"});
+         await page.keyboard.press("Escape");await menu.waitFor({state:"detached"});
+         await trigger.click();await menu.getByRole("button",{name:"My Profile",exact:true}).click();
+         await page.waitForURL("**/#edit-profile");
+         await trigger.click();await menu.getByRole("button",{name:"My Orders",exact:true}).click();
+         await page.waitForURL("**/#order-history");
+         await trigger.click();await menu.getByRole("button",{name:"Address Book",exact:true}).click();
+         await page.waitForURL("**/#address-book");
+         await trigger.click();await menu.getByRole("button",{name:"Account Overview",exact:true}).click();
+         await page.waitForURL("**/#my-account");
+       }else await auth.getByRole("button",{name:"My Account",exact:true}).click();
        await page.reload({waitUntil:"domcontentloaded"});await open();
        await auth.getByRole("button",{name:"My Account",exact:true}).waitFor();
-       if(!desktop)await page.getByRole("button",{name:"Close menu",exact:true}).click();
-       if(width<768)await page.getByLabel("My account navigation").selectOption("login");
-       else await page.locator(".r07-nav").getByRole("button",{name:"Sign Out",exact:true}).click();
+       if(desktop){await auth.getByRole("button",{name:"My Account",exact:true}).click();await page.locator("#pls-account-dropdown").getByRole("button",{name:"Sign Out",exact:true}).click();}
+       else{await page.getByRole("button",{name:"Close menu",exact:true}).click();if(width<768)await page.getByLabel("My account navigation").selectOption("login");else await page.locator(".r07-nav").getByRole("button",{name:"Sign Out",exact:true}).click();}
        await page.waitForURL("**/#login");await open();
        await auth.getByRole("button",{name:"Sign Up",exact:true}).waitFor();
        assert.equal(await auth.getByRole("button",{name:"My Account",exact:true}).count(),0);
