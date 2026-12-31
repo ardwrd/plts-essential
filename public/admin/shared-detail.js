@@ -19,7 +19,7 @@ function sharedUnsaved(){
  const existing=document.getElementById('shared-unsaved');if(existing?.open)return;
  const dialog=existing||document.createElement('dialog');dialog.id='shared-unsaved';dialog.className='shared-unsaved';
  const title=document.querySelector('.shared-editor [name=title]')?.value||'Page editor';
- dialog.innerHTML='<div class="shared-dialog-inner"><header><h2>'+I('alert')+' Unsaved changes</h2><button type="button" aria-label="Close" data-shared-action="keep">×</button></header><p>You have unsaved changes to this page.</p><p>Leaving now will discard your latest edits.</p><div class="shared-dialog-context">Page editor / '+esc(title)+'</div><div class="shared-dialog-actions"><button type="button" class="btn" data-shared-action="discard">Discard changes</button><button type="button" class="btn primary" data-shared-action="keep">Keep editing</button></div></div>';
+ dialog.innerHTML='<div class="shared-dialog-inner"><header><h2>'+I('alert')+' Unsaved changes</h2><button type="button" aria-label="Close" data-shared-action="keep">'+I('close')+'</button></header><p>You have unsaved changes to this page.</p><p>Leaving now will discard your latest edits.</p><div class="shared-dialog-context">Page editor / '+esc(title)+'</div><div class="shared-dialog-actions"><button type="button" class="btn" data-shared-action="discard">Discard changes</button><button type="button" class="btn primary" data-shared-action="keep">Keep editing</button></div></div>';
  if(!existing)document.body.append(dialog);dialog.showModal();
 }
 document.addEventListener('click',e=>{

@@ -324,6 +324,7 @@ try {
            headers:document.querySelectorAll(".pls-header").length,footers:document.querySelectorAll(".pls-footer").length,
            demo:document.querySelectorAll(".pls-demo-button,.pls-demo-panel").length,
            bodyFont:getComputedStyle(document.querySelector(".pls-store")).fontFamily,
+           bodyFontLoaded:[...document.fonts].some(f=>f.family.includes('Plus Jakarta Sans')&&f.status==='loaded'),
            headingHeight:parseFloat(getComputedStyle(document.querySelector(".pls-discovery h1 img,.r07 h1 img,.plts-r08 h1 img")).height),
            headingAlt:document.querySelector(".pls-discovery h1 img,.r07 h1 img,.plts-r08 h1 img")?.getAttribute("alt")
          }));
@@ -334,7 +335,7 @@ try {
      }finally{await c.close()}
    }
    await fs.writeFile(output+"/r08-responsive-audit.json",JSON.stringify(findings,null,2));
-   const failures=findings.filter(f=>f.width>f.viewport+2||f.headers!==1||f.footers!==1||f.demo!==0||f.outlineCount<1||Math.abs(f.headingHeight-(f.device==="mobile"?25:38))>1||!f.bodyFont.includes("Plus Jakarta Sans"));
+   const failures=findings.filter(f=>f.width>f.viewport+2||f.headers!==1||f.footers!==1||f.demo!==0||f.outlineCount<1||Math.abs(f.headingHeight-(f.device==="mobile"?25:38))>1||!f.bodyFont.includes("Plus Jakarta Sans")||!f.bodyFontLoaded);
    assert.equal(failures.length,0,JSON.stringify(failures));
    return findings.length+" desktop/tablet/mobile screen screenshots; heading sizes, body typography, overflow/header/footer checked";
  });
