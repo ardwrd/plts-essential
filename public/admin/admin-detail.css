@@ -300,3 +300,17 @@
 .pos-empty-cart>svg{width:24px;height:24px}
 .pos-barcode-zone .ico,.pos-qris-symbol .ico{width:44px;height:44px}
 [data-detail="139"] .shared-icon .ico{width:32px;height:32px}
+/* Original Admin menus share a stable mobile search/filter row. The legacy
+   230px search minimum forced only some modules onto a second, mostly empty row. */
+@media(max-width:760px){
+ .toolbar:has(>.search:first-child+.select:last-child){display:grid;grid-template-columns:minmax(0,1fr) minmax(94px,34%);gap:9px;align-items:center}
+ .toolbar:has(>.search:first-child+.select:last-child)>.search{min-width:0;width:100%}
+ .toolbar:has(>.search:first-child+.select:last-child)>.search input{min-width:0;width:100%}
+ .toolbar:has(>.search:first-child+.select:last-child)>.select{min-width:0;width:100%;max-width:100%}
+}
+/* Fine optical sizing after mobile review: chevrons are supporting marks, not
+   visual competitors to the 11–12px table label. Keep their button hit area. */
+.tablewrap .link .ico{width:10px;height:10px}
+.panelhead .link .ico,.kicker .link .ico{width:10px;height:10px}
+.queue-row>button .ico{width:12px;height:12px}
+.tablewrap .link[data-action^="order:"]{min-width:28px;min-height:24px;justify-content:center}
