@@ -14,7 +14,10 @@ on:
       - 'scripts/audit-admin-operational-cms.py'
       - 'scripts/audit-admin-shared.py'
       - 'scripts/audit-pos-integrated.py'
+      - 'scripts/audit-pos-availability.py'
       - 'scripts/audit-admin-account.py'
+      - 'scripts/audit-admin-fa.py'
+      - 'scripts/audit-admin-menus.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -48,6 +51,9 @@ jobs:
           python3 scripts/audit-admin-operational-cms.py
           python3 scripts/audit-admin-shared.py
           python3 scripts/audit-admin-account.py
+          python3 scripts/audit-admin-menus.py
+          python3 scripts/audit-admin-fa.py
+          python3 scripts/audit-pos-availability.py
           python3 -m http.server 4179 --directory out >/tmp/pos-http.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT

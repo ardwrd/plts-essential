@@ -10,7 +10,7 @@
 .admin-next .queue-row>button .admin-icon--inline{width:12px;height:12px}
 .admin-next .mobile-menu-close .admin-icon--control{width:18px;height:18px}
 .admin-next .menu-toggle .admin-icon--control{width:17px;height:17px}
-.admin-next .metric .admin-icon--display{width:17px;height:17px}
+.admin-next .metric .admin-icon--display{width:15px;height:15px}
 .admin-next .qicon .admin-icon--display{width:18px;height:18px}
 .admin-next .migration-note{padding:12px 16px;background:#fff7e6;border:1px solid #d6c4a4;margin-bottom:16px}
 
@@ -25,3 +25,11 @@ html:has(.admin-next){scroll-behavior:auto}
 .admin-next .account-trigger:hover,.admin-next .account-trigger[aria-current="page"]{background:#f5f2ef}
 .admin-next .account-settings-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
 @media(max-width:760px){.admin-next .account-settings-grid{grid-template-columns:minmax(0,1fr)}}
+
+.admin-next .pos-history-arrow .ico{width:10px;height:10px}
+
+.admin-next .tablewrap .link[data-action^="order:"]{min-width:28px;min-height:24px;justify-content:center}
+@media(max-width:760px){
+ .admin-next .toolbar:has(>.search:first-child+.select:last-child){display:grid;grid-template-columns:minmax(0,1fr) minmax(94px,34%);gap:9px;align-items:center}
+ .admin-next .toolbar:has(>.search:first-child+.select:last-child)>.search,.admin-next .toolbar:has(>.search:first-child+.select:last-child)>.search input,.admin-next .toolbar:has(>.search:first-child+.select:last-child)>.select{min-width:0;width:100%}
+}
