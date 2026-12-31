@@ -840,3 +840,22 @@
   .pls-mobile-menu button{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;border-bottom:1px solid #eee;background:none;padding:15px 4px;text-align:left;font-size:13px;font-weight:650}
   .pls-mobile-auth .pls-button{justify-content:center;align-items:center;padding:0 12px;height:44px;min-height:44px;border:1px solid #1f1f1f;text-align:center}
 }
+
+/* Desktop account disclosure uses the same visual vocabulary as collection menus. */
+.pls-account-disclosure{position:relative;display:flex;align-items:center}
+.pls-header-myaccount[aria-expanded=true]{color:#8c7965}
+.pls-account-dropdown{position:absolute;right:0;top:calc(100% + 12px);width:244px;padding:7px;background:#fff;border:1px solid #e9e6e3;box-shadow:0 12px 26px #00000014;z-index:45;animation:pls-account-dropdown-in 180ms var(--pls-panel) both}
+@keyframes pls-account-dropdown-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.pls-account-dropdown-heading{display:flex;gap:10px;align-items:center;padding:12px 10px 14px;border-bottom:1px solid #e9e6e3;margin-bottom:5px;min-width:0}
+.pls-account-avatar{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;background:#f4f1ed;color:#6d6051;border-radius:50%;font-size:14px}
+.pls-account-dropdown-heading>div{min-width:0}
+.pls-account-dropdown-heading small,.pls-account-dropdown-heading strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pls-account-dropdown-heading small{font-size:9px;font-weight:650;letter-spacing:.075em;color:#777;margin-bottom:3px}
+.pls-account-dropdown-heading strong{font-size:13px;font-weight:700}
+.pls-account-dropdown button{display:flex;align-items:center;gap:11px;text-align:left;width:100%;border:0;padding:11px 10px;min-height:39px;background:#fff;color:var(--pls-ink);font-size:12px;font-weight:550}
+.pls-account-dropdown button:hover,.pls-account-dropdown button:focus-visible,.pls-account-dropdown button[aria-current=page]{background:#f5f3f1}
+.pls-account-dropdown button i:first-child{width:16px;font-size:13px;text-align:center;color:#6d6051;flex-shrink:0}
+.pls-account-dropdown button span{flex:1}
+.pls-account-dropdown button i:last-child:not(:first-child){font-size:10px;color:#777}
+.pls-account-dropdown .pls-account-signout{border-top:1px solid #e9e6e3;margin-top:5px;padding-top:12px}
+@media(prefers-reduced-motion:reduce){.pls-account-dropdown{animation:none}}
