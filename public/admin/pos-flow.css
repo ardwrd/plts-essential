@@ -374,3 +374,36 @@
 .pos-history-row{display:grid;gap:5px 10px;grid-template-columns:1fr 1fr;min-height:97px;padding:12px;grid-template-areas:"id amount" "date status" "customer method"}
 .pos-history-row>strong{grid-area:id}.pos-history-date{grid-area:date;color:#777;font-size:11px}.pos-history-customer{grid-area:customer;color:#777;font-size:11px}.pos-history-method{grid-area:method;text-align:right;color:#777;font-size:11px}.pos-history-amount{grid-area:amount}.pos-history-status{grid-area:status;justify-self:end}.pos-history-arrow{display:none}
 }
+
+/* R28 POS hold/void/refund/exchange/shift dialogs; measured source frames. */
+#dialog:has(.pos-modal[data-pos-dialog="Hold transaction"]){height:362px;max-height:calc(100dvh - 36px)}
+#dialog:has(.pos-modal[data-pos-dialog="Void transaction"]){height:350px;max-height:calc(100dvh - 36px)}
+#dialog:has(.pos-modal[data-pos-dialog="Refund"]){height:591px;max-height:calc(100dvh - 36px)}
+#dialog:has(.pos-modal[data-pos-dialog="Exchange"]){height:600px;max-height:calc(100dvh - 36px)}
+#dialog:has(.pos-modal[data-pos-dialog="Open shift"]){height:377px;max-height:calc(100dvh - 36px)}
+#dialog:has(.pos-modal[data-pos-dialog="Close shift"]){height:487px;max-height:calc(100dvh - 36px)}
+#dialog:has(.pos-modal[data-pos-dialog="Cash in"],.pos-modal[data-pos-dialog="Cash out"]){height:406px;max-height:calc(100dvh - 36px)}
+.pos-bounded-dialog:is([data-pos-dialog="Hold transaction"],[data-pos-dialog="Void transaction"],[data-pos-dialog="Refund"],[data-pos-dialog="Exchange"],[data-pos-dialog="Open shift"],[data-pos-dialog="Close shift"],[data-pos-dialog="Cash in"],[data-pos-dialog="Cash out"]){height:100%;display:flex;flex-direction:column;box-sizing:border-box}
+.pos-context-summary{display:flex;justify-content:space-between;align-items:center;background:#f6f4f2;border:1px solid #dedbd7;border-radius:4px;padding:10px 12px;gap:8px;margin:5px 0 12px}
+.pos-context-summary small{display:block;color:#777;font-size:11px}
+.pos-context-summary strong{font-size:20px;display:block;margin-top:3px}
+.pos-return-options{display:grid;gap:6px;max-height:148px;overflow:auto;margin:8px 0}
+.pos-return-choice{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #dedbd7;border-radius:4px;cursor:pointer;font-size:11px}
+.pos-return-choice:has(input:checked){border-color:#625d56;background:#f6f4f1}
+.pos-return-choice input{accent-color:#202020;flex:none}
+.pos-return-choice>div:nth-of-type(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.pos-return-choice strong,.pos-return-choice small{display:block}.pos-return-choice small{font-size:10px;color:#777;margin-top:4px}
+.pos-return-choice b{white-space:nowrap}
+#pos-exchange-item .pos-line-detail{margin:6px 0}
+.pos-empty-total{border-top:1px solid #dedbd7;padding:8px 0 4px;font-weight:700}
+.pos-empty-total .detailrow{font-size:14px;font-weight:700}
+.pos-empty-discounts{display:none!important}
+.pos-empty-cart{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:180px;gap:5px;text-align:center}
+.pos-empty-cart>svg,.pos-grid-empty>svg{width:28px;height:28px;color:#8c8680;margin-bottom:5px}
+.pos-empty-cart p,.pos-grid-empty p{margin:0;color:#777;font-size:12px}
+.pos-workspace[data-pos-empty="true"] .posgrid{display:flex;align-items:center;justify-content:center}
+.pos-workspace[data-pos-empty="true"] .pos-grid-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;min-width:0}
+@media(max-width:760px){
+ .pos-workspace[data-pos-empty="true"] .pos-catalog{height:calc(100dvh - 168px)}
+ .pos-workspace[data-pos-empty="true"] .pos-catalog .panelhead,.pos-workspace[data-pos-empty="true"] .pos-product-toolbar,.pos-workspace[data-pos-empty="true"] .pos-category-tabs,.pos-workspace[data-pos-empty="true"] .posgrid{padding-inline:11px}
+}
