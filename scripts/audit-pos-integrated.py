@@ -18,7 +18,12 @@ async def main():
     await target.click()
    async def submit():await page.locator('#dialog button[type=submit]').click()
    async def field(name,value):await page.locator('#dialog [name="'+name+'"]').fill(str(value))
-   async def select(name,value):await page.locator('#dialog select[name="'+name+'"]').select_option(value)
+   async def select(name,value):
+    if name=='vid':
+     v=next(v for v in (await state())['variants'] if v['id']==value)
+     await page.locator('#dialog input[name=color][value="'+v['color']+'"]').check()
+     await page.locator('#dialog input[name=size][value="'+v['size']+'"]').check()
+    else:await page.locator('#dialog select[name="'+name+'"]').select_option(value)
    async def open_shift():await click('pos-open','.pos-shift-alert');await field('opening',500000);await submit()
    async def mobile_cart():
     if width==390 and await page.locator('[data-action="pos-mobile:cart"]').is_visible():await click('pos-mobile:cart')
@@ -50,7 +55,7 @@ async def main():
    await page.reload();await page.locator('#pos-native-header').wait_for();await click('pos-view:sale');await add('woody','woody-0-0');await click('pos-view:held');await click('pos-resume:'+h['id']);await geom('#dialog',((width-(358 if width==390 else 490))/2,(height-413)/2,358 if width==390 else 490,413),2);assert len((await state())['posState']['holds'])==1;assert len((await state())['cart'])==1;await page.locator('#dialog [data-action=close]').first.click();assert len((await state())['posState']['holds'])==1;await click('pos-resume:'+h['id']);assert 'Hold & resume' in await page.locator('#dialog').inner_text();await submit();retained=(await state())['posState']['holds'];assert len(retained)==1 and retained[0]['cart'][0]['vid']=='woody-0-0';await click('pos-view:held');await click('pos-held-void:'+retained[0]['id']);await submit();await click('pos-view:sale');await mobile_cart()
    assert (await state())['posState']['customer']=='Fictional POS Customer';assert len((await state())['cart'])==1
    # Split payment, reject mismatched allocation; only confirmed payment decrements inventory.
-   await click('checkout');await click('pos-pay:Split','#dialog')
+   await click('checkout');await geom('#dialog',((width-(358 if width==390 else 490))/2,(height-452)/2,358 if width==390 else 490,452),2);await page.locator('#dialog input[name=method][value=Split]').check();await submit()
    await field('cash',500000);await field('qris',500000);await submit()
    assert 'equal the total' in await page.locator('#pos-error').inner_text()
    await field('qris',851800);await submit()
@@ -73,10 +78,10 @@ async def main():
    st=await state();assert stock(st,'flow-0-0')==2 and stock(st,'flow-0-1')==stock(before,'flow-0-1')-1
    await page.locator('#dialog .pos-dialog-heading [data-action=close]').click();await click('pos-view:sale')
    # Cash and QRIS, void without stock mutation.
-   await add('woody','woody-0-0');await click('checkout');await click('pos-pay:Cash','#dialog');await geom('#dialog',((width-(358 if width==390 else 490))/2,(height-435)/2,358 if width==390 else 490,435),2);assert await page.locator('#dialog .pos-modal').evaluate('(e)=>e.scrollHeight<=e.clientHeight+1');await field('cash',400000)
+   await add('woody','woody-0-0');await click('checkout');await page.locator('#dialog input[name=method][value=Cash]').check();await submit();await geom('#dialog',((width-(358 if width==390 else 490))/2,(height-435)/2,358 if width==390 else 490,435),2);assert await page.locator('#dialog .pos-modal').evaluate('(e)=>e.scrollHeight<=e.clientHeight+1');await field('cash',400000)
    assert '50.000' in await page.locator('#pos-change').inner_text();await submit()
    st=await state();assert st['orders'][0]['posChange']==50000
-   await click('pos-fresh','#dialog');await add('woody','woody-0-0');await click('checkout');await click('pos-pay:QRIS','#dialog');await page.locator('#dialog input[name=verified]').check();await submit()
+   await click('pos-fresh','#dialog');await add('woody','woody-0-0');await click('checkout');await page.locator('#dialog input[name=method][value=QRIS]').check();await submit();await page.locator('#dialog input[name=verified]').check();await submit()
    assert (await state())['orders'][0]['method']=='QRIS';await click('pos-fresh','#dialog')
    await add('woody','woody-0-0');before_void=await state();await click('pos-void');await submit()
    assert stock(await state(),'woody-0-0')==stock(before_void,'woody-0-0') and not (await state())['cart']

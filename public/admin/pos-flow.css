@@ -218,3 +218,48 @@
 .pos-modal[data-pos-dialog="Reconciliation"]>.formrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0}
 .pos-modal[data-pos-dialog="Reconciliation"]>.formrow input{width:45%;height:33px}
 .pos-held-search{width:100%}
+
+/* Approved 64/65 variant selector: native color/size radio controls and real stock state. */
+#dialog:has(.pos-modal[data-pos-dialog="Select variant"]){height:468px;max-height:calc(100dvh - 36px)}
+.pos-modal[data-pos-dialog="Select variant"]{height:100%;display:flex;flex-direction:column;box-sizing:border-box;gap:0}
+.pos-modal[data-pos-dialog="Select variant"]>*{flex-shrink:0}
+.pos-variant-product{display:flex;gap:12px;align-items:center;margin:12px 0 14px}
+.pos-variant-photo{width:56px;height:66px;background:#f0eeeb;display:grid;place-items:center;color:#99938b;border:1px solid #e6e3df}
+.pos-variant-photo .ico{width:20px;height:20px}
+.pos-variant-product h3{font-size:16px;margin:0 0 3px}
+.pos-variant-product small,.pos-variant-product strong{display:block;line-height:1.5;font-size:11px}.pos-variant-product strong{font-size:12px}
+.pos-variant-options{border:0;padding:0;margin:0 0 12px;min-width:0}
+.pos-variant-options legend{font-size:11px;font-weight:700;margin-bottom:7px}
+.pos-variant-options>div{display:flex;gap:7px}
+.pos-variant-choice{flex:1;min-width:0;position:relative;cursor:pointer}
+.pos-variant-choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pos-variant-choice span{display:flex;align-items:center;justify-content:center;border:1px solid #dedbd7;border-radius:5px;min-height:39px;padding:5px 2px;font-size:11px;font-weight:700;text-align:center;overflow-wrap:anywhere}
+.pos-variant-choice:has(input:checked) span{background:#202020;color:white;border-color:#202020}
+.pos-variant-options:first-of-type .pos-variant-choice:has(input:checked) span{background:#f4f1ee;color:#202020}
+.pos-variant-choice:has(input:focus-visible) span{outline:2px solid #87715d;outline-offset:2px}
+#pos-variant-availability{font-size:11px;margin:0 0 10px;color:#54514f;min-height:15px}
+#pos-variant-availability span{color:#62836d;margin-right:4px}
+#pos-variant-availability.unavailable{background:#fff5f2;border:1px solid #e4c4bb;padding:9px;color:#a95d51;border-radius:4px}
+#pos-variant-availability small{display:block;font-size:10px;margin-top:2px}
+.pos-variant-quantity{display:flex;align-items:center;justify-content:space-between;font-size:11px}
+.pos-variant-quantity>div{display:flex;align-items:center;gap:3px}
+.pos-variant-quantity button{width:32px;height:32px;background:#fff;border:1px solid #ddd9d6;border-radius:4px;font-size:19px}
+.pos-variant-quantity input{width:34px;border:0;text-align:center;font-weight:700;appearance:textfield}
+.pos-variant-quantity input::-webkit-inner-spin-button,.pos-variant-quantity input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.pos-modal[data-pos-dialog="Select variant"] .modalfoot{margin-top:auto;padding-top:8px}
+.pos-modal[data-pos-dialog="Select variant"] .modalfoot button[data-action="close"]{display:none}
+.pos-modal[data-pos-dialog="Select variant"] .modalfoot button[type=submit]{width:100%;min-height:39px}
+.pos-variant-quantity[hidden]{display:none}
+#dialog:has(.pos-modal[data-pos-dialog="Payment method"]){height:452px;max-height:calc(100dvh - 36px)}
+.pos-modal[data-pos-dialog="Payment method"]{height:100%;display:flex;flex-direction:column;box-sizing:border-box}
+.pos-modal[data-pos-dialog="Payment method"]>*{flex-shrink:0}
+.pos-payment-choice-list{display:grid;gap:8px;margin:8px 0}
+.pos-payment-choice{display:flex;align-items:center;gap:12px;position:relative;border:1px solid #dedbd7;border-radius:4px;padding:9px 10px;min-height:58px;cursor:pointer}
+.pos-payment-choice:has(input:checked){border-color:#202020;background:#f7f5f2}
+.pos-payment-choice input{accent-color:#202020;order:3;margin-left:auto}
+.pos-payment-choice strong,.pos-payment-choice small{display:block;font-size:12px}
+.pos-payment-choice small{font-size:11px;color:#777;margin-top:4px}
+.pos-payment-icon{width:34px;min-width:34px;height:34px;display:grid;place-items:center;background:#f0ede9;border-radius:4px;color:#6a6057}
+.pos-payment-icon .ico{width:20px;height:20px}
+.pos-payment-demo-note{font-size:10px;color:#777;margin:6px 0}
+.pos-modal[data-pos-dialog="Payment method"] .modalfoot{margin-top:auto;padding-top:5px}
