@@ -7,6 +7,7 @@ on:
       - '.github/workflows/admin-next-migration-check.yml'
       - 'scripts/audit-admin-workspace.py'
       - 'scripts/audit-admin-operational-workspace.py'
+      - 'scripts/audit-admin-operational-catalog.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,6 +34,7 @@ jobs:
         run: |
           python3 scripts/audit-admin-workspace.py
           python3 scripts/audit-admin-operational-workspace.py
+          python3 scripts/audit-admin-operational-catalog.py
       - name: Upload workspace screenshots
         if: always()
         uses: actions/upload-artifact@v4

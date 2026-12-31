@@ -2,7 +2,7 @@ import fixture from './fixtures.json';
 import glyphs from './glyphs.json';
 
 export type IconName = keyof typeof glyphs;
-export type Product = {id:string;name:string;category:string;price:number;colors:string[];sizes:string[];brand?:string;description?:string;active?:boolean};
+export type Product = {id:string;name:string;category:string;price:number;colors:string[];sizes:string[];brand?:string;description?:string;active?:boolean;code?:string;visibility?:string;compareAt?:number|null;collection?:string;sizeGuide?:string};
 export type Variant = {id:string;pid:string;color:string;size:string;stock:number;sku?:string};
 export type SaleLine = {vid:string;qty:number;price?:number;itemDiscount?:{type:string;value:number}};
 export type Order = {id:string;customer:string;channel:string;lines:SaleLine[];payment:string;status:string;date:string;method?:string;shipping?:number;discount?:number;posRefundTotal?:number;tracking?:string;[key:string]:unknown};
