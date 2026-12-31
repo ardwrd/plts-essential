@@ -38,7 +38,7 @@ async def main():
       await page.locator('#frame').wait_for(state='visible',timeout=12000)
       artwork=page.locator('#artwork');await artwork.evaluate('(e)=>e.decode()')
       assert await artwork.evaluate('(e)=>e.naturalWidth')==bundles[s['bundle']][s['id']][d]['width']
-      assert await page.locator('#controls>*').count()==len(bundles[s['bundle']][s['id']][d]['controls'])
+      assert await page.locator('#controls button').count()==sum(c['kind']=='button' for c in bundles[s['bundle']][s['id']][d]['controls'])
       assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
      assert not errors,errors;passed+=1
     except Exception as e:fail.append((s['id'],d,str(e)[:400]))
@@ -50,8 +50,11 @@ async def main():
   await page.locator('#controls button[aria-label="Split payment"]').click();await page.locator('#controls button[aria-label="Continue"]').click()
   await page.wait_for_function("new URL(location.href).searchParams.get('state')==='76'")
   await page.locator('#controls button[aria-label="Verify QRIS"]').click();await page.wait_for_function("new URL(location.href).searchParams.get('state')==='75'")
-  await page.locator('#controls button[aria-label="Confirm payment"]').click();await page.wait_for_function("new URL(location.href).searchParams.get('state')==='77'")
+  await page.locator('[data-output="qrisDue"]').wait_for();assert await page.locator('[data-output="qrisDue"]').text_content()=='Rp 740.000'
+  await page.locator('#controls input[type=checkbox][aria-label^="I verified"]').check();await page.locator('#controls button[aria-label="Confirm payment"]').click();await page.wait_for_function("new URL(location.href).searchParams.get('state')==='77'")
+  await page.locator('[data-output="method"]').wait_for();assert await page.locator('[data-output="method"]').text_content()=='Cash + QRIS'
   await page.locator('#controls button[aria-label="View receipt"]').click();await page.wait_for_function("new URL(location.href).searchParams.get('state')==='78'")
+  await page.locator('[data-output="received"]').wait_for();assert await page.locator('[data-output="received"]').text_content()=='Rp 500.000'
   # verify simulated routes and auth do not mutate existing admin localStorage.
   assert await page.evaluate("localStorage.length===0")
   await page.goto(BASE+'?state=136&device=mobile');await page.locator('#frame').wait_for()
@@ -68,6 +71,56 @@ async def main():
   await page.goto(BASE+'?state=112&device=desktop');await page.locator('#frame').wait_for()
   await page.locator('#actions button',has_text='Confirm transfer').click();await page.wait_for_function("new URL(location.href).searchParams.get('state')==='113'")
   assert await page.evaluate("localStorage.length===0")
+  # Review regression: all 67 supplemental states behave in tablet Auto mode.
+  compact=0;tablet=0
+  for st in states:
+   if st['status']!='supplement':continue
+   for width in (768,1024):
+    await page.set_viewport_size({'width':width,'height':900})
+    await page.goto(BASE+'?state='+st['id']);await page.locator('#frame').wait_for()
+    expected='tablet' if width==1024 and 'tablet' in st['devices'] else 'mobile'
+    assert ' · '+expected+' · ' in await page.locator('#screen-status').text_content()
+    assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+    assert await page.locator('#artboard').evaluate("(el)=>el.getBoundingClientRect().width/Number(el.dataset.width)>=0.95")
+    if expected=='mobile':compact+=1
+    else:tablet+=1
+  print('PASS tablet auto layouts:',compact+tablet,'compact',compact,'tablet',tablet)
+  await page.set_viewport_size({'width':390,'height':844})
+  await page.goto(BASE+'?state=74&device=mobile');await page.locator('#frame').wait_for()
+  cash=page.locator('#controls input[aria-label="Cash received"]')
+  for bad in ['-1240000','abc1240000','1.24.000','1.240.000,99','']:
+   await cash.fill(bad);await page.locator('#controls button[aria-label="Confirm payment"]').click()
+   assert 'valid non-negative' in await page.locator('#notice').text_content()
+   assert 'state=74' in page.url
+  await page.locator('#controls button[aria-label="Exact"]').click()
+  assert await page.locator('[data-output="change"]').text_content()=='Rp 0'
+  await cash.fill('1.500.000')
+  assert await page.locator('[data-output="change"]').text_content()=='Rp 260.000'
+  await cash.fill('1.240.000,00')
+  assert await page.locator('[data-output="change"]').text_content()=='Rp 0'
+  await page.locator('#controls button[aria-label="Confirm payment"]').click()
+  await page.wait_for_function("new URL(location.href).searchParams.get('state')==='77'")
+  await page.locator('[data-output="paidChange"]').wait_for();assert await page.locator('[data-output="paidChange"]').text_content()=='Rp 0'
+  await page.go_back();await page.locator('#frame').wait_for()
+  assert 'state=74' in page.url and await cash.input_value()=='1.240.000,00'
+  await page.go_forward();await page.locator('#frame').wait_for();assert 'state=77' in page.url
+  await page.goto(BASE+'?state=106&device=mobile');await page.locator('#frame').wait_for()
+  color=page.locator('#controls select[aria-label="Color"]');await color.select_option('Ivory')
+  await page.locator('#controls select[aria-label="Size"]').select_option('M')
+  await page.locator('#device').select_option('desktop');await page.locator('#frame').wait_for()
+  assert await color.input_value()=='Ivory' and await page.locator('#controls select[aria-label="Size"]').input_value()=='M'
+  await page.goto(BASE+'?state=133&device=mobile');await page.locator('#frame').wait_for()
+  assert await page.locator('#controls input[type=checkbox]').count()==42
+  perm=page.locator('#controls input[aria-label="Orders · Edit"]');assert not await perm.is_checked();await perm.check();assert await perm.is_checked()
+  await page.locator('#controls select[aria-label="Access scope"]').select_option('All locations')
+  await page.locator('#device').select_option('desktop');await page.locator('#frame').wait_for();assert await perm.is_checked()
+  await page.goto(BASE+'?state=75&device=mobile');await page.locator('#frame').wait_for()
+  verify=page.locator('#controls input[type=checkbox][aria-label^="I verified"]');assert not await verify.is_checked()
+  await page.locator('#controls button[aria-label="Confirm payment"]').click();assert 'verification' in await page.locator('#notice').text_content()
+  await verify.check();await page.locator('#controls button[aria-label="Confirm payment"]').click()
+  await page.wait_for_function("new URL(location.href).searchParams.get('state')==='77'")
+  assert await page.evaluate("localStorage.length===0")
+  print('PASS strict cash parsing, inline change, QRIS confirmation, browser back/forward, native selects, permission checks and resize persistence')
   print('PASS interactive POS payment-to-receipt, password recovery preview, transfer preview; no demo localStorage writes')
   print('PASS surfaces:',passed,'FAIL:',len(fail),fail)
   await browser.close()
