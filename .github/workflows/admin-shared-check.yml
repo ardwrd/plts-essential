@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'public/admin/index.html'
+      - 'public/admin/account-settings.js'
+      - 'scripts/audit-admin-account.py'
       - 'public/admin/access.html'
       - 'public/admin/shared-detail.*'
       - 'public/admin/cms-operational.js'
@@ -31,3 +33,4 @@ jobs:
       - run: python3 scripts/audit-admin-operational-cms.py
       - run: python3 scripts/audit-admin-fa.py
       - run: python3 scripts/audit-admin-menus.py
+      - run: python3 scripts/audit-admin-account.py

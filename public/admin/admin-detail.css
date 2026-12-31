@@ -314,3 +314,11 @@
 .panelhead .link .ico,.kicker .link .ico{width:10px;height:10px}
 .queue-row>button .ico{width:12px;height:12px}
 .tablewrap .link[data-action^="order:"]{min-width:28px;min-height:24px;justify-content:center}
+/* Clickable account affordance matches the existing sidebar design system. */
+.account-trigger{background:none;border:0;border-top:1px solid var(--border);width:100%;text-align:left;cursor:pointer;color:inherit;position:relative;gap:10px}
+.account-trigger>div:nth-child(2){min-width:0;flex:1}
+.account-trigger>div:nth-child(2) strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-trigger>.ico{width:10px;height:10px;color:#767676}
+.account-trigger:hover,.account-trigger[aria-current="page"]{background:#f5f2ef}
+.account-settings-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:760px){.account-settings-grid{grid-template-columns:minmax(0,1fr)}}
