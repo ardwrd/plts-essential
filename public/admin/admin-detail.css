@@ -282,3 +282,7 @@
 .site-reorder .ico,.site-grip .ico{width:12px;height:12px}
 .topright .ico{width:11px;height:11px;margin-left:5px}
 .pos-history-head>.btn .ico{width:12px;height:12px}
+
+/* Keep original data-table navigation visible when columns extend beyond viewport. */
+.table-scroll-hint:not([hidden]){display:block;padding:8px 15px;margin:0;border-top:1px solid #ebe9e7;color:#6a6663;background:#f8f7f6;font-size:11px;line-height:1.4}
+.tablewrap[data-parent-table]:focus-visible{outline:2px solid #9c8976;outline-offset:-2px}
