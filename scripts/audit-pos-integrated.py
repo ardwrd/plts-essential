@@ -62,24 +62,24 @@ async def main():
    await page.reload();await page.locator('#pos-native-header').wait_for();await click('pos-view:sale');await add('woody','woody-0-0');await click('pos-view:held');await click('pos-resume:'+h['id']);await geom('#dialog',((width-(358 if width==390 else 490))/2,(height-413)/2,358 if width==390 else 490,413),2);assert len((await state())['posState']['holds'])==1;assert len((await state())['cart'])==1;await page.locator('#dialog [data-action=close]').first.click();assert len((await state())['posState']['holds'])==1;await click('pos-resume:'+h['id']);assert 'Hold & resume' in await page.locator('#dialog').inner_text();await submit();retained=(await state())['posState']['holds'];assert len(retained)==1 and retained[0]['cart'][0]['vid']=='woody-0-0';await click('pos-view:held');await click('pos-held-void:'+retained[0]['id']);await submit();await click('pos-view:sale');await mobile_cart()
    assert (await state())['posState']['customer']=='Fictional POS Customer';assert len((await state())['cart'])==1
    # Split payment, reject mismatched allocation; only confirmed payment decrements inventory.
-   await click('checkout');await geom('#dialog',((width-(358 if width==390 else 490))/2,(height-452)/2,358 if width==390 else 490,452),2);await page.locator('#dialog input[name=method][value=Split]').check();await submit()
+   await click('checkout');await geom('#dialog',((width-(358 if width==390 else 490))/2,(height-452)/2,358 if width==390 else 490,452),2);await page.locator('#dialog input[name=method][value=Split]').check();await submit();await dialog_geom(503,76)
    await field('cash',500000);await field('qris',500000);await submit()
    assert 'equal the total' in await page.locator('#pos-error').inner_text()
    await field('qris',851800);await submit()
-   assert 'Rp 851.800' in await page.locator('#dialog').inner_text()
+   assert 'Rp 851.800' in await page.locator('#dialog').inner_text();await dialog_geom(523,75)
    assert stock(await state(),'flow-0-0')==stock(before,'flow-0-0')
    await page.locator('#dialog input[name=verified]').check();await submit()
    st=await state();o=st['orders'][0];id=o['id'];assert o['method']=='Split payment' and o['discount']==428200 and o['posQrisAmount']==851800
    assert stock(st,'flow-0-0')==stock(before,'flow-0-0')-2
-   assert len(st['cart'])==0
+   assert len(st['cart'])==0;await dialog_geom(470,77)
    if width==390:await page.screenshot(path='/tmp/plts-pos-success-mobile.png',full_page=True)
-   await click('pos-receipt:'+id,'#dialog');assert 'Rp 1.351.800' in await page.locator('.pos-receipt').inner_text()
-   await click('pos-print:'+id,'#dialog');assert await page.locator('#dialog select[name=width]').count()==1
+   await click('pos-receipt:'+id,'#dialog');await dialog_geom(487,78);assert 'Rp 1.351.800' in await page.locator('.pos-receipt').inner_text()
+   await click('pos-print:'+id,'#dialog');await dialog_geom(650,79);assert await page.locator('#dialog select[name=width]').count()==1;await click('pos-receipt:'+id,'#dialog')
    await click('pos-fresh','#dialog')
    await page.reload();await page.locator('#pos-native-header').wait_for()
    assert stock(await state(),'flow-0-0')==0;assert sum(x['id']==id for x in (await state())['orders'])==1
    # Partial refund + one-item exchange and same shared inventory log.
-   await click('pos-view:history');await click('pos-detail:'+id);await click('pos-refund:'+id,'#dialog');await submit()
+   await click('pos-view:history');await page.evaluate('window.scrollTo(0,0)');hb=await page.locator('.pos-history-panel').bounding_box();expected={1440:(30,215,1380),1024:(20,208,984),390:(13,193,364)}[width];assert all(abs(hb[k]-n)<=2 for k,n in zip(('x','y','width'),expected)),hb;await page.locator('#pos-history-payment').select_option('Split payment');assert await page.locator('.pos-history-row').count()==1;await page.locator('#pos-history-payment').select_option('All payments');assert await page.locator('.pos-history-row').count()>=1;await click('pos-detail:'+id);await dialog_geom(561,81);await click('pos-refund:'+id,'#dialog');await submit()
    st=await state();o=next(x for x in st['orders'] if x['id']==id);assert o['posRefundTotal']==675900 and stock(st,'flow-0-0')==1
    await click('pos-exchange:'+id,'#dialog');await select('target','0|flow-0-1');await submit()
    st=await state();assert stock(st,'flow-0-0')==2 and stock(st,'flow-0-1')==stock(before,'flow-0-1')-1
