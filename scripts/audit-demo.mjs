@@ -332,8 +332,7 @@ try {
        for(const route of routes){
          await page.goto(base+"/#"+stateRoute(route),{waitUntil:"domcontentloaded"});
          const selector=route==="shop"||route.startsWith("search-results")?".pls-r10-skeleton-grid":"[data-loading-skeleton]";
-         await page.locator(selector).waitFor();
-         assert(await page.locator(".pls-main[aria-busy=true]").isVisible(),route+" should be busy");
+         await page.waitForFunction(({route,selector})=>{const m=document.querySelector(".pls-main");return m?.getAttribute("data-content-page")===route.split("?")[0]&&m.getAttribute("aria-busy")==="true"&&!!m.querySelector(selector)},{route,selector});
          assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Skeleton overflow: "+route+" at "+width);
        }
        await page.goto(base+"/#login",{waitUntil:"domcontentloaded"});await page.locator(".r07-auth-login").waitFor();
@@ -344,8 +343,7 @@ try {
        const adminRoutes=width===1440?all.filter(n=>n!=="Point of Sale"):["Overview","Orders","Inventory","Reports"];
        for(const name of adminRoutes){
          await page.goto(base+"/admin/#"+slug(name)+"?state=loading",{waitUntil:"domcontentloaded"});
-         await page.locator("#content [data-loading-skeleton]").waitFor();
-         assert(await page.locator("main[aria-busy=true]").isVisible());
+         await page.waitForFunction(name=>{const m=document.querySelector("main[data-content-page]");return m?.getAttribute("data-content-page")===name&&m.getAttribute("aria-busy")==="true"&&!!m.querySelector("#content [data-loading-skeleton]")},name);
          assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Admin skeleton overflow at "+width+" "+name);
        }
        await page.goto(base+"/admin/#orders?detail=96&ref=PLTS-1083&state=loading",{waitUntil:"domcontentloaded"});await page.locator('[data-loading-skeleton="detail"]').waitFor();
