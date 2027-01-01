@@ -19,6 +19,7 @@ try {
    const response=await p.goto(base+"/",{waitUntil:"domcontentloaded"});
    assert.equal(response.status(),200);
    await p.locator(".pls-store").waitFor();
+   await p.locator(".pls-main[aria-busy=false]").waitFor();
  });
  await test("Storefront demo launcher removed on desktop",async()=>{
    assert.equal(await p.locator(".pls-demo-button,.pls-demo-panel").count(),0);
@@ -317,6 +318,46 @@ try {
    assert.equal(await p.locator(".pd-products .pls-product-card").count(),3);
    assert(await p.getByRole("heading",{name:"GRIP. MOVE. REPEAT."}).isVisible());
    return routes.length+" routes checked; distinct Thumb Toe landing";
+ });
+ await test("Shared skeleton loading is used across storefront, Admin, POS and Access",async()=>{
+   const storeRoutes=["home","about","shop","category?id=Sportswear","product?id=flow","cart","checkout","wishlist","confirmation","thumb-toe","new-arrivals","best-deals","search-results?id=leggings","login","register","forgot-password","reset-password","my-account","edit-profile","address-book","edit-address","order-history","order-detail?id=PLTS-1024","order-tracking?id=PLTS-1024","payment-pending","payment-failed","payment-expired","return-request","return-status","contact","faq","shipping-delivery","returns-policy","privacy-policy","terms-conditions","payment-info","not-found","maintenance"];
+   const slug=name=>name.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+   const stateRoute=(route)=>route+(route.includes("?")?"&":"?")+"state=loading";
+   for(const width of [1440,1024,390]){
+     const c=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce"});
+     try{
+       const page=await c.newPage();page.setDefaultTimeout(12000);
+       const routes=width===1440?storeRoutes:["home","shop","product?id=flow","register","my-account","faq","checkout"];
+       await page.goto(base+"/",{waitUntil:"domcontentloaded"});
+       for(const route of routes){
+         await page.goto(base+"/#"+stateRoute(route),{waitUntil:"domcontentloaded"});
+         const selector=route==="shop"||route.startsWith("search-results")?".pls-r10-skeleton-grid":"[data-loading-skeleton]";
+         await page.locator(selector).waitFor();
+         assert(await page.locator(".pls-main[aria-busy=true]").isVisible(),route+" should be busy");
+         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Skeleton overflow: "+route+" at "+width);
+       }
+       await page.goto(base+"/#login",{waitUntil:"domcontentloaded"});await page.locator(".r07-auth-login").waitFor();
+       assert.equal(await page.locator("[data-loading-skeleton]").count(),0);
+       assert.equal(await page.locator(".pls-main").getAttribute("aria-busy"),"false");
+       await page.goto(base+"/admin/#overview",{waitUntil:"domcontentloaded"});await page.locator("[data-react-ready=true]").waitFor();
+       const all=await page.locator("#navigation [data-page]").evaluateAll(els=>els.map(e=>e.getAttribute("data-page")));
+       const adminRoutes=width===1440?all.filter(n=>n!=="Point of Sale"):["Overview","Orders","Inventory","Reports"];
+       for(const name of adminRoutes){
+         await page.goto(base+"/admin/#"+slug(name)+"?state=loading",{waitUntil:"domcontentloaded"});
+         await page.locator("#content [data-loading-skeleton]").waitFor();
+         assert(await page.locator("main[aria-busy=true]").isVisible());
+         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Admin skeleton overflow at "+width+" "+name);
+       }
+       await page.goto(base+"/admin/#orders?detail=96&ref=PLTS-1083&state=loading",{waitUntil:"domcontentloaded"});await page.locator('[data-loading-skeleton="detail"]').waitFor();
+       await page.goto(base+"/admin/#point-of-sale?state=loading",{waitUntil:"domcontentloaded"});await page.locator(".pos-skeleton-card").first().waitFor();
+       await page.goto(base+"/admin/#overview",{waitUntil:"domcontentloaded"});await page.locator(".metrics").waitFor();
+       assert.equal(await page.locator("[data-loading-skeleton]").count(),0);
+       await page.goto(base+"/admin/access/?state=137&loading=1",{waitUntil:"domcontentloaded"});await page.locator("#auth [data-loading-skeleton]").waitFor();
+       await page.goto(base+"/admin/access/?state=137",{waitUntil:"domcontentloaded"});await page.getByRole("heading",{name:"Forgot password",exact:true}).waitFor();
+       assert.equal(await page.locator("[data-loading-skeleton]").count(),0);
+     }finally{await c.close()}
+   }
+   return "All storefront routes and admin menus at desktop; representative templates mobile/tablet; POS and access included";
  });
  await test("R08 source After Regular artwork integrity and zero fallback",async()=>{
    const c=await browser.newContext();
