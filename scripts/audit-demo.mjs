@@ -893,7 +893,7 @@ try {
        await form.getByText("Demo message validated. No message was sent or stored.",{exact:true}).waitFor();
        assert.equal(await name.inputValue(),"");
        await card.getByRole("button",{name:width===1440?"WhatsApp":"CONTACT US",exact:true}).click();
-       await card.getByText(/Official WhatsApp and email details have not been configured/).waitFor();
+       await card.getByText("Contact details unavailable.",{exact:true}).waitFor();
        await page.goto(base+"/#faq",{waitUntil:"domcontentloaded"});
        const faq=page.locator(".r08-faq-layout");await faq.waitFor();
        const details=faq.locator("details");assert.equal(await details.count(),6);
