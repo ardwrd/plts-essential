@@ -859,3 +859,37 @@
 .pls-account-dropdown button i:last-child:not(:first-child){font-size:10px;color:#777}
 .pls-account-dropdown .pls-account-signout{border-top:1px solid #e9e6e3;margin-top:5px;padding-top:12px}
 @media(prefers-reduced-motion:reduce){.pls-account-dropdown{animation:none}}
+
+/* Unified content skeletons. Only loading states animate; reduced motion stays static. */
+.plts-page-skeleton{width:min(100% - 40px,1280px);margin:0 auto;padding:40px 0 64px;min-height:440px;--sk-base:#eeece9;--sk-highlight:#f8f7f5;font-family:"Plus Jakarta Sans",Arial,sans-serif}
+.plts-sk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.plts-sk-block,.pls-r10-skeleton-grid aside span,.pls-r10-skeleton-cards article>div,.pls-r10-skeleton-cards article>span,.pos-skeleton-card div,.pos-skeleton-card span,.pls-photo.is-image-loading{background:linear-gradient(105deg,var(--sk-base,#eeece9) 25%,var(--sk-highlight,#f8f7f5) 47%,var(--sk-base,#eeece9) 69%);background-size:220% 100%;animation:plts-sk-shimmer 1.65s ease-in-out infinite}
+@keyframes plts-sk-shimmer{0%{background-position:120% 0}100%{background-position:-100% 0}}
+.plts-sk-block{display:block;width:var(--sk-width,100%);height:var(--sk-height,12px);border-radius:3px;max-width:100%;min-width:0}
+.plts-sk-title,.plts-sk-lines,.plts-sk-panel,.plts-sk-card,.plts-sk-form>div{display:grid;gap:13px;align-content:start;min-width:0}
+.plts-sk-title{margin-bottom:28px}
+.plts-sk-panel,.plts-sk-card,.plts-sk-table{border:1px solid #e7e4e1;border-radius:4px;padding:20px;background:#fff;min-width:0}
+.plts-sk-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plts-sk-hero,.plts-sk-two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.plts-sk-hero>div{display:grid;align-content:center;gap:20px}
+.plts-sk-catalog-grid{display:grid;grid-template-columns:minmax(170px,232px) minmax(0,1fr);gap:24px}
+.plts-sk-account-grid{grid-template-columns:minmax(170px,240px) minmax(0,1fr)}
+.plts-sk-pos-grid{grid-template-columns:minmax(0,2fr) minmax(220px,1fr)}
+.plts-sk-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.plts-sk-form{width:min(100%,520px);margin-inline:auto;gap:20px}
+.plts-sk-tools,.plts-sk-row{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid #f0eeeb}
+.plts-sk-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.plts-sk-row:last-child{border:0}
+.plts-sk-table{padding:12px 20px}
+.plts-sk-compact{width:100%;padding:10px 0 24px}
+.plts-sk-compact .plts-sk-title{margin-bottom:20px}
+.plts-photo.is-image-loading img{opacity:0}
+@media(max-width:900px){.plts-sk-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.plts-sk-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.plts-sk-catalog-grid{grid-template-columns:minmax(140px,180px) minmax(0,1fr)}}
+@media(max-width:700px){.plts-page-skeleton{width:calc(100% - 36px);padding:28px 0 44px}.plts-sk-compact{width:100%;padding:8px 0 20px}.plts-sk-title .plts-sk-block:nth-child(2){width:68%}.plts-sk-hero,.plts-sk-two,.plts-sk-catalog-grid,.plts-sk-account-grid,.plts-sk-pos-grid{grid-template-columns:1fr;gap:14px}.plts-sk-catalog-grid>.plts-sk-panel{display:none}.plts-sk-cards{gap:10px}.plts-sk-panel,.plts-sk-card,.plts-sk-table{padding:12px}.plts-sk-photo{height:120px}.plts-sk-product-photo{height:300px}.plts-sk-hero>.plts-sk-block{height:230px}.plts-sk-row{gap:8px}.plts-sk-metrics{gap:10px}}
+@media(prefers-reduced-motion:reduce){.plts-sk-block,.pls-r10-skeleton-grid aside span,.pls-r10-skeleton-cards article>div,.pls-r10-skeleton-cards article>span,.pos-skeleton-card div,.pos-skeleton-card span,.pls-photo.is-image-loading{animation:none;background:var(--sk-base,#eeece9)}}
+/* Keep the minimal demo label readable on compact devices. */
+@media(max-width:700px){.pls-alert span{display:inline}}
+
+/* Existing review states share the same accessible shimmer even with their module CSS. */
+.pls-r10-skeleton-grid aside span,.pls-r10-skeleton-cards article>div,.pls-r10-skeleton-cards article>span,.pos-skeleton-card div,.pos-skeleton-card span{background-image:linear-gradient(105deg,#eeece9 25%,#f8f7f5 47%,#eeece9 69%)!important;background-size:220% 100%!important}
+@media(prefers-reduced-motion:reduce){.pls-r10-skeleton-grid aside span,.pls-r10-skeleton-cards article>div,.pls-r10-skeleton-cards article>span,.pos-skeleton-card div,.pos-skeleton-card span{background-image:none!important;animation:none!important}}
